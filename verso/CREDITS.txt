@@ -1,0 +1,40 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/adaeze-nwosu.jpg     https://images.unsplash.com/photo-1573497491765-dccce02b29df
+  img/anders-solheim.jpg   https://images.unsplash.com/photo-1504257432389-52343af06ae3
+  img/cartons.jpg          https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d
+  img/cheese.jpg           https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d
+  img/joy-villanueva.jpg   https://images.unsplash.com/photo-1573497019236-17f8177b81e8
+  img/kenji-arakawa.jpg    https://images.unsplash.com/photo-1542909168-82c3e7fdca5c
+  img/laptop-machines.jpg  https://images.unsplash.com/photo-1581091226825-a6a2a5aee158
+  img/leila-haddad.jpg     https://images.unsplash.com/photo-1675528695681-3710fe39dcb5
+  img/machine-lever.jpg    https://images.unsplash.com/photo-1581092335397-9583eb92d232
+  img/matteo-ferrante.jpg  https://images.unsplash.com/photo-1500648767791-00dcc994a43e
+  img/meeting-room.jpg     https://images.unsplash.com/photo-1497366811353-6870744d04b2
+  img/oak-kitchen.jpg      https://images.unsplash.com/photo-1600585152220-90363fe7e115
+  img/pasta.jpg            https://images.unsplash.com/photo-1583444560967-5bc0c8eaf6f3
+  img/rack-hall.jpg        https://images.unsplash.com/photo-1622030411594-c282a63aa1bc
+  img/table-notes.jpg      https://images.unsplash.com/photo-1517048676732-d65bc937f952
+  img/tea-spoons.jpg       https://images.unsplash.com/photo-1563822249548-9a72b6353cd1
+  img/work-table.jpg       https://images.unsplash.com/photo-1565791380713-1756b9a05343
+  img/writing.jpg          https://images.unsplash.com/photo-1434030216411-0b793f4b4173
+
+PHOTOS (public domain, Wikimedia Commons)
+  img/foundry-hall.jpg     https://commons.wikimedia.org/wiki/File:Interior_of_rail_mill,_now_an_iron_foundry;_Foundrymen_are_pouring_the_molten_iron_into_the_ladle_which_will_then_be_positioned_for_pouring_into_the_molds_(the_final_products_are_HAER_PA,48-BETH,19A-4.tif
+  img/lathe.jpg            https://commons.wikimedia.org/wiki/File:Pearl_Harbor_Naval_Shipyard_Supports_AUKUS_Submarine_Maintenance_(10081204).jpg
+  foundry-hall.jpg: Historic American Engineering Record, Library of Congress.
+  lathe.jpg: a work of the US Navy. The Navy does not endorse this template.
+
+  The pictures were cropped, the portraits turned to black and white, and a brand
+  name on the oven in oak-kitchen.jpg painted out. The
+  people and places shown have nothing to do with the fictional firm. Replace them
+  with your own. Each .avif file is the same picture in a smaller format.
+
+FONTS (SIL Open Font License 1.1, texts in assets/fonts/)
+  Newsreader, Hanken Grotesk
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com
+
+CHARTS AND ICONS
+  Drawn for this template as SVG in the pages. The line in the pricing check is
+  drawn by assets/js/main.js.

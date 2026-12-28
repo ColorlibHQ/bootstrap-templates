@@ -1,0 +1,280 @@
+/*!
+ * Redline: the invented client sites, old and new, drawn in HTML and CSS.
+ *
+ * Every drawing is one .site with one .pg inside. .site measures its own width
+ * and .pg sets 1em to 1% of it, so a drawing scales like a picture. Only use em
+ * for sizes in this file. Below 560 px the new sites change to their phone
+ * layout. The old ones do not: they only show their left part, as they really did.
+ *
+ * Replace a drawing with a screenshot at any time: put an <img> in .win-body.
+ */
+
+.site {
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #111;
+  line-height: 1.35;
+}
+
+.site .pg {
+  position: relative;
+  width: 100em;
+  min-height: 100%;
+  font-size: 1cqw;
+}
+
+.site :is(p, h6, ul, table) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------
+   Little Gull Ferry, new
+   --------------------------------------------------------------- */
+
+.ferry-new { background: #fff; font-weight: 500; }
+
+.fn-bar,
+.hn-bar,
+.pn-bar {
+  display: flex;
+  align-items: center;
+  gap: 2.4em;
+  height: 5em;
+  padding: 0 3em;
+}
+
+.fn-bar { background: #cfe9ef; color: #0b2a3a; }
+.fn-bar b { margin-right: auto; font-size: 1.7em; font-weight: 750; letter-spacing: -.03em; }
+.fn-bar span { font-size: 1.15em; }
+.fn-bar i { padding: .5em 1em; border-radius: .4em; background: #0b2a3a; color: #fff; font-size: 1.15em; font-style: normal; }
+.fn-sky { position: relative; height: 27em; background: #cfe9ef; color: #0b2a3a; }
+.fn-scene { position: absolute; inset: auto 0 -1px; width: 100%; height: 100%; }
+.fn-next { position: absolute; top: .9em; left: 3em; }
+.fn-next strong { display: block; font-size: 6.2em; font-weight: 750; letter-spacing: -.055em; line-height: .92; }
+.fn-next p { margin-top: 1em; font-size: 1.3em; }
+
+.fn-times {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  padding: 1.6em 3em 2em;
+  background: #0f6379;
+}
+
+.fn-times span { padding: .4em .8em; border-radius: .3em; background: #fff; color: #0b2a3a; font-size: 1.7em; font-weight: 700; letter-spacing: -.02em; }
+.fn-times .is-gone { background: transparent; box-shadow: inset 0 0 0 .08em #7fb1be; color: #b9d9e1; text-decoration: line-through; }
+.fn-times .is-next { background: #ffd34d; }
+.fn-times em { margin-left: auto; color: #dff2f6; font-size: 1.15em; font-style: normal; }
+.fn-low { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3em; padding: 2.6em 3em; color: #0b2a3a; }
+.fn-low b { font-size: 1.9em; font-weight: 700; letter-spacing: -.03em; }
+.fn-low p { margin-top: .4em; font-size: 1.2em; }
+
+/* ---------------------------------------------------------------
+   Little Gull Ferry, old
+   --------------------------------------------------------------- */
+
+.ferry-old {
+  background: #9cc3ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 8q6-7 12 0t12 0' fill='none' stroke='%237aa9dd' stroke-width='2'/%3E%3C/svg%3E");
+  font-family: "Times New Roman", Times, serif;
+}
+
+.fo-head { padding: .8em 0 .9em; border-bottom: .3em ridge #ffcc00; background: #000099; color: #ffff33; text-align: center; }
+.fo-head b { display: block; font: 400 4em/1 Impact, "Arial Narrow", sans-serif; letter-spacing: .04em; text-shadow: .06em .06em 0 #ff0000; }
+.fo-head i { color: #fff; font: italic 1.5em "Comic Sans MS", "Comic Sans", cursive; }
+.fo-run { overflow: hidden; padding: .3em 0; background: #cc0000; color: #ffff00; font: 700 1.2em "Courier New", monospace; white-space: nowrap; }
+.fo-cols { display: grid; grid-template-columns: 17em 1fr 23em; gap: .8em; padding: .8em; }
+.fo-nav span { display: block; margin-bottom: .22em; padding: .3em .5em; border: .16em outset #eee; background: #c0c0c0; color: #000080; font: 700 1.1em Arial, sans-serif; }
+.fo-nav u { font: 700 1.1em Arial, sans-serif; }
+.fo-nav .fo-field { height: 1.8em; border-style: inset; background: #fff; }
+.fo-mid { padding: .8em 1.2em; border: .24em inset #ddd; background: #ffffcc; text-align: center; }
+.fo-mid h6 { color: #cc0000; font: 700 2.3em "Comic Sans MS", "Comic Sans", cursive; }
+.fo-mid p { font-size: 1.25em; text-align: justify; }
+.fo-mid u, .fo-side u { color: #0000ee; }
+.fo-pic { display: flex; align-items: center; gap: .5em; width: 22em; height: 5.4em; margin: .6em auto; padding: .4em; border: .1em solid #777; background: #eee; font: 1em Arial, sans-serif; }
+.fo-pic svg { width: 1.8em; }
+.fo-mid table { width: 100%; border: .24em outset #aaa; border-collapse: separate; border-spacing: .14em; background: #ccffff; font-size: 1.15em; }
+.fo-mid :is(td, th) { padding: .16em .4em; border: .1em inset #999; text-align: center; }
+.fo-mid th { background: #000099; color: #fff; }
+.fo-mid small { font-size: .95em; }
+.fo-hr { height: .5em; margin: .8em 0; background: repeating-linear-gradient(90deg, #f00 0 1em, #ff0 1em 2em, #0a0 2em 3em, #00f 3em 4em); }
+.fo-side { padding: .6em; border: .24em inset #ddd; background: #fff; text-align: center; }
+.fo-side p { margin-bottom: .4em; font-size: 1.15em; }
+.fo-new { margin-bottom: .3em; background: #ffff00; color: #ff0000; font: 700 2em "Comic Sans MS", "Comic Sans", cursive; transform: rotate(-3deg); }
+.fo-ad { margin: .4em 0; padding: .9em 0; border: .3em dashed #ff00ff; background: #00ff66; font: 700 1.4em Arial, sans-serif; }
+.fo-ad.is-two { border: .3em double #fff; background: #6600cc; color: #fff; }
+.fo-count b { padding: 0 .3em; background: #000; color: #00ff00; font: 700 1.5em "Courier New", monospace; letter-spacing: .16em; }
+.fo-album { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6em; margin-bottom: .8em; }
+.fo-album i { display: grid; place-items: center; height: 6em; border: .24em ridge #ffcc00; background: #dbe9ff; color: #000080; font: 1em Arial, sans-serif; }
+.fo-wx { margin: .4em 0; padding: .4em; border: .1em solid #999; background: #eee; font: 1em Arial, sans-serif; }
+
+/* ---------------------------------------------------------------
+   Ostby Hardware, new
+   --------------------------------------------------------------- */
+
+.hw-new { background: #f3f7f3; color: #12281d; font-weight: 500; }
+.hw-new .pg { display: flex; flex-direction: column; }
+.hn-top { flex: 1; }
+.hn-bar { background: #14432d; color: #fff; }
+.hn-bar b { margin-right: auto; font-size: 1.7em; font-weight: 750; letter-spacing: -.03em; }
+.hn-bar span { font-size: 1.15em; }
+.hn-bar i { padding: .5em 1em; border-radius: 2em; background: #d6f26a; color: #12281d; font-size: 1.15em; font-style: normal; font-weight: 650; }
+.hn-top { display: grid; grid-template-columns: 45em 1fr; }
+.hn-ask { padding: 3em; }
+.hn-ask strong { display: block; font-size: 5.6em; font-weight: 750; letter-spacing: -.055em; line-height: .94; }
+.hn-search { display: flex; align-items: center; justify-content: space-between; margin-top: 1.1em; padding: .4em .4em .4em .9em; border: .12em solid #12281d; border-radius: .4em; background: #fff; font-size: 1.7em; }
+.hn-search i { padding: .4em 1em; border-radius: .25em; background: #14432d; color: #fff; font-size: .8em; font-style: normal; }
+.hn-ask li { display: grid; grid-template-columns: 1fr 8em 4.5em; gap: 1em; padding: .8em 0; border-bottom: .08em solid #c2d1c7; font-size: 1.25em; }
+.hn-ask li:first-child { margin-top: .6em; }
+.hn-ask li b { font-weight: 650; }
+.hn-ask li em { font-style: normal; text-align: right; }
+.hn-ask p { margin-top: 1em; font-size: 1.15em; }
+.hn-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.hn-grid div { position: relative; min-height: 20em; padding: 1.2em; background: #d6f26a; }
+.hn-grid svg { display: block; width: 72%; margin: 1.4em auto 0; }
+.hn-grid b { position: absolute; bottom: .9em; left: 1em; font-size: 1.25em; font-weight: 650; }
+.hn-grid .t2 { background: #6fb98a; }
+.hn-grid .t3 { background: #14432d; color: #fff; }
+.hn-grid .t3 svg path + path { fill: #d6f26a; }
+.hn-grid .t4 { background: #8fcfa6; }
+.hn-grid .t5 { background: #e6efe8; }
+.hn-grid .t6 { background: #b9e04a; }
+.hn-low { display: flex; justify-content: space-between; align-items: baseline; gap: 2em; padding: 2em 3em; background: #14432d; color: #fff; font-size: 1.1em; }
+.hn-low b { font-size: 1.5em; font-weight: 700; letter-spacing: -.03em; }
+.hn-low em { color: #d6f26a; font-style: normal; }
+
+/* ---------------------------------------------------------------
+   Ostby Hardware, old
+   --------------------------------------------------------------- */
+
+.hw-old { background: #ffcc00; font-family: Verdana, Arial, sans-serif; }
+.ho-top { display: flex; align-items: center; gap: 1.6em; padding: .7em 1.2em; background: #cc0000; color: #fff; }
+.ho-top b { color: #ffff00; font: 900 italic 3.6em/1 "Arial Black", Arial, sans-serif; letter-spacing: -.04em; text-shadow: .05em .05em 0 #000; }
+.ho-top span { font: 700 1.7em Arial, sans-serif; }
+.ho-top i { margin-left: auto; font-size: 1em; }
+.ho-tabs { display: flex; gap: .2em; padding: .5em .8em 0; background: #003399; }
+.ho-tabs span { flex: 1; padding: .4em 0; border: .14em outset #fff; border-bottom: 0; background: #dddddd; font-size: .95em; font-weight: 700; text-align: center; white-space: nowrap; }
+.ho-cols { display: grid; grid-template-columns: 17em 1fr 15em; gap: .7em; padding: .7em; }
+.ho-cat { padding: .6em; border: .14em solid #cc0000; background: #fff; color: #0033cc; font-size: .98em; line-height: 1.6; }
+.ho-cat b { display: block; margin: -.6em -.6em .4em; padding: .3em; background: #cc0000; color: #fff; text-align: center; }
+.ho-slide { position: relative; height: 13em; padding: 2.2em; background: #cc3300; color: #fff; text-align: center; }
+.ho-slide b { display: block; color: #ffff00; font: 900 3.6em/1.1 "Arial Black", Arial, sans-serif; }
+.ho-slide span { font-size: 1.5em; font-weight: 700; }
+.ho-slide i { position: absolute; top: 2.4em; left: .3em; padding: .1em .4em; background: #000; font: 700 2em Arial, sans-serif; }
+.ho-slide i + i { right: .3em; left: auto; }
+.ho-items { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5em; margin-top: .6em; }
+.ho-items div { padding: .6em; border: .1em solid #999; background: #fff; font-size: .95em; text-align: center; }
+.ho-items s { display: block; height: 6.4em; margin-bottom: .4em; background: #ddd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 12h16v12H12zM10 32l20-24' fill='none' stroke='%23999' stroke-width='2'/%3E%3C/svg%3E") center/3em no-repeat; }
+.ho-items b { display: block; color: #cc0000; font-size: 1.6em; }
+.ho-items u { display: block; margin-top: .3em; padding: .3em 0; border: .12em outset #ff9; background: #ff9900; color: #000; font-size: .9em; font-weight: 700; text-decoration: none; }
+.ho-items .is-hot { background: #ffff66; outline: .2em dashed #ff0000; }
+.ho-side div { margin-bottom: .6em; padding: .8em .5em; border: .14em solid #003399; background: #fff; font-size: 1em; text-align: center; }
+.ho-side .is-red { background: #d60055; color: #fff; font-size: 1.2em; font-weight: 700; }
+.ho-pop { position: absolute; top: 17em; left: 50em; width: 34em; padding: 1.8em; border: .4em solid #000; background: #fff; box-shadow: 1em 1em 0 rgb(0 0 0 / 40%); text-align: center; }
+.ho-pop b { display: block; color: #cc0000; font-size: 1.9em; }
+.ho-pop span { font-size: 1.05em; }
+.ho-pop i { display: block; height: 2.4em; margin: .8em 0; border: .14em inset #999; }
+.ho-pop u { display: block; padding: .5em; background: #007a00; color: #fff; font-size: 1.4em; font-weight: 700; text-decoration: none; }
+.ho-pop small { font-size: .85em; }
+.ho-cookie { padding: 1em 1.2em; background: #222; color: #fff; font-size: 1.05em; }
+.ho-cookie u { margin-left: 1em; color: #ffcc00; }
+
+/* ---------------------------------------------------------------
+   Marlow Bell, new
+   --------------------------------------------------------------- */
+
+.pn-new { background: #cfd9f5; color: #14131c; font-weight: 500; }
+.pn-new .pg { display: flex; flex-direction: column; }
+.pn-bar { gap: 2.6em; }
+.pn-bar b { margin-right: auto; font-size: 1.7em; font-weight: 750; letter-spacing: -.03em; }
+.pn-bar span { font-size: 1.15em; }
+.pn-say { display: grid; grid-template-columns: 1fr 24em; gap: 4em; padding: 1.4em 3em 0; }
+.pn-say strong { font-size: 7em; font-weight: 750; letter-spacing: -.055em; line-height: .92; }
+.pn-facts p { padding: .5em 0 1em; font-size: 1.2em; }
+.pn-facts b { display: block; font-size: 2em; font-weight: 700; letter-spacing: -.04em; }
+.pn-days { padding: 1.4em 3em .7em; font-size: 1.3em; font-weight: 650; }
+.pn-days { padding-inline: 2.3em; }
+.pn-keys { position: relative; display: grid; flex: 1; grid-template-columns: repeat(14, 1fr); min-height: 24em; background: #14131c; }
+.pn-keys i { display: flex; align-items: flex-end; justify-content: center; margin-right: .14em; padding-bottom: 1em; border-radius: 0 0 .5em .5em; background: #fff; font-size: 1.25em; font-style: normal; font-weight: 650; text-align: center; }
+.pn-keys .is-off { background: #e6eaf4; }
+.pn-keys .is-on { background: #ffb43b; }
+
+/* Black keys: pattern of an octave (2 and 3), drawn over the white ones. */
+.pn-keys::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 42%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 10' preserveAspectRatio='none'%3E%3Cpath d='M7 0h6v10H7zM17 0h6v10h-6zM37 0h6v10h-6zM47 0h6v10h-6zM57 0h6v10h-6z' fill='%2314131c'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+}
+
+/* ---------------------------------------------------------------
+   Marlow Bell, old
+   --------------------------------------------------------------- */
+
+.pn-old {
+  background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Cg fill='%23333366'%3E%3Cellipse cx='22' cy='44' rx='7' ry='5'/%3E%3Cpath d='M26 14h3v30h-3zM26 14l12 6v5l-12-6z'/%3E%3Cellipse cx='66' cy='28' rx='6' ry='4'/%3E%3Cpath d='M69 4h2v24h-2z'/%3E%3C/g%3E%3C/svg%3E");
+  color: #fff;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  text-align: center;
+}
+
+.pn-old .pg { padding: 1em 14em; }
+.po-midi { display: inline-block; padding: .4em 1em; border: .2em outset #ddd; background: #c0c0c0; color: #000; font: 1em Arial, sans-serif; }
+.po-midi span { color: #990000; }
+.pn-old h6 { margin-top: .3em; color: #00ff00; font: 700 4em/1.1 "Comic Sans MS", "Comic Sans", cursive; }
+.pn-old p { margin-top: .6em; font-size: 1.35em; }
+.pn-old .po-sub { color: #ff66ff; font-size: 1.9em; }
+.po-hr { height: .7em; margin-top: 1em; background: repeating-linear-gradient(90deg, #fff 0 1.4em, #000 1.4em 2em); outline: .1em solid #fff; }
+.pn-old .po-warn { color: #ffff00; font-size: 1.9em; font-weight: 700; }
+.po-doors { display: flex; justify-content: center; gap: 5em; margin-top: 1em; }
+.po-doors span { padding: .6em 1.6em; border: .24em ridge #ffcc00; background: #660000; color: #ffcc00; font-size: 1.4em; }
+.pn-old u { color: #66ccff; }
+.po-ring { margin: 1em 8em 0; padding: .6em; border: .2em double #00ff00; font-size: 1.15em; }
+.pn-old .po-small { color: #ff9900; font-size: 1.2em; }
+
+/* ---------------------------------------------------------------
+   Narrow drawings (phones, small windows)
+   --------------------------------------------------------------- */
+
+@container (width < 560px) {
+  .ferry-new .pg,
+  .hw-new .pg,
+  .pn-new .pg { width: 40em; font-size: 2.5cqw; }
+
+  .ferry-old .pg,
+  .hw-old .pg,
+  .pn-old .pg { font-size: 2.2cqw; }
+
+  .fn-bar, .hn-bar, .pn-bar { height: 5.4em; padding: 0 2em; }
+  .fn-bar span, .hn-bar span, .pn-bar span { display: none; }
+  .fn-sky { height: 33em; }
+  .fn-scene { height: 60%; }
+  .fn-next { left: 2em; }
+  .fn-next strong { font-size: 6.4em; }
+  .fn-times { flex-wrap: wrap; gap: .7em; padding: 1.4em 2em; }
+  .fn-times span { font-size: 1.85em; }
+  .fn-times em { margin-left: 0; font-size: 1.3em; }
+  .fn-low { grid-template-columns: 1fr; gap: 1.6em; padding: 2em; }
+  .fn-low p { font-size: 1.4em; }
+
+  .hn-top { grid-template-columns: 1fr; }
+  .hn-ask { padding: 2em; }
+  .hn-ask li { grid-template-columns: 1fr 4.5em; }
+  .hn-ask li span { display: none; }
+  .hn-ask li, .hn-ask p { font-size: 1.4em; }
+  .hn-grid div { min-height: 14em; }
+  .hn-low { flex-direction: column; padding: 2em; }
+
+  .pn-say { grid-template-columns: 1fr; gap: 1.4em; padding: 1em 2em 0; }
+  .pn-say strong { font-size: 5.4em; }
+  .pn-say br { display: none; }
+  .pn-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+  .pn-days { padding: .4em 1.6em .7em; }
+  .pn-keys { grid-template-columns: repeat(7, 1fr); overflow: hidden; }
+  .pn-keys i:nth-child(n + 8) { display: none; }
+  .pn-keys::after { background-size: 100% 100%; }
+}

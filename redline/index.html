@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redline | We rebuild slow, tired websites for small companies</title>
+  <meta name="description" content="Four people in Duluth, Minnesota, who replace slow, tired websites with light ones. See real before and after sites, check your load time and price a package.">
+  <meta name="theme-color" content="#f3f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1318" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d62f1a' d='M2 5h17v22H2z'/%3E%3Cpath fill='%23b9c1c9' d='M22 5h8v22h-8z'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" crossorigin>
+  <!-- Bootstrap 6, bundled in assets/vendor/bootstrap6. The import map tells the scripts where to find it. -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+  <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sites.css">
+</head>
+<body class="is-home">
+  <a class="skip visually-hidden-focusable btn-solid theme-primary" href="#main">Skip to main content</a>
+
+  <!-- Header. Below 1280 px the links move into the menu drawer. -->
+  <header class="site-header">
+    <nav class="navbar xl:navbar-expand" aria-label="Main">
+      <div class="wrap bar">
+        <a class="wordmark" href="#home">
+          <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path class="mark-new" d="M0 0h18v24H0z"/><path class="mark-old" d="M21 0h9v24h-9z"/></svg>
+          Redline
+        </a>
+
+        <dialog class="drawer drawer-end" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+          <div class="drawer-header">
+            <h2 class="drawer-title" id="navDrawerLabel">Menu</h2>
+            <button type="button" class="btn-icon" data-bs-dismiss="drawer" aria-label="Close menu">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+            </button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav">
+              <li class="nav-item"><a class="nav-link" href="#speed">Speed check</a></li>
+              <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="#portfolio">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="#price">Prices</a></li>
+              <li class="nav-item"><a class="nav-link" href="#aboutus">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="#blog">Writing</a></li>
+              <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <p class="menu-phone"><a href="tel:+12185550140">218-555-0140</a><br>Monday to Friday, 9 to 5</p>
+          </div>
+        </dialog>
+
+        <div class="bar-tools">
+          <a class="bar-phone" href="tel:+12185550140">218-555-0140</a>
+          <button class="btn-icon" type="button" id="themeToggle" aria-label="Dark mode">
+            <svg class="theme-icon-light" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.500V15M15 8h-1.500M2.500 8H1m11.950-4.950-1.060 1.060M4.110 11.890l-1.060 1.060m0-9.900 1.060 1.060m7.780 7.780 1.060 1.060"/></svg>
+            <svg class="theme-icon-dark" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 9.600A5.900 5.900 0 0 1 6.400 2.500a5.900 5.900 0 1 0 7.100 7.100Z"/></svg>
+          </button>
+          <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.500 4.500h13M1.500 11.500h13"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- First screen. Everything left of the line is new, everything right of it is old. -->
+    <section class="hero wipe" id="home" data-wipe data-intro style="--x: 58%" aria-labelledby="title">
+      <div class="hero-side hero-new">
+        <div class="wrap hero-top">
+          <h1 class="hero-h" id="title">We rebuild the website <br class="wide">you avoid showing people.</h1>
+        </div>
+        <div class="hero-row">
+          <div class="wrap">
+            <p>Four people in Duluth, Minnesota. We strike out slow, tired sites and leave small companies with a light one. A typical site has 8 pages, costs $4,000 to $4,600 and takes 5 to 6 weeks.</p>
+            <div class="hero-acts">
+              <a class="btn-solid theme-primary btn-lg" href="#price">Price your site</a>
+              <a class="link-strong" href="#speed">Check your load time</a>
+            </div>
+          </div>
+        </div>
+        <div class="wrap hero-win" aria-hidden="true">
+          <div class="win win-new">
+            <div class="win-bar"><i></i><i></i><i></i><span>littlegullferry.example</span></div>
+            <div class="win-body">
+              <div class="site ferry-new">
+                <div class="pg">
+                  <div class="fn-bar"><b>Little Gull Ferry</b><span>Timetable</span><span>Fares</span><span>Bring a car</span><span>The island</span><i>Buy tickets</i></div>
+                  <div class="fn-sky">
+                    <svg class="fn-scene" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax slice">
+                      <circle cx="770" cy="118" r="62" fill="#ffd34d"/>
+                      <path d="M560 236c30-34 62-40 92-62 26-19 60-22 92-6 34 17 66 14 98 34 26 16 60 18 158 34z" fill="#5b9a7c"/>
+                      <path d="M690 236c40-20 70-18 104-34 40-18 90 6 206 34z" fill="#2f6f5b"/>
+                      <path d="M852 236v-52h12v52zM849 184h18l-3-14h-12z" fill="#fff"/>
+                      <path d="M852 200h12v9h-12z" fill="#ef6a4a"/>
+                      <path d="M0 232h1000v88H0z" fill="#0b5266"/>
+                      <g>
+                        <path d="M352 214h322l-34 50H384z" fill="#0b2a3a"/>
+                        <path d="M352 214h322l-6 9H357z" fill="#ffd34d"/>
+                        <path d="M392 178h222v36H392z" fill="#fff"/>
+                        <path d="M436 148h136v30H436z" fill="#fff"/>
+                        <path d="M538 122h30v26h-30z" fill="#0b2a3a"/>
+                        <path d="M538 128h30v8h-30z" fill="#ffd34d"/>
+                        <path d="M448 156h112v11H448z" fill="#0b5266"/>
+                        <path d="M406 190h16v12h-16zM432 190h16v12h-16zM458 190h16v12h-16zM484 190h16v12h-16zM510 190h16v12h-16zM536 190h16v12h-16zM562 190h16v12h-16zM588 190h14v12h-14z" fill="#0b5266"/>
+                        <path d="M470 148v-34h4v34z" fill="#0b2a3a"/>
+                        <path d="M474 114h24l-7 7 7 7h-24z" fill="#ef6a4a"/>
+                      </g>
+                      <path d="M0 262q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v58H0z" fill="#0f6379"/>
+                      <path d="M120 74q12-14 24 0 12-14 24 0M186 100q8-10 16 0 8-10 16 0" fill="none" stroke="#0b2a3a" stroke-width="4" stroke-linecap="round" transform="translate(500 -20)"/>
+                    </svg>
+                    <div class="fn-next">
+                      <strong>Next boat<br>10:15</strong>
+                      <p>Port Ansel, pier 2. 35 minutes across.<br>64 of 90 seats are free.</p>
+                    </div>
+                  </div>
+                  <div class="fn-times"><span class="is-gone">8:30</span><span class="is-next">10:15</span><span>12:00</span><span>2:30</span><span>5:00</span><span>7:15</span><em>Same times back, 45 minutes later</em></div>
+                  <div class="fn-low">
+                    <div><b>Fares</b><p>Adult $18 return<br>Child $9, under 4 free<br>Dog $4</p></div>
+                    <div><b>Bring a car</b><p>$46 return with driver.<br>12 car spaces on every boat. Book by the evening before.</p></div>
+                    <div><b>If it is windy</b><p>We decide at 7:00 every morning and write it here first.</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-side hero-old" aria-hidden="true" inert>
+        <div class="wrap hero-top">
+          <p class="hero-h"><span class="ow"><b>We</b><i>We</i></span> <span class="ow"><b>rebuild</b><i>rebuild</i></span> <span class="ow"><b>the</b><i>the</i></span> <span class="ow"><b>website</b><i>website</i></span> <br class="wide"><span class="ow"><b>you</b><i>you</i></span> <span class="ow"><b>avoid</b><i>avoid</i></span> <span class="ow"><b>showing</b><i>showing</i></span> <span class="ow"><b>people.</b><i>people.</i></span></p>
+        </div>
+        <div class="hero-row">
+          <div class="wrap">
+            <p>Welcome to our website! We are a dynamic team of passionate professionals providing innovative, quality solutions tailored to your needs. Please use the links below to find out more.</p>
+            <div class="hero-acts"><span class="old-btn">CLICK HERE</span><u>Site map</u></div>
+            <p class="hero-count">You are visitor no.<b>0041827</b></p>
+          </div>
+        </div>
+        <div class="wrap hero-win">
+          <div class="win win-old">
+            <div class="win-bar"><span>Little Gull Ferry - Home Page (1)</span><b>_</b><b>&#9633;</b><b>&times;</b></div>
+            <div class="win-body">
+              <div class="site ferry-old">
+                <div class="pg">
+                  <div class="fo-head"><b>LITTLE GULL FERRY</b><i>~ Your Gateway To Island Fun Since 1974 ~</i></div>
+                  <div class="fo-run">*** WELCOME ABOARD !!! *** NEW SUMMER SCHEDULE COMING SOON *** PLEASE CALL TO CONFIRM ALL TIMES *** NO REFUNDS *** WELCOME ABOARD !!! ***</div>
+                  <div class="fo-cols">
+                    <div class="fo-nav"><span>HOME</span><span>About Us</span><span>Our Fleet</span><span>Our Captain</span><span>Schedule (PDF)</span><span>Rates (PDF)</span><span>Photo Album 1</span><span>Photo Album 2</span><span>Guest Book</span><span>Links</span><span>Webmaster</span><span>Site Map</span><u>Search</u><span class="fo-field"></span></div>
+                    <div class="fo-mid">
+                      <h6>Welcome To Our Homepage!</h6>
+                      <p>Thank you for visiting the official web site of the Little Gull Ferry. We are pleased to offer our valued passengers a unique and unforgettable experience. Please <u>click here</u> to download our schedule (4.2 MB, requires reader).</p>
+                      <div class="fo-pic"><svg viewBox="0 0 24 24"><path d="M2 2h20v20H2z" fill="#fff" stroke="#888"/><path d="m6 6 8 8m0-8-8 8" stroke="#d00" stroke-width="2.4"/></svg>ferry_boat_FINAL2.bmp</div>
+                      <table>
+                        <tr><th colspan="4">SUMMER SCHEDULE 2011 (subject to change)</th></tr>
+                        <tr><td>Dep. Port A.</td><td>8:30 *</td><td>10:15 **</td><td>12:00 ***</td></tr>
+                        <tr><td>Arr. L. Gull</td><td>9:05 *</td><td>10:50 **</td><td>12:35 ***</td></tr>
+                        <tr><td>Dep. L. Gull</td><td>9:15 *</td><td>11:00 **</td><td>12:45 ***</td></tr>
+                      </table>
+                      <small>* not Tue. ** Jul/Aug only *** weather permitting, see PDF page 7</small>
+                      <div class="fo-hr"></div>
+                      <p>For your convenience please note that vehicle reservations must be made by FAX no later than 72 hours prior to departure. Drivers should arrive 45 minutes early. The management accepts no responsibility.</p>
+                      <h6>Meet Our Captain!</h6>
+                      <p>Captain Walt has been sailing these waters for over thirty years and has many stories to tell. Please <u>click here</u> to read more about Captain Walt and his dog.</p>
+                      <h6>Photo Album (click to enlarge)</h6>
+                      <div class="fo-album"><i>boat1.gif</i><i>boat2.gif</i><i>walt_dog.gif</i><i>sunset.gif</i><i>boat3.gif</i><i>pier_old.gif</i><i>fog.gif</i><i>boat4.gif</i></div>
+                      <p>All photographs are the property of the Little Gull Ferry and may not be reproduced without written permission by FAX. If a photograph does not load please wait or press Reload.</p>
+                      <div class="fo-hr"></div>
+                      <h6>Friends Of The Ferry!</h6>
+                      <p><u>Port Ansel Chamber</u> | <u>Island Fudge</u> | <u>Tide Tables</u> | <u>Lighthouse Fans</u> | <u>Kayak Page</u> | <u>Walt Jr. Plumbing</u> | <u>Cool Links</u></p>
+                      <p>We are always looking for deck hands. Applications may be picked up at the office on Mondays between 9:00 and 11:30 except on holidays.</p>
+                      <div class="fo-hr"></div>
+                      <p>This page is optimized for a resolution of 1024 x 768 pixels. If the menu does not show, please <u>click here</u>.</p>
+                    </div>
+                    <div class="fo-side">
+                      <div class="fo-new">NEWS!!!</div>
+                      <p><b>05/12:</b> New T-shirts are in! <u>More...</u></p>
+                      <p><b>03/28:</b> Schedule delayed <u>More...</u></p>
+                      <p><b>11/02:</b> Closed for season <u>More...</u></p>
+                      <div class="fo-ad">YOUR AD HERE<br>CALL NOW</div>
+                      <p class="fo-count">You are visitor<br><b>0041827</b></p>
+                      <div class="fo-wx">WEATHER<br>Error: feed not found</div>
+                      <p>Best viewed in<br>1024 x 768</p>
+                      <div class="fo-ad is-two">FREE RINGTONES</div>
+                      <p><u>Sign our guest book</u></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wipe-line" aria-hidden="true">
+        <span class="knob"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+        <span class="tag tag-new"><b>1.0 s</b> 410 KB</span>
+        <span class="tag tag-old"><b>6.7 s</b> 6.8 MB</span>
+      </div>
+      <div class="hero-band">
+        <p class="visually-hidden" id="home-wipe-text">Drawing of two versions of one website. New, on the left: a pale blue page that says next boat 10:15, 64 of 90 seats free, with a drawn ferry and all times of the day. Old, on the right: a crowded page with a red banner, a button menu, a schedule full of footnotes, advertisements and a visitor counter.</p>
+        <input class="wipe-range" type="range" min="0" max="100" value="58" aria-label="Slide the Little Gull Ferry site from old to new" aria-valuetext="58 percent swept" aria-describedby="home-wipe-text">
+      </div>
+    </section>
+
+    <!-- Page-weight check -->
+    <section class="speed" id="speed" aria-labelledby="speed-h">
+      <div class="wrap">
+        <h2 id="speed-h">How long do people wait for your page?</h2>
+        <form class="speed-form" id="speedForm" novalidate>
+          <div class="speed-size">
+            <label for="mb">Size of your home page</label>
+            <div class="speed-inputs">
+              <div class="form-range"><input class="form-range-input" type="range" id="mbRange" min="0.1" max="20" step="0.1" value="6.8" aria-label="Size of your home page in megabytes"></div>
+              <span class="speed-num"><input class="form-control mono" type="number" id="mb" inputmode="decimal" min="0.1" max="100" step="0.1" value="6.8" aria-describedby="mbErr"> MB</span>
+            </div>
+            <p class="speed-err" id="mbErr" role="alert"></p>
+          </div>
+          <fieldset class="speed-net">
+            <legend>Connection of your visitor</legend>
+            <label class="pick">
+              <input type="radio" name="net" value="weak">
+              <span>Weak phone signal<small class="mono">1.6 Mbps, 300 ms</small></span>
+            </label>
+            <label class="pick">
+              <input type="radio" name="net" value="4g" checked>
+              <span>Phone on 4G<small class="mono">9 Mbps, 170 ms</small></span>
+            </label>
+            <label class="pick">
+              <input type="radio" name="net" value="cafe">
+              <span>Café Wi-Fi<small class="mono">20 Mbps, 60 ms</small></span>
+            </label>
+            <label class="pick">
+              <input type="radio" name="net" value="home">
+              <span>Home fiber<small class="mono">100 Mbps, 20 ms</small></span>
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="race" id="race">
+          <div class="lane lane-now">
+            <p>Your page now</p>
+            <strong id="secNow">6.7 s</strong>
+            <div class="lane-bar"><i id="barNow"></i></div>
+          </div>
+          <div class="lane lane-new">
+            <p>After the rebuild, at <span class="mono" id="mbNew">500 KB</span></p>
+            <strong id="secNew">1.1 s</strong>
+            <div class="lane-bar"><i id="barNew"></i></div>
+          </div>
+        </div>
+
+        <div class="speed-foot">
+          <div>
+            <button class="btn-outline theme-inverse btn-lg" type="button" id="raceBtn">Feel the wait</button>
+            <p id="speedSay" role="status">That is 5.6 seconds less on every first visit.</p>
+          </div>
+          <div class="speed-how">
+            <p class="mono" id="formula">4 × 0.17 s + 6.8 MB × 8 ÷ 9 Mbps = 6.7 s</p>
+            <p>Four round trips to open the connection and ask for the page, then the download. Scripts that keep the phone busy come on top, so the real wait is usually longer.</p>
+            <details>
+              <summary>Where do I find the size of my page?</summary>
+              <p>Open your site in a desktop browser, press F12 and choose Network. Reload the page and scroll to the end. The bottom line shows how much was transferred.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services: left what you get, right what goes -->
+    <section class="services" id="services" aria-labelledby="services-h">
+      <div class="wrap">
+        <div class="sv-head">
+          <h2 id="services-h">What comes in</h2>
+          <p class="sv-out" aria-hidden="true">What goes out</p>
+        </div>
+        <ul class="sv">
+          <li>
+            <div><h3>Words</h3><p>An hour on the phone, then we write or edit every page. From $45 a page.</p></div>
+            <p class="sv-old"><span class="visually-hidden">Goes out: </span><s>Welcome to our website! We are passionate about quality.</s></p>
+          </li>
+          <li>
+            <div><h3>Design</h3><p>One look, drawn for your trade and for a phone in one hand. You see two pages before we build the rest.</p></div>
+            <p class="sv-old"><span class="visually-hidden">Goes out: </span><s>Template 14 with the handshake photo</s></p>
+          </li>
+          <li>
+            <div><h3>Build</h3><p>Every page under 500 KB. It opens in about 1.1 s on a 4G phone, and it works with a keyboard and a screen reader.</p></div>
+            <p class="sv-old"><span class="visually-hidden">Goes out: </span><s>31 plugins, 9 fonts, 4 trackers and a snow effect</s></p>
+          </li>
+          <li>
+            <div><h3>Shop</h3><p>Products, stock, card payment and pickup times, with a screen your staff can learn in an afternoon. $2,600.</p></div>
+            <p class="sv-old"><span class="visually-hidden">Goes out: </span><s>CALL FOR PRICE (212 items)</s></p>
+          </li>
+          <li>
+            <div><h3>Move</h3><p>Domain, mail and hosting move with you. Every old address leads to the right new page. Always included.</p></div>
+            <p class="sv-old"><span class="visually-hidden">Goes out: </span><s>Error 404: the object requested could not be found</s></p>
+          </li>
+          <li>
+            <div><h3>Care</h3><p>Updates, backups and a person who answers within one working day. $45 or $120 a month, and you can stop any month.</p></div>
+            <p class="sv-old"><span class="visually-hidden">Goes out: </span><s>Last updated: March 14, 2013</s></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="work" id="portfolio" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h">Three sites you can compare yourself</h2>
+        <p class="lede">Drag the red line. Everything on its left is live today, everything on its right is gone.</p>
+      </div>
+
+      <article class="case case-left">
+        <div class="case-pic">
+          <div class="wipe" data-wipe style="--x: 46%">
+            <div class="wipe-new" aria-hidden="true">
+              <div class="win win-new">
+                <div class="win-bar"><i></i><i></i><i></i><span>ostbyhardware.example</span></div>
+                <div class="win-body">
+                  <div class="site hw-new">
+                    <div class="pg">
+                      <div class="hn-bar"><b>Ostby Hardware</b><span>Shop</span><span>Rent a tool</span><span>Keys and blades</span><span>Open until 6</span><i>Basket 2</i></div>
+                      <div class="hn-top">
+                        <div class="hn-ask">
+                          <strong>What are you fixing?</strong>
+                          <div class="hn-search">dripping tap<i>Find</i></div>
+                          <ul>
+                            <li><b>Tap washers, mixed box</b><span>Aisle 4</span><em>$3.20</em></li>
+                            <li><b>Seat grinder, by the day</b><span>Rental desk</span><em>$9.00</em></li>
+                            <li><b>New kitchen tap, lever</b><span>Aisle 5</span><em>$64.00</em></li>
+                          </ul>
+                          <p>In stock now. Ready to pick up in one hour.</p>
+                        </div>
+                        <div class="hn-grid">
+                          <div class="t1"><svg viewBox="0 0 100 100"><path d="M46 30h9v58a4.500 4.500 0 0 1-9 0z" fill="#e2a45c"/><path d="M24 16h40c8 0 14 5 18 14H62v6H34v-8c-6 0-10-4-10-12z" fill="#12281d"/></svg><b>Hand tools</b></div>
+                          <div class="t2"><svg viewBox="0 0 100 100"><path d="M16 16h58v24H16z" fill="#fff"/><path d="M74 24h10v26H50v10" fill="none" stroke="#12281d" stroke-width="5"/><path d="M45 58h10v32H45z" fill="#12281d"/></svg><b>Paint</b></div>
+                          <div class="t3"><svg viewBox="0 0 100 100"><path d="M32 40a18 18 0 1 1 36 0c0 12-9 15-9 26H41c0-11-9-14-9-26z" fill="#ffd866"/><path d="M41 70h18v6H41zm2 9h14v6H43z" fill="#12281d"/></svg><b>Light</b></div>
+                          <div class="t4"><svg viewBox="0 0 100 100"><path d="M14 58 74 28l8 14-60 32z" fill="#dfe7e1"/><path d="m22 74 4-6 3 3 4-6 4 2 3-6 5 3 3-6 4 2 4-6 4 3 3-6 5 3 3-6 4 2 7-9 1 3-60 32z" fill="#12281d"/><path d="M72 24c10-6 20 0 22 10s-6 16-14 14z" fill="#e2a45c"/></svg><b>Saws</b></div>
+                          <div class="t5"><svg viewBox="0 0 100 100"><path d="M20 44h38v-12h12v12h10a12 12 0 0 1 12 12v8H78v-6H20z" fill="#b9c7be"/><path d="M52 22h24v8H52z" fill="#12281d"/><path d="M85 72c5 8 6 10 6 13a6 6 0 0 1-12 0c0-3 1-5 6-13z" fill="#5fb7e5"/></svg><b>Plumbing</b></div>
+                          <div class="t6"><svg viewBox="0 0 100 100"><path d="M18 62h50a10 10 0 0 1 10 10v8H18z" fill="#12281d"/><path d="M30 40h30v22H30z" fill="#e2a45c"/><path d="m58 44 26-24 5 5-26 26z" fill="#12281d"/></svg><b>Rent a sander</b></div>
+                        </div>
+                      </div>
+                      <div class="hn-low"><b>Rent this weekend</b><span>Floor sander <em>$48 a day</em></span><span>Tile cutter <em>$22 a day</em></span><span>Post digger <em>$35 a day</em></span><span>Ladder, 24 ft <em>$18 a day</em></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wipe-old" aria-hidden="true">
+              <div class="win win-old">
+                <div class="win-bar"><span>OSTBY HARDWARE | Tools | Paint | Low Prices</span><b>_</b><b>&#9633;</b><b>&times;</b></div>
+                <div class="win-body">
+                  <div class="site hw-old">
+                    <div class="pg">
+                      <div class="ho-top"><b>O$TBY HARDWARE</b><span>LOWE$T PRICE$ IN TOWN!!!</span><i>Free shipping on orders over $499*</i></div>
+                      <div class="ho-tabs"><span>Home</span><span>Specials</span><span>Tools</span><span>Paint</span><span>Plumbing</span><span>Electrical</span><span>Garden</span><span>Seasonal</span><span>Clearance</span><span>My Account</span><span>Wish List</span><span>Help</span></div>
+                      <div class="ho-cols">
+                        <div class="ho-cat"><b>CATEGORIES</b>Adhesives (212)<br>Anchors (94)<br>Batteries (61)<br>Blades (307)<br>Bolts (1,204)<br>Brackets (88)<br>Brushes (143)<br>Cable (76)<br>Casters (39)<br>Caulk (58)<br>Chain (22)<br>Clamps (64)<br>Drill Bits (418)<br>Fasteners (2,031)<br>Filters (47)<br>Glue (212)<br>Hinges (133)<br>Hooks (91)<br>Hoses (54)<br>Knobs (260)<br>Ladders (12)<br>Misc. (3,410)<br>Misc. 2 (877)<br>Nails (344)<br><u>View all 46...</u></div>
+                        <div class="ho-main">
+                          <div class="ho-slide"><b>MEGA SPRING BLOWOUT</b><span>UP TO 15% OFF SELECTED ITEMS</span><i>&lt;</i><i>&gt;</i></div>
+                          <div class="ho-items">
+                            <div><s></s>HMR CLW 16OZ FBGL<b>$24.99</b><u>ADD TO CART</u></div>
+                            <div><s></s>SCRWDRVR ST 32PC<b>$19.99</b><u>ADD TO CART</u></div>
+                            <div class="is-hot"><s></s>TAPE MSR 25FT YLW<b>$8.99</b><u>ADD TO CART</u></div>
+                            <div><s></s>DRL CRDLS 18V KIT<b>CALL</b><u>ADD TO CART</u></div>
+                            <div><s></s>PNT RLR 9IN 3PK<b>$11.49</b><u>ADD TO CART</u></div>
+                            <div class="is-hot"><s></s>WRNCH ADJ 10IN<b>$14.99</b><u>ADD TO CART</u></div>
+                            <div><s></s>SAW HND 20IN XCUT<b>$17.99</b><u>ADD TO CART</u></div>
+                            <div><s></s>FCT WSHR ASST<b>CALL</b><u>ADD TO CART</u></div>
+                            <div><s></s>LADDR ALUM 24FT<b>CALL</b><u>ADD TO CART</u></div>
+                            <div class="is-hot"><s></s>BLB LED 60W 8PK<b>$15.99</b><u>ADD TO CART</u></div>
+                          </div>
+                        </div>
+                        <div class="ho-side"><div>CHAT NOW!<br>We are offline</div><div class="is-red">SPIN TO WIN</div><div>FOLLOW US<br>on 9 networks</div><div class="is-red">HURRY! 2 people are looking at this page</div><div>POLL: Do you like our new site?<br>( ) Yes<br>( ) Very much</div></div>
+                      </div>
+                      <div class="ho-pop"><b>WAIT!!! Join our newsletter</b><span>Get 5% off your next order over $200</span><i></i><u>SIGN ME UP</u><small>No thanks, I like paying full price</small></div>
+                      <div class="ho-cookie">This web site uses cookies to improve your experience. By reading this sentence you agree. <u>ACCEPT ALL</u> <u>MANAGE 214 PARTNERS</u></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wipe-line" aria-hidden="true">
+              <span class="knob"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+              <span class="tag tag-new"><b>1.1 s</b> 480 KB</span>
+              <span class="tag tag-old"><b>9.0 s</b> 9.4 MB</span>
+            </div>
+            <p class="visually-hidden" id="hw-text">Drawing of two versions of one website. New, on the left: a green page that asks what are you fixing, with a search field, three answers with aisle and price, and six drawn departments. Old, on the right: a yellow and red shop page with twelve tabs, two dozen category links, a sale banner and a newsletter window on top.</p>
+            <input class="wipe-range" type="range" min="0" max="100" value="46" aria-label="Slide the Ostby Hardware site from old to new" aria-valuetext="46 percent swept" aria-describedby="hw-text">
+          </div>
+        </div>
+        <div class="case-text">
+          <h3><a href="portfolio2.html" data-reader>Ostby Hardware</a></h3>
+          <p>Customers do not arrive with a category in mind. They arrive with a dripping tap. The new site asks for the problem and answers with aisle, price and pickup time.</p>
+          <dl class="facts">
+            <div><dt>Load time on 4G</dt><dd class="mono">9.0 s to 1.1 s</dd></div>
+            <div><dt>Home page</dt><dd class="mono">9.4 MB to 480 KB</dd></div>
+            <div><dt>Package</dt><dd>14 pages, shop</dd></div>
+            <div><dt>Price</dt><dd>$8,400</dd></div>
+            <div><dt>Time</dt><dd>9 weeks</dd></div>
+          </dl>
+          <a class="link-strong" href="portfolio2.html" data-reader aria-label="Read the case of Ostby Hardware">Read the case</a>
+        </div>
+      </article>
+
+      <article class="case case-phones">
+        <div class="case-text">
+          <h3><a href="portfolio1.html" data-reader>Little Gull Ferry</a></h3>
+          <p>Seven of ten visitors stand on the pier with a phone. The old site gave them a PDF. The new one gives them the next boat and the free seats, and it works with one bar of signal.</p>
+          <dl class="facts">
+            <div><dt>Load time on 4G</dt><dd class="mono">6.7 s to 1.0 s</dd></div>
+            <div><dt>Home page</dt><dd class="mono">6.8 MB to 410 KB</dd></div>
+            <div><dt>Package</dt><dd>9 pages, 2 languages</dd></div>
+            <div><dt>Price</dt><dd>$5,900</dd></div>
+            <div><dt>Time</dt><dd>7 weeks</dd></div>
+          </dl>
+          <a class="link-strong" href="portfolio1.html" data-reader aria-label="Read the case of Little Gull Ferry">Read the case</a>
+        </div>
+        <div class="phones">
+          <figure class="phone phone-old">
+            <div class="phone-glass" role="img" aria-label="Before, on a phone: a crowded page with a red banner, a button menu, a schedule full of footnotes, advertisements and a visitor counter">
+              <div class="site ferry-old">
+                <div class="pg">
+                  <div class="fo-head"><b>LITTLE GULL FERRY</b><i>~ Your Gateway To Island Fun Since 1974 ~</i></div>
+                  <div class="fo-run">*** WELCOME ABOARD !!! *** NEW SUMMER SCHEDULE COMING SOON *** PLEASE CALL TO CONFIRM ALL TIMES *** NO REFUNDS *** WELCOME ABOARD !!! ***</div>
+                  <div class="fo-cols">
+                    <div class="fo-nav"><span>HOME</span><span>About Us</span><span>Our Fleet</span><span>Our Captain</span><span>Schedule (PDF)</span><span>Rates (PDF)</span><span>Photo Album 1</span><span>Photo Album 2</span><span>Guest Book</span><span>Links</span><span>Webmaster</span><span>Site Map</span><u>Search</u><span class="fo-field"></span></div>
+                    <div class="fo-mid">
+                      <h6>Welcome To Our Homepage!</h6>
+                      <p>Thank you for visiting the official web site of the Little Gull Ferry. We are pleased to offer our valued passengers a unique and unforgettable experience. Please <u>click here</u> to download our schedule (4.2 MB, requires reader).</p>
+                      <div class="fo-pic"><svg viewBox="0 0 24 24"><path d="M2 2h20v20H2z" fill="#fff" stroke="#888"/><path d="m6 6 8 8m0-8-8 8" stroke="#d00" stroke-width="2.4"/></svg>ferry_boat_FINAL2.bmp</div>
+                      <table>
+                        <tr><th colspan="4">SUMMER SCHEDULE 2011 (subject to change)</th></tr>
+                        <tr><td>Dep. Port A.</td><td>8:30 *</td><td>10:15 **</td><td>12:00 ***</td></tr>
+                        <tr><td>Arr. L. Gull</td><td>9:05 *</td><td>10:50 **</td><td>12:35 ***</td></tr>
+                        <tr><td>Dep. L. Gull</td><td>9:15 *</td><td>11:00 **</td><td>12:45 ***</td></tr>
+                      </table>
+                      <small>* not Tue. ** Jul/Aug only *** weather permitting, see PDF page 7</small>
+                      <div class="fo-hr"></div>
+                      <p>For your convenience please note that vehicle reservations must be made by FAX no later than 72 hours prior to departure. Drivers should arrive 45 minutes early. The management accepts no responsibility.</p>
+                      <h6>Meet Our Captain!</h6>
+                      <p>Captain Walt has been sailing these waters for over thirty years and has many stories to tell. Please <u>click here</u> to read more about Captain Walt and his dog.</p>
+                      <h6>Photo Album (click to enlarge)</h6>
+                      <div class="fo-album"><i>boat1.gif</i><i>boat2.gif</i><i>walt_dog.gif</i><i>sunset.gif</i><i>boat3.gif</i><i>pier_old.gif</i><i>fog.gif</i><i>boat4.gif</i></div>
+                      <p>All photographs are the property of the Little Gull Ferry and may not be reproduced without written permission by FAX. If a photograph does not load please wait or press Reload.</p>
+                      <div class="fo-hr"></div>
+                      <h6>Friends Of The Ferry!</h6>
+                      <p><u>Port Ansel Chamber</u> | <u>Island Fudge</u> | <u>Tide Tables</u> | <u>Lighthouse Fans</u> | <u>Kayak Page</u> | <u>Walt Jr. Plumbing</u> | <u>Cool Links</u></p>
+                      <p>We are always looking for deck hands. Applications may be picked up at the office on Mondays between 9:00 and 11:30 except on holidays.</p>
+                      <div class="fo-hr"></div>
+                      <p>This page is optimized for a resolution of 1024 x 768 pixels. If the menu does not show, please <u>click here</u>.</p>
+                    </div>
+                    <div class="fo-side">
+                      <div class="fo-new">NEWS!!!</div>
+                      <p><b>05/12:</b> New T-shirts are in! <u>More...</u></p>
+                      <p><b>03/28:</b> Schedule delayed <u>More...</u></p>
+                      <p><b>11/02:</b> Closed for season <u>More...</u></p>
+                      <div class="fo-ad">YOUR AD HERE<br>CALL NOW</div>
+                      <p class="fo-count">You are visitor<br><b>0041827</b></p>
+                      <div class="fo-wx">WEATHER<br>Error: feed not found</div>
+                      <p>Best viewed in<br>1024 x 768</p>
+                      <div class="fo-ad is-two">FREE RINGTONES</div>
+                      <p><u>Sign our guest book</u></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Before <span class="mono">6.7 s</span></figcaption>
+          </figure>
+          <figure class="phone phone-new">
+            <div class="phone-glass" role="img" aria-label="After, on a phone: a pale blue page that says next boat 10:15, 64 of 90 seats free, with a drawn ferry and all times of the day">
+              <div class="site ferry-new">
+                <div class="pg">
+                  <div class="fn-bar"><b>Little Gull Ferry</b><span>Timetable</span><span>Fares</span><span>Bring a car</span><span>The island</span><i>Buy tickets</i></div>
+                  <div class="fn-sky">
+                    <svg class="fn-scene" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax slice">
+                      <circle cx="770" cy="118" r="62" fill="#ffd34d"/>
+                      <path d="M560 236c30-34 62-40 92-62 26-19 60-22 92-6 34 17 66 14 98 34 26 16 60 18 158 34z" fill="#5b9a7c"/>
+                      <path d="M690 236c40-20 70-18 104-34 40-18 90 6 206 34z" fill="#2f6f5b"/>
+                      <path d="M852 236v-52h12v52zM849 184h18l-3-14h-12z" fill="#fff"/>
+                      <path d="M852 200h12v9h-12z" fill="#ef6a4a"/>
+                      <path d="M0 232h1000v88H0z" fill="#0b5266"/>
+                      <g>
+                        <path d="M352 214h322l-34 50H384z" fill="#0b2a3a"/>
+                        <path d="M352 214h322l-6 9H357z" fill="#ffd34d"/>
+                        <path d="M392 178h222v36H392z" fill="#fff"/>
+                        <path d="M436 148h136v30H436z" fill="#fff"/>
+                        <path d="M538 122h30v26h-30z" fill="#0b2a3a"/>
+                        <path d="M538 128h30v8h-30z" fill="#ffd34d"/>
+                        <path d="M448 156h112v11H448z" fill="#0b5266"/>
+                        <path d="M406 190h16v12h-16zM432 190h16v12h-16zM458 190h16v12h-16zM484 190h16v12h-16zM510 190h16v12h-16zM536 190h16v12h-16zM562 190h16v12h-16zM588 190h14v12h-14z" fill="#0b5266"/>
+                        <path d="M470 148v-34h4v34z" fill="#0b2a3a"/>
+                        <path d="M474 114h24l-7 7 7 7h-24z" fill="#ef6a4a"/>
+                      </g>
+                      <path d="M0 262q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v58H0z" fill="#0f6379"/>
+                      <path d="M120 74q12-14 24 0 12-14 24 0M186 100q8-10 16 0 8-10 16 0" fill="none" stroke="#0b2a3a" stroke-width="4" stroke-linecap="round" transform="translate(500 -20)"/>
+                    </svg>
+                    <div class="fn-next">
+                      <strong>Next boat<br>10:15</strong>
+                      <p>Port Ansel, pier 2. 35 minutes across.<br>64 of 90 seats are free.</p>
+                    </div>
+                  </div>
+                  <div class="fn-times"><span class="is-gone">8:30</span><span class="is-next">10:15</span><span>12:00</span><span>2:30</span><span>5:00</span><span>7:15</span><em>Same times back, 45 minutes later</em></div>
+                  <div class="fn-low">
+                    <div><b>Fares</b><p>Adult $18 return<br>Child $9, under 4 free<br>Dog $4</p></div>
+                    <div><b>Bring a car</b><p>$46 return with driver.<br>12 car spaces on every boat. Book by the evening before.</p></div>
+                    <div><b>If it is windy</b><p>We decide at 7:00 every morning and write it here first.</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>After <span class="mono">1.0 s</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="case case-right">
+        <div class="case-text">
+          <h3><a href="portfolio3.html" data-reader>Marlow Bell</a></h3>
+          <p>A piano tuner with a full calendar and an unreadable page. Four pages, one price, and the free hours sit on the keys.</p>
+          <dl class="facts">
+            <div><dt>Load time on 4G</dt><dd class="mono">5.0 s to 0.8 s</dd></div>
+            <div><dt>Home page</dt><dd class="mono">4.9 MB to 190 KB</dd></div>
+            <div><dt>Package</dt><dd>4 pages</dd></div>
+            <div><dt>Price</dt><dd>$3,500</dd></div>
+            <div><dt>Time</dt><dd>5 weeks</dd></div>
+          </dl>
+          <a class="link-strong" href="portfolio3.html" data-reader aria-label="Read the case of Marlow Bell">Read the case</a>
+        </div>
+        <div class="case-pic">
+          <div class="wipe" data-wipe style="--x: 54%">
+            <div class="wipe-new" aria-hidden="true">
+              <div class="win win-new">
+                <div class="win-bar"><i></i><i></i><i></i><span>marlowbell.example</span></div>
+                <div class="win-body">
+                  <div class="site pn-new">
+                    <div class="pg">
+                      <div class="pn-bar"><b>Marlow Bell</b><span>Tuning</span><span>Repairs</span><span>Buying a used piano</span></div>
+                      <div class="pn-say">
+                        <strong>Your piano, tuned<br> at your house.</strong>
+                        <div class="pn-facts"><p><b>$165</b>One upright or grand. No travel fee within 40 miles.</p><p><b>90 min</b>Keep the dog, turn off the radio.</p></div>
+                      </div>
+                      <div class="pn-days">Free next week. Press a key.</div>
+                      <div class="pn-keys"><i>Mon<br>9:00</i><i>Mon<br>1:00</i><i class="is-off"></i><i>Tue<br>9:00</i><i class="is-on">Tue<br>2:30</i><i class="is-off"></i><i>Wed<br>11:00</i><i class="is-off"></i><i class="is-off"></i><i>Thu<br>1:00</i><i>Thu<br>3:30</i><i>Fri<br>9:00</i><i class="is-off"></i><i>Sat<br>10:00</i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wipe-old" aria-hidden="true">
+              <div class="win win-old">
+                <div class="win-bar"><span>Marlow Bell Piano Tuning &amp; Repair ~Welcome~</span><b>_</b><b>&#9633;</b><b>&times;</b></div>
+                <div class="win-body">
+                  <div class="site pn-old">
+                    <div class="pg">
+                      <div class="po-midi">&#9654; Now playing: fur_elise.mid <span>[STOP MUSIC]</span></div>
+                      <h6>Marlow Bell Piano Tuning &amp; Repair</h6>
+                      <p class="po-sub">~*~ "Where Every Note Matters" ~*~</p>
+                      <div class="po-hr"></div>
+                      <p>Hello and welcome to my web page! My name is Marlow Bell and I have been tuning pianos since 1987. A piano is a wonderful instrument with over 230 strings and more than 12,000 individual parts, and I am passionate about each and every one of them. On these pages you will find a great deal of information about the history of the piano, which was invented around the year 1700, as well as my services, some photographs of pianos I have known, and a few favorite poems.</p>
+                      <p class="po-warn">!! PLEASE TURN ON YOUR SPEAKERS !!</p>
+                      <div class="po-doors"><span>ENTER<br>(with frames)</span><span>ENTER<br>(no frames)</span></div>
+                      <p>For prices please send me an e-mail and I will try to get back to you within a week or so. If you do not hear from me please try again, as my inbox is sometimes full.</p>
+                      <p><u>History of the Piano</u> | <u>Piano Jokes</u> | <u>Poems</u> | <u>My Photos</u> | <u>Links</u> | <u>Guestbook</u></p>
+                      <div class="po-hr"></div>
+                      <div class="po-ring">[ &lt; Prev | Random | Next &gt; ]<br>This site is a member of the Piano People Webring</div>
+                      <p class="po-small">Last updated: March 14, 2004. Under construction. Sorry for our dust!</p>
+                      <p>This page has been visited 3,118 times. Thank you for stopping by and please come again soon. Remember: a piano that is not tuned is a sad piano!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wipe-line" aria-hidden="true">
+              <span class="knob"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+              <span class="tag tag-new"><b>0.8 s</b> 190 KB</span>
+              <span class="tag tag-old"><b>5.0 s</b> 4.9 MB</span>
+            </div>
+            <p class="visually-hidden" id="pn-text">Drawing of two versions of one website. New, on the left: a light blue page that says your piano, tuned at your house, 165 dollars, with free appointments written on piano keys. Old, on the right: a black page with green lettering, background music, a long welcome text and two doors named enter.</p>
+            <input class="wipe-range" type="range" min="0" max="100" value="54" aria-label="Slide the Marlow Bell site from old to new" aria-valuetext="54 percent swept" aria-describedby="pn-text">
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Package builder. Its choices are kept in the address. -->
+    <section class="price" id="price" aria-labelledby="price-h">
+      <div class="wrap">
+        <h2 id="price-h">Build your package, see the price</h2>
+        <div class="price-grid">
+          <form class="builder" id="builder">
+            <div class="bq">
+              <label class="bq-q" for="bPages">How many pages?</label>
+              <div class="bq-pages">
+                <div class="form-range"><input class="form-range-input" type="range" id="bPages" name="pages" min="1" max="40" value="8" aria-describedby="bPagesHelp"></div>
+                <output class="bq-num" for="bPages" id="bPagesOut">8</output>
+              </div>
+              <p class="bq-help" id="bPagesHelp">Home, about, contact and one page for each service is a good start. Most of our clients end up between 5 and 14.</p>
+            </div>
+            <fieldset class="bq">
+              <legend class="bq-q">Do you sell online?</legend>
+              <div class="picks">
+                <label class="pick"><input type="radio" name="shop" value="no" checked><span>No shop</span></label>
+                <label class="pick"><input type="radio" name="shop" value="yes"><span>With a shop</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="bq">
+              <legend class="bq-q">In how many languages?</legend>
+              <div class="picks">
+                <label class="pick"><input type="radio" name="lang" value="1" checked><span>One</span></label>
+                <label class="pick"><input type="radio" name="lang" value="2"><span>Two</span></label>
+                <label class="pick"><input type="radio" name="lang" value="3"><span>Three</span></label>
+                <label class="pick"><input type="radio" name="lang" value="4"><span>Four</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="bq">
+              <legend class="bq-q">Who writes the texts?</legend>
+              <div class="picks">
+                <label class="pick"><input type="radio" name="texts" value="own"><span>We do</span></label>
+                <label class="pick"><input type="radio" name="texts" value="edit" checked><span>We do, you edit them</span></label>
+                <label class="pick"><input type="radio" name="texts" value="write"><span>You write them for us</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="bq">
+              <legend class="bq-q">Who looks after it later?</legend>
+              <div class="picks">
+                <label class="pick"><input type="radio" name="care" value="none"><span>We do it ourselves</span></label>
+                <label class="pick"><input type="radio" name="care" value="basic" checked><span>Basic care<small>Updates and backups</small></span></label>
+                <label class="pick"><input type="radio" name="care" value="full"><span>Full care<small>Two hours of changes a month too</small></span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="sum" aria-labelledby="sum-h">
+            <h3 class="visually-hidden" id="sum-h">Your package</h3>
+            <div class="sum-sheets" id="sheets" aria-hidden="true"></div>
+            <div role="status" aria-atomic="true">
+              <p class="sum-price"><span id="sumLo">$4,000</span> to <span id="sumHi">$4,600</span></p>
+              <p class="sum-weeks"><span id="sumWeeks">5 to 6 weeks</span><span id="sumCare">, then $45 a month</span></p>
+            </div>
+            <table class="sum-lines">
+              <caption class="visually-hidden">How the lower price is made up</caption>
+              <tbody id="sumLines">
+                <tr><th scope="row">Design, build and move</th><td>$2,200</td></tr>
+                <tr><th scope="row">8 pages</th><td>$1,440</td></tr>
+                <tr><th scope="row">Editing your texts</th><td>$360</td></tr>
+              </tbody>
+            </table>
+            <a class="btn-solid theme-primary btn-lg" href="#contact" id="usePlan">Send us this package</a>
+            <button class="btn-text theme-secondary" type="button" id="copyPlan">Copy a link to it</button>
+            <p class="sum-note">The lower price is the plain sum. The upper one covers what we usually find in the cupboards. You get a fixed price before we start.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="how" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 id="how-h">Six weeks of ours, seven hours of yours</h2>
+        <p class="lede">The plan for a site of 8 pages. The red blocks are the hours we need from you.</p>
+        <div class="weeks" aria-hidden="true"><span>Week 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <ol class="steps">
+          <li style="--from: 1; --to: 2"><div><h3>Talk</h3><p>One call about your customers. We agree on the list of pages and what is thrown out.</p><b>1½ hours with us</b></div></li>
+          <li style="--from: 1; --to: 3"><div><h3>Words</h3><p>We write, you correct what is wrong.</p><b>2 hours of reading</b></div></li>
+          <li style="--from: 2; --to: 4"><div><h3>Design</h3><p>The home page and one inner page, on your own phone. Two rounds of changes.</p><b>2 calls of an hour</b></div></li>
+          <li style="--from: 3; --to: 6"><div><h3>Build</h3><p>All pages, all sizes, all weighed. Nothing for you to do except send the photo you promised.</p></div></li>
+          <li style="--from: 5; --to: 7"><div><h3>Try</h3><p>You use the finished site as a customer would.</p><b>1½ hours, on your phone</b></div></li>
+          <li style="--from: 6; --to: 7"><div><h3>Switch</h3><p>We change the domain on a Tuesday morning and watch it all day.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- About and team -->
+    <section class="about" id="aboutus" aria-labelledby="about-h">
+      <div class="wrap about-top">
+        <h2 id="about-h">Four people, two projects at a time</h2>
+        <div>
+          <p class="lede">Redline has worked from one room on Herring Street since 2016, above a shop that mends fishing nets.</p>
+          <p>We only take companies with fewer than fifty people, because that is where a website is still read by the person who pays for it. No sales team, no account manager. You talk to the four people below, and each of them picks up their own phone.</p>
+          <p>When your site is good enough, we say so and send you home. About one call in five ends like that.</p>
+        </div>
+      </div>
+      <div id="team">
+        <ul class="wrap team">
+          <li>
+            <img src="img/ines-calloway.jpg" width="640" height="800" loading="lazy" alt="Ines Calloway">
+            <h3>Ines Calloway</h3>
+            <p class="role">Design, founder</p>
+            <p>Draws every site, alone, from the first sketch to the last button. Opened Redline in 2016 after nine years of making brochures that nobody could read on a phone.</p>
+            <a href="tel:+12185550141" aria-label="Call Ines Calloway, 218-555-0141">218-555-0141</a>
+          </li>
+          <li>
+            <img src="img/theo-adeyemi.jpg" width="640" height="800" loading="lazy" alt="Theo Adeyemi">
+            <h3>Theo Adeyemi</h3>
+            <p class="role">Build and speed</p>
+            <p>Writes the pages and keeps them light. Tests each one on a four-year-old phone in the stairwell, where the signal is worst.</p>
+            <a href="tel:+12185550142" aria-label="Call Theo Adeyemi, 218-555-0142">218-555-0142</a>
+          </li>
+          <li>
+            <img src="img/marcus-tuala.jpg" width="640" height="800" loading="lazy" alt="Marcus Tuala">
+            <h3>Marcus Tuala</h3>
+            <p class="role">Words and calls</p>
+            <p>Asks the questions your customers ask, then writes the answers. Used to run the counter of a boat yard.</p>
+            <a href="tel:+12185550143" aria-label="Call Marcus Tuala, 218-555-0143">218-555-0143</a>
+          </li>
+          <li>
+            <img src="img/ruth-lindqvist.jpg" width="640" height="800" loading="lazy" alt="Ruth Lindqvist">
+            <h3>Ruth Lindqvist</h3>
+            <p class="role">Moves and care</p>
+            <p>Moves domains, mail and old addresses without losing any. Answers when something breaks.</p>
+            <a href="tel:+12185550144" aria-label="Call Ruth Lindqvist, 218-555-0144">218-555-0144</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="clients" id="clients" aria-labelledby="clients-h">
+      <div class="wrap clients-grid">
+        <div class="clients-say">
+          <h2 id="clients-h">Every site we launched in two years, weighed</h2>
+          <p>Load time of the home page on a 4G phone, before and after, in seconds. Same formula as <a href="#speed">above</a>.</p>
+          <figure>
+            <blockquote><p>People used to phone and ask when the boat goes. Now they phone to ask about the dog.</p></blockquote>
+            <figcaption>Aino Carrow, Little Gull Ferry</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>They told me to delete the music. They were right about the music.</p></blockquote>
+            <figcaption>Marlow Bell, piano tuner</figcaption>
+          </figure>
+        </div>
+        <div>
+          <table class="dumb" id="client">
+            <caption class="visually-hidden">Load time of twelve client sites before and after</caption>
+            <thead><tr><th scope="col">Client</th><td aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12 s</span></td><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="portfolio1.html" data-reader>Little Gull Ferry</a><span>Island ferry, 2025</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 8.7%; width: 47.3%"></i></td>
+                <td class="mono">6.7<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.0<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="portfolio2.html" data-reader>Ostby Hardware</a><span>Hardware store, 2025</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 9.2%; width: 66.1%"></i></td>
+                <td class="mono">9.0<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.1<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="portfolio3.html" data-reader>Marlow Bell</a><span>Piano tuner, 2024</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 7.1%; width: 34.9%"></i></td>
+                <td class="mono">5.0<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">0.8<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Harrow Farm Eggs<span>Farm shop, 2025</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 9.1%; width: 89.9%"></i></td>
+                <td class="mono">11.9<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.1<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Aldous Row Bakery<span>Bakery, 2024</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 8.9%; width: 79.7%"></i></td>
+                <td class="mono">10.6<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.1<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Moravec Violins<span>Violin maker, 2024</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 9.1%; width: 72.9%"></i></td>
+                <td class="mono">9.8<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.1<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Pine Street Yoga<span>Yoga studio, 2025</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 8.8%; width: 58.4%"></i></td>
+                <td class="mono">8.1<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.1<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Kowalczyk Roofing<span>Roofer, 2024</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 8.6%; width: 54.1%"></i></td>
+                <td class="mono">7.5<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.0<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Sato Bicycle Repair<span>Bicycle shop, 2025</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 8.1%; width: 42.7%"></i></td>
+                <td class="mono">6.1<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.0<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Fenwick Road Vet<span>Animal clinic, 2024</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 8.3%; width: 38.9%"></i></td>
+                <td class="mono">5.7<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">1.0<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Delgado Auto Glass<span>Car glass, 2025</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 7.4%; width: 27.1%"></i></td>
+                <td class="mono">4.1<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">0.9<span class="visually-hidden"> seconds</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Two Rivers Books<span>Bookkeeper, 2024</span></th>
+                <td class="dots" aria-hidden="true"><i style="left: 7.0%; width: 19.4%"></i></td>
+                <td class="mono">3.2<span class="visually-hidden"> seconds</span></td>
+                <td class="mono">0.8<span class="visually-hidden"> seconds</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="btn-outline theme-secondary btn-lg more" type="button" id="moreSites" aria-expanded="false" aria-controls="client" hidden>Show all twelve</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Writing -->
+    <section class="blog" id="blog" aria-labelledby="blog-h">
+      <div class="wrap">
+        <h2 id="blog-h">Things we explain every week</h2>
+        <ul class="posts">
+          <li>
+            <a href="blog-single1.html" data-reader>
+              <span class="post-fig" aria-hidden="true">
+                <svg class="fig" viewBox="0 0 320 150" role="img" aria-label="Four phone screens at one, two, four and six seconds. The first three are empty.">
+                  <g class="fig-line"><rect x="8" y="8" width="64" height="112" rx="7"/><rect x="88" y="8" width="64" height="112" rx="7"/><rect x="168" y="8" width="64" height="112" rx="7"/><rect x="248" y="8" width="64" height="112" rx="7"/></g>
+                  <path class="fig-red" d="M8 14a6 6 0 0 1 6-6h8v5H8zM88 14a6 6 0 0 1 6-6h20v5H88zM168 14a6 6 0 0 1 6-6h42v5h-48z"/>
+                  <path class="fig-grey" d="M176 30h30v6h-30z"/>
+                  <path class="fig-ink" d="M256 22h34v7h-34zM256 33h24v7h-24zM256 98h48v14h-48z"/>
+                  <path class="fig-grey" d="M256 48h48v42h-48z"/>
+                  <g class="fig-mono"><text x="40" y="141">1 s</text><text x="120" y="141">2 s</text><text x="200" y="141">4 s</text><text x="280" y="141">6 s</text></g>
+                </svg>
+              </span>
+              <span class="post-text">
+                <strong>Is your website slow? Four minutes, one phone</strong>
+                <span>You do not need a tool or a report. You need your own phone, the back stairs and somebody who has never seen the site.</span>
+              </span>
+              <span class="post-meta"><span>Theo Adeyemi</span> <time datetime="2026-05-12">May 12, 2026</time> <span>4 minutes</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="blog-single2.html" data-reader>
+              <span class="post-fig" aria-hidden="true">
+                <svg class="fig" viewBox="0 0 320 150" role="img" aria-label="Three old addresses on the left, each with an arrow to a new address on the right.">
+                  <g class="fig-grey"><path d="M8 14h112v26H8zM8 58h92v26H8zM8 102h124v26H8z"/></g>
+                  <g class="fig-ink"><path d="M212 14h100v26H212zM212 80h100v26H212z"/></g>
+                  <g class="fig-redline"><path d="M126 27h76m-8-6 8 6-8 6M106 71h42c24 0 28 22 54 22m-9-5 9 5-8 7M138 115h16c22 0 24-20 48-21"/></g>
+                  <g class="fig-small"><text x="16" y="31">/rates.php?id=7</text><text x="16" y="75">/page2.htm</text><text x="16" y="119">/new_contact2.asp</text></g>
+                  <g class="fig-small fig-inv"><text x="222" y="31">/fares</text><text x="222" y="97">/contact</text></g>
+                </svg>
+              </span>
+              <span class="post-text">
+                <strong>What to keep when you throw out your old website</strong>
+                <span>The design can go today. The addresses, the domain and three kinds of text cannot. A list to work through before anybody presses delete.</span>
+              </span>
+              <span class="post-meta"><span>Ruth Lindqvist</span> <time datetime="2026-03-24">March 24, 2026</time> <span>5 minutes</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="blog-single3.html" data-reader>
+              <span class="post-fig" aria-hidden="true">
+                <svg class="fig" viewBox="0 0 320 150" role="img" aria-label="Outline of an old home page. Seven parts are crossed out in red, the phone number stays.">
+                  <rect class="fig-line" x="8" y="8" width="304" height="134" rx="4"/>
+                  <path class="fig-grey" d="M18 18h180v34H18zM18 60h84v36H18zM110 60h88v16h-88zM110 82h88v14h-88zM206 40h96v24h-96zM206 72h96v24h-96zM18 104h128v28H18z"/>
+                  <path class="fig-ink" d="M206 18h96v14h-96zM154 104h148v28H154z"/>
+                  <path class="fig-redline" d="m18 52 180-34M18 96l84-36M110 76l88-16M110 96l88-14M206 64l96-24M206 96l96-24M18 132l128-28"/>
+                </svg>
+              </span>
+              <span class="post-text">
+                <strong>Seven things we take off almost every home page</strong>
+                <span>Nobody has ever phoned one of our clients to ask where the welcome text went. Here is what usually leaves, and what stands there instead.</span>
+              </span>
+              <span class="post-meta"><span>Marcus Tuala</span> <time datetime="2026-02-10">February 10, 2026</time> <span>5 minutes</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="ask" id="questions" aria-labelledby="ask-h">
+      <div class="wrap ask-grid">
+        <h2 id="ask-h">Asked on the first call</h2>
+        <div class="accordion accordion-flush">
+          <details class="accordion-item" name="ask" open>
+            <summary class="accordion-header"><h3>Who owns the site?</h3><svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+            <div class="accordion-body">You do: files, texts, photos and domain. If you leave us, you get a folder that any other developer can open.</div>
+          </details>
+          <details class="accordion-item" name="ask">
+            <summary class="accordion-header"><h3>Will I lose my place in the search results?</h3><svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+            <div class="accordion-body">Positions move for a few weeks after any big change, and nobody can promise you a rank. We keep the texts people find you with and forward every old address. <a href="blog-single2.html" data-reader>This is the list we work through.</a></div>
+          </details>
+          <details class="accordion-item" name="ask">
+            <summary class="accordion-header"><h3>Can I change texts and prices myself?</h3><svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+            <div class="accordion-body">Yes. You get an editor for texts, prices, photos and opening hours, and half an hour with Ruth to learn it. The layout stays out of reach, which protects you on a tired evening.</div>
+          </details>
+          <details class="accordion-item" name="ask">
+            <summary class="accordion-header"><h3>When do I pay?</h3><svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+            <div class="accordion-body">A third when we start, a third when you have approved the design, a third two weeks after the switch. The price is fixed in writing before the first third.</div>
+          </details>
+          <details class="accordion-item" name="ask">
+            <summary class="accordion-header"><h3>What do you not do?</h3><svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+            <div class="accordion-body">Logos, apps, advertising and social media posts. We know people who do these well and will give you their numbers.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap contact-grid">
+        <div class="contact-side">
+          <h2 id="contact-h">Send us the address you avoid showing</h2>
+          <p>Marcus looks at it on a phone and writes back within one working day: what is slow, what is worth keeping, and whether you need us at all.</p>
+          <p class="contact-ways"><a href="tel:+12185550140">218-555-0140</a><br><a href="mailto:hello@redline.example.com">hello@redline.example.com</a></p>
+          <address>418 Herring Street, second floor<br>Duluth, MN 55802<br>Monday to Friday, 9 to 5</address>
+        </div>
+        <form class="contact-form" id="contactForm" data-demo-form="keep" data-bs-validate novalidate>
+          <div class="field field-wide">
+            <label class="form-label" for="cSite">Address of your website now</label>
+            <input class="form-control form-control-lg" type="text" id="cSite" name="site" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" required pattern="\S+\.\S{2,}" aria-describedby="cSiteErr" placeholder="yourcompany.example">
+            <p class="invalid-feedback" id="cSiteErr">Write the address with its ending, for example yourcompany.com. If you have none, write none.yet</p>
+          </div>
+          <div class="field">
+            <label class="form-label" for="cName">Your name</label>
+            <input class="form-control form-control-lg" type="text" id="cName" name="name" autocomplete="name" required aria-describedby="cNameErr">
+            <p class="invalid-feedback" id="cNameErr">Tell us who to write to.</p>
+          </div>
+          <div class="field">
+            <label class="form-label" for="cMail">Email</label>
+            <input class="form-control form-control-lg" type="email" id="cMail" name="email" autocomplete="email" required aria-describedby="cMailErr">
+            <p class="invalid-feedback" id="cMailErr">An address like name@company.com, so the answer can reach you.</p>
+          </div>
+          <div class="field field-wide">
+            <label class="form-label" for="cNote">What bothers you most about it? <span>(optional)</span></label>
+            <textarea class="form-control form-control-lg" id="cNote" name="note" rows="4"></textarea>
+          </div>
+          <div class="field field-wide carried" id="carried">
+            <p class="carried-h">Your package</p>
+            <p id="carriedText">No package chosen yet. You can send the form without one, or <a href="#price">build one first</a>.</p>
+            <p class="carried-acts" id="carriedActs" hidden><a href="#price">Change it</a> <button class="link-btn" type="button" id="dropPlan">Send without it</button></p>
+            <input type="hidden" name="package" id="cPlan">
+          </div>
+          <div class="field field-wide send">
+            <button class="btn-solid theme-primary btn-lg" type="submit">Send the address</button>
+            <p id="contactDone" role="status">We use your details to answer you and for nothing else.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p class="foot-name">Redline</p>
+      <address>
+        418 Herring Street, second floor<br>
+        Duluth, MN 55802<br>
+        Monday to Friday, 9 to 5
+      </address>
+      <p>
+        <a href="tel:+12185550140">218-555-0140</a><br>
+        <a href="mailto:hello@redline.example.com">hello@redline.example.com</a>
+      </p>
+      <ul>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#price">Prices</a></li>
+        <li><a href="#blog">Writing</a></li>
+        <li><a href="typography.html">Style page</a></li>
+      </ul>
+      <p class="foot-small">The client sites shown here are invented and drawn for this page. © <span data-year>2026</span> Redline.</p>
+    </div>
+  </footer>
+
+  <!-- Projects and articles open here. Their address goes into the address bar, so a link or a reload shows the full page. -->
+  <dialog class="dialog dialog-scrollable lg-down:dialog-fullscreen reader" id="reader" tabindex="-1" aria-label="Project or article">
+    <div class="dialog-header reader-bar">
+      <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      <a class="reader-address" id="readerAddress" href="index.html">index.html</a>
+      <button type="button" class="btn-icon" id="readerClose" aria-label="Close and go back">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="readerBody"></div>
+  </dialog>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

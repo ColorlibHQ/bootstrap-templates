@@ -25,6 +25,7 @@
 import { execFileSync, spawn } from 'node:child_process'
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { join, resolve, basename } from 'node:path'
+import { createServer } from 'node:net'
 import { chromium } from 'playwright'
 
 const DIR = resolve(process.argv[2] || '.')
@@ -32,9 +33,14 @@ const heroFlag = process.argv.indexOf('--hero')
 const HERO = heroFlag > -1 ? process.argv[heroFlag + 1] : null
 const NAME = basename(DIR)
 
-// Derived from the directory name so several templates can verify in parallel
-// without fighting over a port.
-const PORT = 8123 + (NAME.length % 40) + (NAME.charCodeAt(0) % 17)
+// Ask the system for a free port. A port derived from the name let two templates
+// share one, and the second run then silently tested the first one's pages.
+const PORT = await new Promise((done, bad) => {
+  const probe = createServer().once('error', bad).listen(0, () => {
+    const { port } = probe.address()
+    probe.close(() => done(port))
+  })
+})
 
 const sh = (cmd, args, opts = {}) =>
   execFileSync(cmd, args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, ...opts })

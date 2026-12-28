@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Truck — Interstate</title>
+  <meta name="description" content="Tell us what has to move and where. A dispatcher answers with a firm truckload price within the hour, day or night, from four terminals across the country.">
+  <meta name="theme-color" content="#17191a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23006747'/%3E%3Cpath d='M16.5 6h7L31 34H9Z' fill='%23fff'/%3E%3Cpath d='M20 8.5v4M20 17v5M20 27v6.5' stroke='%23006747' stroke-width='2.6'/%3E%3C/svg%3E">
+  <script>try { document.documentElement.dataset.bsTheme = localStorage.getItem('bs6-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch { document.documentElement.dataset.bsTheme = 'light' }</script>
+  <link rel="preload" href="assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body class="home-photo">
+<a class="skip visually-hidden-focusable" href="#main">Skip to the content</a>
+
+<!-- Header, the same on every page -->
+<header class="site-header">
+  <div class="container site-bar">
+    <a class="wordmark" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7"/><path d="M16.5 6h7L31 34H9Z"/><path class="logo-lane" d="M20 8.5v4M20 17v5M20 27v6.5"/></svg>Interstate</a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li>
+          <button class="top-link" type="button" data-bs-toggle="menu" aria-expanded="false">Services <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+          <div class="menu svc-menu">
+              <a class="menu-item svc-item" href="trucking.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 7h46q3 0 3 3v23c0 13-12 20-26 26C18 53 6 46 6 33V10q0-3 3-3Z"/><text x="32" y="38" text-anchor="middle">10</text></svg><span><b>Trucking</b><small>from $2.30 a mile</small></span></a>
+              <a class="menu-item svc-item" href="freight-management.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 7h26q2.5 0 4 2.2L60 29.5q1.5 2.5 0 5L49 54.8Q47.5 57 45 57H19q-2.5 0-4-2.2L4 34.5q-1.5-2.5 0-5L15 9.2Q16.5 7 19 7Z"/><text x="32" y="41" text-anchor="middle">20</text></svg><span><b>Freight management</b><small>from $17 a load</small></span></a>
+              <a class="menu-item svc-item" href="shipping.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 11h33q2.5 0 4 1.8L59 30q1.7 2 0 4L45 51.2Q43.5 53 41 53H8q-3 0-3-3V14q0-3 3-3Z"/><text x="27" y="41" text-anchor="middle">30</text></svg><span><b>Shipping and tracking</b><small>included</small></span></a>
+              <a class="menu-item svc-item" href="air.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M28 7q4-5 8 0l23 42q3 8-5 8H10q-8 0-5-8Z"/><text x="32" y="49" text-anchor="middle">40</text></svg><span><b>Air freight</b><small>from $0.95 a pound</small></span></a>
+              <a class="menu-item svc-item" href="marine.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 7h46q3 0 3 3v38c-8 9-15-3-26 5-11 8-18-4-26 2V10q0-3 3-3Z"/><text x="32" y="37" text-anchor="middle">50</text></svg><span><b>Ocean freight</b><small>$150 a booking</small></span></a>
+              <a class="menu-item svc-item" href="moving.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M29 6q3-2.2 6 0l22 16q2 1.5 2 4v28q0 3-3 3H8q-3 0-3-3V26q0-2.5 2-4Z"/><text x="32" y="46" text-anchor="middle">60</text></svg><span><b>Moving and storage</b><small>from $165 an hour</small></span></a>
+            <a class="menu-item svc-all" href="service.html">Compare all services <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M12 4.5 19.5 12 12 19.5"/></svg></a>
+          </div>
+        </li>
+        <li><a class="top-link" href="trucking.html#rates">Rates</a></li>
+        <li><a class="top-link" href="shipping.html#track">Track a load</a></li>
+        <li>
+          <button class="top-link" type="button" data-bs-toggle="menu" aria-expanded="false">Company <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+          <div class="menu">
+              <a class="menu-item" href="about.html">About us</a>
+              <a class="menu-item" href="our-people.html">Our people</a>
+              <a class="menu-item" href="career.html">Careers</a>
+              <a class="menu-item" href="blog.html">Road notes</a>
+              <a class="menu-item" href="faq.html">Questions</a>
+          </div>
+        </li>
+        <li><a class="top-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="bar-phone num" href="tel:+18165550140"><small>Dispatch, day and night</small>(816) 555-0140</a>
+    <button class="bar-btn" type="button" id="themeToggle" aria-label="Dark mode">
+      <svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+      <svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    </button>
+    <button class="bar-btn bar-menu" type="button" data-bs-toggle="drawer" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open the menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Menu on phones -->
+<dialog class="drawer drawer-end site-drawer" id="siteMenu" tabindex="-1" aria-labelledby="siteMenuTitle">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="siteMenuTitle">Menu</h2>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close the menu"></button>
+  </div>
+  <div class="drawer-body">
+    <nav aria-label="All pages">
+      <ul class="drawer-svc">
+        <li><a href="trucking.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 7h46q3 0 3 3v23c0 13-12 20-26 26C18 53 6 46 6 33V10q0-3 3-3Z"/><text x="32" y="38" text-anchor="middle">10</text></svg>Trucking</a></li>
+        <li><a href="freight-management.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 7h26q2.5 0 4 2.2L60 29.5q1.5 2.5 0 5L49 54.8Q47.5 57 45 57H19q-2.5 0-4-2.2L4 34.5q-1.5-2.5 0-5L15 9.2Q16.5 7 19 7Z"/><text x="32" y="41" text-anchor="middle">20</text></svg>Freight management</a></li>
+        <li><a href="shipping.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 11h33q2.5 0 4 1.8L59 30q1.7 2 0 4L45 51.2Q43.5 53 41 53H8q-3 0-3-3V14q0-3 3-3Z"/><text x="27" y="41" text-anchor="middle">30</text></svg>Shipping and tracking</a></li>
+        <li><a href="air.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M28 7q4-5 8 0l23 42q3 8-5 8H10q-8 0-5-8Z"/><text x="32" y="49" text-anchor="middle">40</text></svg>Air freight</a></li>
+        <li><a href="marine.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 7h46q3 0 3 3v38c-8 9-15-3-26 5-11 8-18-4-26 2V10q0-3 3-3Z"/><text x="32" y="37" text-anchor="middle">50</text></svg>Ocean freight</a></li>
+        <li><a href="moving.html"><svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M29 6q3-2.2 6 0l22 16q2 1.5 2 4v28q0 3-3 3H8q-3 0-3-3V26q0-2.5 2-4Z"/><text x="32" y="46" text-anchor="middle">60</text></svg>Moving and storage</a></li>
+      </ul>
+      <ul class="drawer-com">
+        <li><a href="service.html">Compare all services</a></li>
+        <li><a href="trucking.html#rates">Rates</a></li>
+        <li><a href="shipping.html#track">Track a load</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="our-people.html">Our people</a></li>
+        <li><a href="career.html">Careers</a></li>
+        <li><a href="blog.html">Road notes</a></li>
+        <li><a href="faq.html">Questions</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn-solid theme-signal btn-lg" href="tel:+18165550140">Call dispatch (816) 555-0140</a>
+  </div>
+</dialog>
+
+<main id="main">
+  <!-- Tell us about the load -->
+  <section class="book on-dark" id="main-carousel">
+    <picture class="book-photo">
+      <source type="image/avif" srcset="img/trailer-dusk-sm.avif 1000w, img/trailer-dusk.avif 2000w" sizes="100vw">
+      <img src="img/trailer-dusk.jpg" alt="The side of a white trailer behind a tractor, pink with evening light" width="2000" height="1209" fetchpriority="high">
+    </picture>
+    <div class="container book-in">
+      <form class="book-form" id="quote" data-demo-form data-bs-validate novalidate aria-labelledby="bookTitle">
+        <h2 class="t-3" id="bookTitle">Tell us about the load</h2>
+        <div class="book-grid">
+          <div class="form-field">
+            <label class="form-label" for="bkFrom">Pickup city</label>
+            <input class="form-control" id="bkFrom" name="from" type="text" required placeholder="Topeka, KS">
+            <div class="invalid-feedback">Enter the city and state where we load.</div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="bkTo">Delivery city</label>
+            <input class="form-control" id="bkTo" name="to" type="text" required placeholder="Memphis, TN">
+            <div class="invalid-feedback">Enter the city and state where we unload.</div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="bkDate">Pickup day</label>
+            <input class="form-control" id="bkDate" name="date" type="date" required>
+            <div class="invalid-feedback">Pick a day. You can change it later.</div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="bkEquip">Equipment</label>
+            <select class="form-control form-control-caret" id="bkEquip" name="equip"><option>Dry van</option><option>Reefer</option><option>Flatbed</option><option>Not sure yet</option></select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-field span-2">
+            <label class="form-label" for="bkWhat">What is it, and how heavy?</label>
+            <input class="form-control" id="bkWhat" name="freight" type="text" required placeholder="24 pallets of bottled water, 41,000 lb">
+            <div class="invalid-feedback">Describe the freight in a few words, with its weight.</div>
+          </div>
+          <div class="form-field span-2">
+            <label class="form-label" for="bkTel">Phone for the answer</label>
+            <input class="form-control" id="bkTel" name="tel" type="tel" required autocomplete="tel" pattern="[0-9 +\(\)\-]{10,}" placeholder="(785) 555-0123">
+            <div class="invalid-feedback">Enter a phone number with its area code.</div>
+          </div>
+        </div>
+        <button class="btn-solid theme-signal btn-lg" type="submit" data-done-text="Demo: nothing was sent">Get a firm price within the hour</button>
+        <p class="small">Only want a rough figure? <a href="trucking.html#rates">Use the rate tool</a>.</p>
+      </form>
+      <h1>We have the truck. What’s the&nbsp;load?</h1>
+    </div>
+  </section>
+
+  <!-- Our three trailer types -->
+  <section class="kinds on-dark" aria-label="Our three trailer types">
+    <a class="kind" href="trucking.html?equip=van#rates">
+      <picture>
+        <source type="image/avif" srcset="img/van-storm-sm.avif 800w, img/van-storm.avif 1600w" sizes="(width >= 1024px) 50vw, 100vw">
+        <img src="img/van-storm.jpg" alt="A white tractor with a dry van trailer below dark mountains" width="1600" height="900" loading="lazy">
+      </picture>
+      <span><b>Dry van</b> 44,000 lb, 26 pallets<br><span class="num">$2.30 a mile</span></span>
+    </a>
+    <a class="kind" href="trucking.html?equip=reefer#rates">
+      <picture>
+        <source type="image/avif" srcset="img/reefer-dawn-sm.avif 800w, img/reefer-dawn.avif 1600w" sizes="(width >= 1024px) 50vw, 100vw">
+        <img src="img/reefer-dawn.jpg" alt="A dark tractor with a polished refrigerated trailer on an open lot at dawn" width="1600" height="1000" loading="lazy">
+      </picture>
+      <span><b>Reefer</b> −10 to 65 °F, 42,500 lb<br><span class="num">$2.75 a mile</span></span>
+    </a>
+    <a class="kind" href="trucking.html?equip=flatbed#rates">
+      <picture>
+        <source type="image/avif" srcset="img/lowboy-sm.avif 800w, img/lowboy.avif 1400w" sizes="(width >= 1024px) 50vw, 100vw">
+        <img src="img/lowboy.jpg" alt="An orange tractor carrying a yellow excavator on an open trailer" width="1400" height="790" loading="lazy">
+      </picture>
+      <span><b>Flatbed</b> steel, lumber, machines<br><span class="num">$2.95 a mile</span></span>
+    </a>
+  </section>
+
+  <!-- After you press the button -->
+  <section class="section">
+    <div class="container two">
+      <h2 class="t-1 c5">After you press the button</h2>
+      <ol class="steps c6 off7">
+        <li id="fast"><h3>Within 60 minutes: a price</h3><p>A dispatcher calls or writes with one number. It includes fuel, and it is good for 48 hours.</p></li>
+        <li><h3>The same day: a truck</h3><p>You get the tractor and trailer number, the driver’s first name and a load number to follow.</p></li>
+        <li id="trackable"><h3>On the road: no silence</h3><p>We call if the delivery moves by more than 30 minutes. If you hear nothing, the load is on time.</p></li>
+        <li><h3>At the dock: the paper</h3><p>The signed delivery paper reaches your inbox before the truck has left the yard.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 148 tractors, 412 trailers, no middleman -->
+  <section class="wide-photo on-dark" id="reliable">
+    <picture class="wide-img">
+      <source type="image/avif" srcset="img/desert-road-sm.avif 900w, img/desert-road.avif 1800w" sizes="100vw">
+      <img src="img/desert-road.jpg" alt="An empty two-lane road runs through desert toward sunlit mountains" width="1800" height="1000" loading="lazy">
+    </picture>
+    <div class="container">
+      <h2 class="t-1">148 tractors, 412 trailers, no middleman</h2>
+      <p class="lede lede-wide">When you book a truck here, you get one of ours, with a driver on our payroll. If we have no truck for your lane, we say so.</p>
+      <a class="btn-solid theme-signal btn-lg" href="about.html">Read about the company</a>
+    </div>
+  </section>
+
+  <!-- And when a truck is not enough -->
+  <section class="section">
+    <div class="container mosaic">
+      <h2 class="t-2">And when a truck is not enough</h2>
+      <a class="tile tile-a" href="marine.html"><picture class="photo">
+        <source type="image/avif" srcset="img/cranes-dusk-sm.avif 800w, img/cranes-dusk.avif 1600w" sizes="(width >= 1024px) 58vw, 100vw">
+        <img src="img/cranes-dusk.jpg" alt="Port cranes in silhouette behind a lit pier at dusk" width="1600" height="1000" loading="lazy">
+      </picture><span><b>Ocean freight</b> containers from four ports</span></a>
+      <a class="tile tile-b" href="air.html"><picture class="photo">
+        <source type="image/avif" srcset="img/air-pallet-sm.avif 800w, img/air-pallet.avif 1200w" sizes="(width >= 1024px) 40vw, 100vw">
+        <img src="img/air-pallet.jpg" alt="A netted air cargo pallet inside a yellow loading lift" width="1200" height="900" loading="lazy">
+      </picture><span><b>Air freight</b> the part that cannot wait</span></a>
+      <a class="tile tile-c" href="moving.html"><picture class="photo">
+        <source type="image/avif" srcset="img/room-sm.avif 800w, img/room.avif 1400w" sizes="(width >= 1024px) 40vw, 100vw">
+        <img src="img/room.jpg" alt="A bright living room with a sofa, a chest of drawers and a lamp" width="1400" height="800" loading="lazy">
+      </picture><span><b>Moving</b> one crew, both ends</span></a>
+      <a class="tile tile-d" href="shipping.html#track"><picture class="photo">
+        <source type="image/avif" srcset="img/racks-sm.avif 800w, img/racks.avif 1400w" sizes="(width >= 1024px) 58vw, 100vw">
+        <img src="img/racks.jpg" alt="Wrapped pallets stacked on high warehouse racks" width="1400" height="900" loading="lazy">
+      </picture><span><b>Tracking</b> look up a load right now</span></a>
+    </div>
+  </section>
+
+  <!-- Phone number -->
+  <section class="callband">
+    <div class="container">
+      <p>Rather talk? Someone is awake.</p>
+      <a class="num" href="tel:+18165550140">(816) 555-0140</a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer, the same on every page -->
+<footer class="site-footer">
+  <div class="container">
+    <ul class="foot-terminals">
+      <li>
+        <b>Kansas City</b>
+        <span>2840 Levee Road<br>Kansas City, MO 64120</span>
+        <a class="num" href="tel:+18165550140">(816) 555-0140</a>
+      </li>
+      <li>
+        <b>Columbus</b>
+        <span>1175 Alum Crossing Drive<br>Columbus, OH 43207</span>
+        <a class="num" href="tel:+16145550162">(614) 555-0162</a>
+      </li>
+      <li>
+        <b>Dallas</b>
+        <span>4410 Mesquite Yard Road<br>Dallas, TX 75217</span>
+        <a class="num" href="tel:+12145550118">(214) 555-0118</a>
+      </li>
+      <li>
+        <b>Salt Lake City</b>
+        <span>965 West Depot Loop<br>Salt Lake City, UT 84104</span>
+        <a class="num" href="tel:+18015550175">(801) 555-0175</a>
+      </li>
+    </ul>
+    <div class="foot-links">
+      <a class="wordmark" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7"/><path d="M16.5 6h7L31 34H9Z"/><path class="logo-lane" d="M20 8.5v4M20 17v5M20 27v6.5"/></svg>Interstate</a>
+      <ul>
+        <li><a href="trucking.html">Trucking</a></li>
+        <li><a href="freight-management.html">Freight management</a></li>
+        <li><a href="shipping.html">Shipping and tracking</a></li>
+        <li><a href="air.html">Air freight</a></li>
+        <li><a href="marine.html">Ocean freight</a></li>
+        <li><a href="moving.html">Moving and storage</a></li>
+      </ul>
+      <ul>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="our-people.html">Our people</a></li>
+        <li><a href="career.html">Careers</a></li>
+        <li><a href="blog.html">Road notes</a></li>
+        <li><a href="faq.html">Questions</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a href="index2.html" aria-current="page">Photo home page</a></li>
+        <li><a href="typography.html">Style page</a></li>
+        <li><a href="mailto:dispatch@example.com">dispatch@example.com</a></li>
+      </ul>
+    </div>
+    <p class="foot-legal">© <span data-year>2026</span> Interstate. Rates on this site are estimates until a dispatcher confirms them in writing.</p>
+  </div>
+</footer>
+</body>
+</html>

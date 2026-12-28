@@ -1,0 +1,83 @@
+{
+  "slug": "redline",
+  "title": "Redline — Free Bootstrap 6 Web Design Agency Website Template",
+  "excerpt": "Bootstrap 6 site for a small web design agency: a red line sweeps old client websites into new ones, beside a price builder, a load-time check and full case pages.",
+  "summary": "Redline is a Bootstrap 6 template for a web design agency that rebuilds old websites. A red line runs through the first screen and wipes from an old, crowded client site to the new one; visitors drag it, tap it or use the arrow keys. A load-time check compares any page size on four connections and shows the formula. A package builder turns pages, shop, languages, texts and care into a price range and a number of weeks, keeps the choice in the address and carries it into the contact form. Three case pages and three articles are complete pages that also open in a dialog. The client sites are drawn in HTML and CSS, each in an old and a new version. It has light and dark mode and uses no jQuery.",
+  "features": [
+    "Before and after slider for mouse, touch and arrow keys, built on a range input with a spoken value",
+    "Load-time check with page size, four connections, the formula and a real-time comparison",
+    "Package builder with price range and weeks, kept in the address and carried into the contact form",
+    "Three case pages with old and new version, page weight by part, price and time",
+    "Cases and articles open in a Bootstrap dialog with their own address and a working back button",
+    "Three invented client sites, each drawn in an old and a new version with HTML and CSS",
+    "Load times of twelve client sites as a chart inside a real table",
+    "Prices, weeks and connection speeds stand together at the top of one script; the pages are plain HTML",
+    "Light and dark mode, each with its own colors",
+    "Hanken Grotesk and IBM Plex Mono, self-hosted; no jQuery"
+  ],
+  "pages": {
+    "count": 8,
+    "list": [
+      "index.html",
+      "portfolio1.html",
+      "portfolio2.html",
+      "portfolio3.html",
+      "blog-single1.html",
+      "blog-single2.html",
+      "blog-single3.html",
+      "typography.html"
+    ]
+  },
+  "jquery": false,
+  "categories": [
+    "bootstrap-6",
+    "agency",
+    "portfolio"
+  ],
+  "yoastTitle": "Redline — Free Bootstrap 6 Web Design Agency Template",
+  "yoastDesc": "Free Bootstrap 6 template for a web design agency: before and after slider, load-time check, package price builder, case pages and dark mode.",
+  "intro": "Redline is a free <strong>Bootstrap 6</strong> website template for web design agencies and freelancers who rebuild old websites. A red line runs through the first screen, with the client's old, crowded site on one side and the new one on the other. Visitors drag it with a mouse, a finger or the arrow keys.",
+  "note": "The rest of the page argues with numbers. A load-time check shows what a page of any size costs on four connections, and a package builder turns pages, shop, languages and care into a price range and a number of weeks, then hands the choice to the contact form.",
+  "shots": [
+    [
+      "portfolio1.html",
+      "A case page of Redline with the old and the new website of a ferry company"
+    ],
+    [
+      "index.html#price",
+      "The package builder of Redline with a price range and the number of weeks"
+    ]
+  ],
+  "bestFor": [
+    "Web design studios and freelancers who redo existing sites",
+    "Agencies that sell fixed packages",
+    "Performance and accessibility consultants",
+    "Anyone with before and after work to show"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript, no jQuery",
+    "8 pages plus a 404 page: main page, three cases, three articles and a style page",
+    "Light and dark mode",
+    "Hanken Grotesk and IBM Plex Mono, self-hosted; nothing loaded from other servers",
+    "The sample client sites are drawn in HTML and CSS, no screenshots needed to start"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Prices, weeks and connection speeds stand together at the top of <code>assets/js/main.js</code>. The slider takes two pictures of your own client sites instead of the drawn ones; the README shows how. The contact form needs a form service or your own backend.",
+  "faq": [
+    [
+      "Can I use screenshots in the before and after slider?",
+      "Yes. Each side of the slider is a layer that can hold a picture. The README explains the few lines to change."
+    ],
+    [
+      "How does the load-time check calculate?",
+      "It adds four round trips of delay to the time the data needs on the chosen connection. The formula is printed below the result, so nobody has to believe it blindly."
+    ],
+    [
+      "Is Redline free for client work?",
+      "Yes. It is free for personal and commercial projects, client websites included. Attribution is welcome and not required. The full terms are on the uiCookies license page."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Redline carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ]
+}

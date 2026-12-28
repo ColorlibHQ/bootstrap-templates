@@ -1,0 +1,18 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/ines-calloway.jpg   https://images.unsplash.com/photo-1580489944761-15a19d654956
+  img/theo-adeyemi.jpg    https://images.unsplash.com/photo-1566492031773-4f4e44671857
+  img/marcus-tuala.jpg    https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d
+  img/ruth-lindqvist.jpg  https://images.unsplash.com/photo-1494790108377-be9c29b29330
+  Portraits are cropped. The people shown have no connection with the names in
+  the text. Replace them with your own team.
+
+DRAWINGS
+  The client websites, phones and article figures are drawn for this template
+  in HTML, CSS and SVG. The companies are invented.
+
+FONTS (SIL Open Font License 1.1, texts in assets/fonts)
+  Hanken Grotesk   https://github.com/marcologous/hanken-grotesk
+  IBM Plex Mono    https://github.com/IBM/plex
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com

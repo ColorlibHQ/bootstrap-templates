@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style sheet: type, colour, buttons, forms. Raster</title>
+<meta name="description" content="The type scale, colours, buttons, form fields, table and accordion used on this site, ready to copy into a new page of your own.">
+<meta name="theme-color" content="#fb255b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fb255b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23111' d='M8 5h17v6H15v4h8v6h-8v11H8z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var m=localStorage.getItem('bs6-theme');document.documentElement.dataset.bsTheme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+</head>
+<body>
+
+<a class="skip visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- Header, the same on every page -->
+<header class="site-header">
+  <nav class="navbar lg:navbar-expand" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Raster</a>
+    <p class="site-tag">Graphic design studio<br>London and New York</p>
+    <dialog class="drawer drawer-end nav-drawer" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="navDrawerLabel">Menu</h2>
+        <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+      </div>
+      <div class="drawer-body">
+        <ul class="nav navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </dialog>
+    <div class="site-tools">
+      <button class="btn-plain" type="button" id="themeToggle" aria-label="Dark mode"><span class="mode-dot" aria-hidden="true"></span></button>
+      <button class="btn-plain" type="button" data-bs-toggle="drawer" data-bs-target="#basket" aria-controls="basket">Basket <span data-basket-count>0</span></button>
+      <button class="btn-plain navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Page title -->
+<section class="g page-head" aria-labelledby="page-title">
+  <h1 class="huge span-12" id="page-title">Style sheet</h1>
+  <p class="lead-text span-5">The parts this site is built from. Copy any of them into a new page.</p>
+</section>
+
+<!-- Type sizes -->
+<section class="band" aria-labelledby="ts-title">
+  <div class="g"><h2 class="display span-9" id="ts-title">Type</h2></div>
+  <ul class="scale">
+    <li class="g">
+      <p class="span-2 cap"><b>Mega</b><br><code>.mega</code><br>Page names, one word</p>
+      <p class="span-10 scale-sample mega">Work</p>
+    </li>
+    <li class="g">
+      <p class="span-2 cap"><b>Huge</b><br><code>.huge</code><br>Page names, a sentence</p>
+      <p class="span-10 scale-sample huge">Two tables</p>
+    </li>
+    <li class="g">
+      <p class="span-2 cap"><b>Display</b><br><code>.display</code><br>Section headings</p>
+      <p class="span-10 scale-sample display">How a job goes</p>
+    </li>
+    <li class="g">
+      <p class="span-2 cap"><b>Big</b><br><code>.h-big</code><br>Smaller sections, books</p>
+      <p class="span-10 scale-sample h-big">Post and returns</p>
+    </li>
+    <li class="g">
+      <p class="span-2 cap"><b>Middle</b><br><code>.h-mid</code><br>Steps, people</p>
+      <p class="span-10 scale-sample h-mid">Stand at the press</p>
+    </li>
+    <li class="g">
+      <p class="span-2 cap"><b>Lead</b><br><code>.lead-text</code><br>First paragraph</p>
+      <p class="span-10 scale-sample lead-text">Size is the first thing we agree with you.</p>
+    </li>
+    <li class="g">
+      <p class="span-2 cap"><b>Text</b><br>Everything else</p>
+      <p class="span-10 scale-sample">A ticket is held at arm’s length. A pier sign is read from a moving boat.</p>
+    </li>
+    <li class="g">
+      <p class="span-2 cap"><b>Caption</b><br><code>.cap</code><br>Measurements, notes</p>
+      <p class="span-10 scale-sample cap">1200 × 800 mm, enamelled steel</p>
+    </li>
+  </ul>
+</section>
+
+<!-- Colours -->
+<section class="band" aria-labelledby="colour-title">
+  <div class="g"><h2 class="display span-9" id="colour-title">Colour</h2></div>
+  <ul class="g swatches">
+    <li class="span-4 sw-hot"><b>Hot</b><code>--hot</code><code>oklch(64% 0.24 15)</code></li>
+    <li class="span-4 sw-ink"><b>Ink</b><code>--ink</code><code>#111111</code></li>
+    <li class="span-4 sw-paper"><b>Paper</b><code>--paper</code><code>#f6f5f2</code></li>
+  </ul>
+  <p class="g"><span class="span-6">Text on the hot colour is always ink. White is kept for letters taller than a thumb. All three are set at the top of <code>assets/css/style.css</code>.</span></p>
+</section>
+
+<!-- Running text -->
+<section class="g band" aria-labelledby="prose-title">
+  <h2 class="h-big span-4" id="prose-title">Running text</h2>
+  <div class="span-6 prose-col">
+    <h3>A heading inside a text</h3>
+    <p>Lines stay under seventy characters. <a href="portfolio.html">Links are underlined</a>, <strong>strong words</strong> are heavier and <em>stressed words</em> lean. Paragraphs are separated by a space, never by an indent.</p>
+    <ul>
+      <li>Lists use a short rule in place of a bullet.</li>
+      <li>They are for things, not for sentences cut in pieces.</li>
+    </ul>
+    <ol>
+      <li>Measure.</li>
+      <li>Draw one thing.</li>
+      <li>Make it at full size.</li>
+    </ol>
+    <blockquote class="quote quote-small"><p>Nobody has asked me how deep the water is since June.</p><footer class="cap">Priya Osei, Halden Baths Trust</footer></blockquote>
+  </div>
+</section>
+
+<!-- Buttons -->
+<section class="g band" aria-labelledby="btn-title">
+  <h2 class="h-big span-4" id="btn-title">Buttons</h2>
+  <div class="span-8 samples">
+    <button type="button" class="btn-solid theme-primary" data-bs-toggle="drawer" data-bs-target="#basket">Open the basket</button>
+    <a class="btn-solid theme-inverse" href="portfolio.html">See the work</a>
+    <a class="btn-outline theme-inverse" href="products.html">Go to the shop</a>
+    <button type="button" class="btn-solid theme-primary" disabled>Sold out</button>
+    <span class="more"><a href="about.html">Text link with arrow <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.4h15L10.6 4H15l8 8-8 8h-4.4l6.4-6.4H2z"/></svg></a></span>
+  </div>
+</section>
+
+<!-- Form -->
+<section class="g band" aria-labelledby="form-title">
+  <h2 class="h-big span-4" id="form-title">Form</h2>
+  <form class="span-8 form" data-demo-form data-bs-validate novalidate>
+    <div class="form-field">
+      <label class="form-label" for="tName">Name</label>
+      <input class="form-control" id="tName" type="text" autocomplete="name" required>
+      <div class="invalid-feedback">Please tell us your name.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="tSize">Format</label>
+      <select class="form-control form-control-caret" id="tSize">
+        <option>A3</option>
+        <option selected>A2</option>
+        <option>A1</option>
+      </select>
+    </div>
+    <div class="check-line form-wide">
+      <input class="check" type="checkbox" id="tCheck" required>
+      <label for="tCheck">I have measured it twice</label>
+    </div>
+    <div class="form-wide"><button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Try the form</button></div>
+  </form>
+</section>
+
+<!-- Table -->
+<section class="g band" aria-labelledby="table-title">
+  <h2 class="h-big span-4" id="table-title">Table</h2>
+  <div class="span-8">
+    <div class="table-responsive">
+      <table class="table md:table-stacked">
+        <thead><tr><th scope="col">Work</th><th scope="col">From</th><th scope="col">Time</th><th scope="col">Includes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Identities</th><td data-cell="From">£18,000</td><td data-cell="Time">10 to 14 weeks</td><td data-cell="Includes">Wordmark, type, colour, stationery, signs, a 24-page manual</td></tr>
+          <tr><th scope="row">Books</th><td data-cell="From">£9,500</td><td data-cell="Time">4 to 6 months</td><td data-cell="Includes">Dummy, typesetting, reproduction, print supervision</td></tr>
+          <tr><th scope="row">Exhibitions</th><td data-cell="From">£24,000</td><td data-cell="Time">5 to 9 months</td><td data-cell="Includes">Graphic scheme, artwork, samples at full size, installation</td></tr>
+          <tr><th scope="row">Signage</th><td data-cell="From">£28,000</td><td data-cell="Time">8 to 16 months</td><td data-cell="Includes">Route study, sign schedule, drawings for the maker, site checks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Questions that open and close -->
+<section class="g band" aria-labelledby="acc-title">
+  <h2 class="h-big span-4" id="acc-title">Questions</h2>
+  <div class="span-8 accordion">
+    <details class="accordion-item" open>
+      <summary class="accordion-header">Do you print as well?<span class="accordion-icon" aria-hidden="true"></span></summary>
+      <div class="accordion-body">No. We get three quotes, recommend one and stand next to the press. You pay the printer directly.</div>
+    </details>
+    <details class="accordion-item">
+      <summary class="accordion-header">Who owns the drawings?<span class="accordion-icon" aria-hidden="true"></span></summary>
+      <div class="accordion-body">You do, once the last invoice is paid. We keep the right to show the work.</div>
+    </details>
+    <details class="accordion-item">
+      <summary class="accordion-header">Can we start with something small?<span class="accordion-icon" aria-hidden="true"></span></summary>
+      <div class="accordion-body">Yes. A ticket is 105 × 148 mm and has started several long friendships.</div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer, the same on every page -->
+<footer class="site-footer">
+  <div class="g">
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">London</h2>
+      <address>Unit 4, Tanner Yard<br>Peckham<br>London SE15</address>
+      <p><a href="tel:+442079460147">020 7946 0147</a><br><a href="mailto:london@example.com">london@example.com</a></p>
+    </div>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">New York</h2>
+      <address>Third floor, 210 Harbor Row<br>Brooklyn<br>New York 11231</address>
+      <p><a href="tel:+17185550147">(718) 555-0147</a><br><a href="mailto:newyork@example.com">newyork@example.com</a></p>
+    </div>
+    <nav class="span-3 mid-6" aria-label="Footer">
+      <h2 class="cap-title">Pages</h2>
+      <ul class="plain">
+        <li><a href="portfolio.html">Work</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="typography.html">Style sheet</a></li>
+      </ul>
+    </nav>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">Colophon</h2>
+      <p>Set in Archivo, in one family from hairline to heavy. Printed on nothing.</p>
+      <p>© <span data-year>2026</span> Raster</p>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Raster</p>
+</footer>
+
+<!-- Basket, the same on every page, filled by assets/js/main.js -->
+<dialog class="drawer drawer-end basket" tabindex="-1" id="basket" aria-labelledby="basketLabel">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="basketLabel">Basket</h2>
+    <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+  </div>
+  <div class="drawer-body">
+    <p class="basket-empty" data-basket-empty>Nothing in here yet. <a href="products.html">Go to the shop</a></p>
+    <ul class="basket-lines" data-basket-lines></ul>
+  </div>
+  <div class="basket-foot" data-basket-foot hidden>
+    <dl class="sums">
+      <div><dt>Goods</dt><dd data-basket-goods>£0</dd></div>
+      <div><dt>Postage</dt><dd data-basket-postage>£6</dd></div>
+      <div class="sum-total"><dt>Total</dt><dd data-basket-total>£0</dd></div>
+    </dl>
+    <p class="small" data-basket-hint></p>
+    <button class="btn-solid theme-primary btn-wide" type="button" data-basket-checkout>Check out</button>
+    <p class="basket-note" data-basket-note role="status"></p>
+  </div>
+  <p class="visually-hidden" data-basket-live role="status"></p>
+</dialog>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

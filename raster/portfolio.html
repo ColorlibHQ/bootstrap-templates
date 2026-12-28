@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work: identities, books, exhibitions, signage. Raster</title>
+<meta name="description" content="12 projects by Raster, from pier signs to paperbacks. Filter by discipline and year, or read them as an index with sizes.">
+<meta name="theme-color" content="#fb255b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fb255b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23111' d='M8 5h17v6H15v4h8v6h-8v11H8z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var m=localStorage.getItem('bs6-theme');document.documentElement.dataset.bsTheme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+</head>
+<body>
+
+<a class="skip visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- Header, the same on every page -->
+<header class="site-header">
+  <nav class="navbar lg:navbar-expand" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Raster</a>
+    <p class="site-tag">Graphic design studio<br>London and New York</p>
+    <dialog class="drawer drawer-end nav-drawer" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="navDrawerLabel">Menu</h2>
+        <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+      </div>
+      <div class="drawer-body">
+        <ul class="nav navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </dialog>
+    <div class="site-tools">
+      <button class="btn-plain" type="button" id="themeToggle" aria-label="Dark mode"><span class="mode-dot" aria-hidden="true"></span></button>
+      <button class="btn-plain" type="button" data-bs-toggle="drawer" data-bs-target="#basket" aria-controls="basket">Basket <span data-basket-count>0</span></button>
+      <button class="btn-plain navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Page title -->
+<section class="g page-head" aria-labelledby="page-title">
+  <h1 class="mega span-10" id="page-title">Work</h1>
+  <p class="span-2 mega-count" aria-hidden="true" data-work-number>12</p>
+</section>
+
+<!-- Filters and projects. Every project here also has an entry in assets/js/data.js -->
+<section aria-label="Projects">
+  <div class="g filters">
+    <div class="span-5 filter" role="group" aria-label="Discipline">
+      <span class="filter-name" aria-hidden="true">Discipline</span>
+      <div class="picks">
+        <button type="button" class="pick" data-set-discipline="all" aria-pressed="true">All</button>
+        <button type="button" class="pick" data-set-discipline="identity" aria-pressed="false">Identity</button>
+        <button type="button" class="pick" data-set-discipline="books" aria-pressed="false">Books</button>
+        <button type="button" class="pick" data-set-discipline="exhibitions" aria-pressed="false">Exhibitions</button>
+        <button type="button" class="pick" data-set-discipline="signage" aria-pressed="false">Signage</button>
+      </div>
+    </div>
+    <div class="span-5 filter" role="group" aria-label="Year">
+      <span class="filter-name" aria-hidden="true">Year</span>
+      <div class="picks">
+        <button type="button" class="pick" data-set-year="all" aria-pressed="true">All</button>
+        <button type="button" class="pick" data-set-year="2026" aria-pressed="false">2026</button>
+        <button type="button" class="pick" data-set-year="2025" aria-pressed="false">2025</button>
+        <button type="button" class="pick" data-set-year="2024" aria-pressed="false">2024</button>
+        <button type="button" class="pick" data-set-year="2023" aria-pressed="false">2023</button>
+        <button type="button" class="pick" data-set-year="2022" aria-pressed="false">2022</button>
+      </div>
+    </div>
+    <div class="span-2 filter" role="group" aria-label="View">
+      <span class="filter-name" aria-hidden="true">View</span>
+      <div class="picks">
+        <button type="button" class="pick" data-set-view="grid" aria-pressed="true">Grid</button>
+        <button type="button" class="pick" data-set-view="index" aria-pressed="false">Index</button>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" data-work-status></p>
+
+  <div class="work" data-work data-view="grid">
+    <ul class="g work-list">
+      <li class="work-item span-6 mid-12" data-slug="eastwater-ferry" data-discipline="signage">
+        <a class="work-link" href="portfolio.html?work=eastwater-ferry">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/eastwater-ferry.svg" width="1200" height="800" alt="">
+          </span>
+          <span class="work-title">Eastwater Ferry</span>
+          <span class="work-meta"><span>Signage</span> <span>2026</span> <span>1200 × 800 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="nocturne" data-discipline="identity">
+        <a class="work-link" href="portfolio.html?work=nocturne">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/nocturne.svg" width="594" height="841" alt="">
+          </span>
+          <span class="work-title">Nocturne</span>
+          <span class="work-meta"><span>Identity</span> <span>2026</span> <span>594 × 841 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="weight" data-discipline="exhibitions">
+        <a class="work-link" href="portfolio.html?work=weight">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/weight.svg" width="1016" height="1524" alt="">
+          </span>
+          <span class="work-title">Weight</span>
+          <span class="work-meta"><span>Exhibitions</span> <span>2025</span> <span>1016 × 1524 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="halden-baths" data-discipline="signage">
+        <a class="work-link" href="portfolio-single.html">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/halden-baths.svg" width="900" height="1200" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="work-title">Halden Baths</span>
+          <span class="work-meta"><span>Signage</span> <span>2025</span> <span>900 × 1200 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="quarter" data-discipline="identity">
+        <a class="work-link" href="portfolio.html?work=quarter">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/quarter.svg" width="640" height="640" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="work-title">Quarter</span>
+          <span class="work-meta"><span>Identity</span> <span>2024</span> <span>640 × 640 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="low-water" data-discipline="books">
+        <a class="work-link" href="portfolio.html?work=low-water">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/low-water.svg" width="210" height="270" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="work-title">Low Water</span>
+          <span class="work-meta"><span>Books</span> <span>2024</span> <span>210 × 270 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="loud-paper" data-discipline="identity">
+        <a class="work-link" href="portfolio.html?work=loud-paper">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/loud-paper.svg" width="420" height="594" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="work-title">Loud Paper</span>
+          <span class="work-meta"><span>Identity</span> <span>2025</span> <span>420 × 594 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-6 mid-12" data-slug="night-shift" data-discipline="exhibitions">
+        <a class="work-link" href="portfolio.html?work=night-shift">
+          <span class="work-cover">
+            <picture>
+              <source srcset="img/covers/night-shift.avif" type="image/avif">
+              <img class="cover" src="img/covers/night-shift.jpg" width="1440" height="960" alt="" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="work-title">Night Shift</span>
+          <span class="work-meta"><span>Exhibitions</span> <span>2023</span> <span>3000 × 2000 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="radio-ashdown" data-discipline="identity">
+        <a class="work-link" href="portfolio.html?work=radio-ashdown">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/radio-ashdown.svg" width="500" height="700" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="work-title">Radio Ashdown</span>
+          <span class="work-meta"><span>Identity</span> <span>2023</span> <span>500 × 700 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="ten-chairs" data-discipline="exhibitions">
+        <a class="work-link" href="portfolio.html?work=ten-chairs">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/ten-chairs.svg" width="594" height="841" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="work-title">Ten Chairs</span>
+          <span class="work-meta"><span>Exhibitions</span> <span>2022</span> <span>594 × 841 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="slab" data-discipline="books">
+        <a class="work-link" href="portfolio.html?work=slab">
+          <span class="work-cover">
+            <picture>
+              <source srcset="img/covers/slab.avif" type="image/avif">
+              <img class="cover" src="img/covers/slab.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="work-title">Slab</span>
+          <span class="work-meta"><span>Books</span> <span>2022</span> <span>240 × 300 mm</span></span>
+        </a>
+      </li>
+      <li class="work-item span-3 mid-6" data-slug="names-of-winds" data-discipline="books">
+        <a class="work-link" href="portfolio.html?work=names-of-winds">
+          <span class="work-cover">
+            <img class="cover" src="img/covers/names-of-winds.svg" width="148" height="210" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="work-title">Names of Winds</span>
+          <span class="work-meta"><span>Books</span> <span>2024</span> <span>148 × 210 mm</span></span>
+        </a>
+      </li>
+      <li class="work-yours span-6" data-work-yours>
+        <a href="contact.html">
+          <span class="work-title">Space for yours</span>
+          <span>We take on about ten projects a year. Tell us the size <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.4h15L10.6 4H15l8 8-8 8h-4.4l6.4-6.4H2z"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <div class="work-preview" data-work-preview aria-hidden="true">
+      <img src="img/covers/eastwater-ferry.svg" width="1200" height="800" alt="">
+      <p class="cap"></p>
+    </div>
+  </div>
+  <div class="g work-none" data-work-none hidden>
+    <p class="display span-9">Nothing under that heading.</p>
+    <p class="span-3 end"><button type="button" class="btn-solid theme-primary" data-work-clear>Show all 12 projects</button></p>
+  </div>
+</section>
+
+<!-- Project dialog, filled from assets/js/data.js -->
+<dialog class="dialog work-dialog" id="workDialog" tabindex="-1" aria-labelledby="workDialogTitle">
+  <div class="work-dialog-art" data-dialog-art></div>
+  <div class="work-dialog-text">
+    <button type="button" class="btn-plain work-dialog-close" data-bs-dismiss="dialog">Close</button>
+    <h2 class="h-big" id="workDialogTitle" data-dialog-title></h2>
+    <p class="lead-text" data-dialog-text></p>
+    <dl class="facts" data-dialog-facts></dl>
+    <p class="more"><a href="contact.html" data-dialog-ask>Ask about something similar <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.4h15L10.6 4H15l8 8-8 8h-4.4l6.4-6.4H2z"/></svg></a></p>
+    <div class="work-dialog-nav">
+      <button type="button" class="btn-outline theme-inverse" data-dialog-step="-1">Previous</button>
+      <button type="button" class="btn-outline theme-inverse" data-dialog-step="1">Next</button>
+    </div>
+  </div>
+</dialog>
+
+</main>
+
+<!-- Footer, the same on every page -->
+<footer class="site-footer">
+  <div class="g">
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">London</h2>
+      <address>Unit 4, Tanner Yard<br>Peckham<br>London SE15</address>
+      <p><a href="tel:+442079460147">020 7946 0147</a><br><a href="mailto:london@example.com">london@example.com</a></p>
+    </div>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">New York</h2>
+      <address>Third floor, 210 Harbor Row<br>Brooklyn<br>New York 11231</address>
+      <p><a href="tel:+17185550147">(718) 555-0147</a><br><a href="mailto:newyork@example.com">newyork@example.com</a></p>
+    </div>
+    <nav class="span-3 mid-6" aria-label="Footer">
+      <h2 class="cap-title">Pages</h2>
+      <ul class="plain">
+        <li><a href="portfolio.html">Work</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="typography.html">Style sheet</a></li>
+      </ul>
+    </nav>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">Colophon</h2>
+      <p>Set in Archivo, in one family from hairline to heavy. Printed on nothing.</p>
+      <p>© <span data-year>2026</span> Raster</p>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Raster</p>
+</footer>
+
+<!-- Basket, the same on every page, filled by assets/js/main.js -->
+<dialog class="drawer drawer-end basket" tabindex="-1" id="basket" aria-labelledby="basketLabel">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="basketLabel">Basket</h2>
+    <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+  </div>
+  <div class="drawer-body">
+    <p class="basket-empty" data-basket-empty>Nothing in here yet. <a href="products.html">Go to the shop</a></p>
+    <ul class="basket-lines" data-basket-lines></ul>
+  </div>
+  <div class="basket-foot" data-basket-foot hidden>
+    <dl class="sums">
+      <div><dt>Goods</dt><dd data-basket-goods>£0</dd></div>
+      <div><dt>Postage</dt><dd data-basket-postage>£6</dd></div>
+      <div class="sum-total"><dt>Total</dt><dd data-basket-total>£0</dd></div>
+    </dl>
+    <p class="small" data-basket-hint></p>
+    <button class="btn-solid theme-primary btn-wide" type="button" data-basket-checkout>Check out</button>
+    <p class="basket-note" data-basket-note role="status"></p>
+  </div>
+  <p class="visually-hidden" data-basket-live role="status"></p>
+</dialog>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

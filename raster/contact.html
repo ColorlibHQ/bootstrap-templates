@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact: London and New York. Raster</title>
+<meta name="description" content="Local time and opening hours of both Raster offices, London and New York, with addresses, phone numbers and a form for new work.">
+<meta name="theme-color" content="#fb255b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fb255b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23111' d='M8 5h17v6H15v4h8v6h-8v11H8z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var m=localStorage.getItem('bs6-theme');document.documentElement.dataset.bsTheme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+</head>
+<body>
+
+<a class="skip visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- Header, the same on every page -->
+<header class="site-header">
+  <nav class="navbar lg:navbar-expand" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Raster</a>
+    <p class="site-tag">Graphic design studio<br>London and New York</p>
+    <dialog class="drawer drawer-end nav-drawer" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="navDrawerLabel">Menu</h2>
+        <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+      </div>
+      <div class="drawer-body">
+        <ul class="nav navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </dialog>
+    <div class="site-tools">
+      <button class="btn-plain" type="button" id="themeToggle" aria-label="Dark mode"><span class="mode-dot" aria-hidden="true"></span></button>
+      <button class="btn-plain" type="button" data-bs-toggle="drawer" data-bs-target="#basket" aria-controls="basket">Basket <span data-basket-count>0</span></button>
+      <button class="btn-plain navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<h1 class="visually-hidden">Contact Raster in London and New York</h1>
+<div class="offices">
+  <!-- London -->
+  <section class="office" data-office="london" aria-labelledby="london-title">
+    <div class="office-top">
+      <h2 class="h-big" id="london-title">London</h2>
+      <p class="office-status" data-status>Monday to Friday, 09:30 to 18:00</p>
+    </div>
+    <p class="clock"><time data-time>--:--</time></p>
+    <div class="office-info">
+      <address>Unit 4, Tanner Yard<br>Peckham<br>London SE15</address>
+      <p><a href="tel:+442079460147">020 7946 0147</a><br><a href="mailto:london@example.com">london@example.com</a></p>
+      <p>Monday to Friday<br>09:30 to 18:00</p>
+    </div>
+  </section>
+  <!-- New York -->
+  <section class="office" data-office="new-york" aria-labelledby="new-york-title">
+    <div class="office-top">
+      <h2 class="h-big" id="new-york-title">New York</h2>
+      <p class="office-status" data-status>Monday to Friday, 09:00 to 17:30</p>
+    </div>
+    <p class="clock"><time data-time>--:--</time></p>
+    <div class="office-info">
+      <address>Third floor, 210 Harbor Row<br>Brooklyn<br>New York 11231</address>
+      <p><a href="tel:+17185550147">(718) 555-0147</a><br><a href="mailto:newyork@example.com">newyork@example.com</a></p>
+      <p>Monday to Friday<br>09:00 to 17:30</p>
+    </div>
+  </section>
+</div>
+
+<!-- Chart of the hours, drawn from assets/js/data.js -->
+<section class="g band" aria-labelledby="hours-title">
+  <h2 class="h-big span-4" id="hours-title">When both are open</h2>
+  <div class="span-8 hours" data-hours>
+    <div class="hours-axis" aria-hidden="true"><span style="--h:0">00</span><span style="--h:3">03</span><span style="--h:6">06</span><span style="--h:9">09</span><span style="--h:12">12</span><span style="--h:15">15</span><span style="--h:18">18</span><span style="--h:21">21</span></div>
+    <div class="hours-row"><span class="hours-name">London</span><span class="hours-track"><i data-bar="london" style="--a:9.5;--b:18"></i></span></div>
+    <div class="hours-row"><span class="hours-name">New York</span><span class="hours-track"><i data-bar="new-york" style="--a:14;--b:22.5"></i></span></div>
+    <span class="hours-now" data-now aria-hidden="true" hidden></span>
+    <p data-overlap>Both offices are open from 14:00 to 18:00 in London, which is 09:00 to 13:00 in New York.</p>
+    <p class="cap">The scale shows London time. Both offices close on public holidays.</p>
+  </div>
+</section>
+
+<!-- Contact form -->
+<section class="g band" id="write" aria-labelledby="write-title">
+  <div class="span-4">
+    <h2 class="display" id="write-title">Write to us</h2>
+    <p>Three lines are enough. Somebody answers within two working days, usually with a question about size.</p>
+  </div>
+  <form class="span-7 from-6 form" data-demo-form data-bs-validate novalidate>
+    <div class="form-field">
+      <label class="form-label" for="cName">Your name</label>
+      <input class="form-control" id="cName" name="name" type="text" autocomplete="name" required>
+      <div class="invalid-feedback">Please tell us your name.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="cEmail">Email</label>
+      <input class="form-control" id="cEmail" name="email" type="email" autocomplete="email" required>
+      <div class="invalid-feedback">We need a full address, such as name@example.com.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="cWhat">What is it?</label>
+      <select class="form-control form-control-caret" id="cWhat" name="discipline" required>
+        <option value="">Choose one</option>
+        <option value="identity">Identities, from £18,000</option>
+        <option value="books">Books, from £9,500</option>
+        <option value="exhibitions">Exhibitions, from £24,000</option>
+        <option value="signage">Signage, from £28,000</option>
+        <option value="shop">A question about a shop order</option>
+        <option value="other">Something else</option>
+      </select>
+      <div class="invalid-feedback">Choose the nearest one, or something else.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="cSize">How big is it, if you know?</label>
+      <input class="form-control" id="cSize" name="size" type="text" autocomplete="off" placeholder="A poster, a book, eleven floors">
+    </div>
+    <fieldset class="form-wide">
+      <legend class="form-label">Which office?</legend>
+      <div class="formats">
+        <label class="btn-check btn-outline theme-inverse" for="oLondon"><input type="radio" name="office" id="oLondon" value="london" checked>London</label>
+        <label class="btn-check btn-outline theme-inverse" for="oNewYork"><input type="radio" name="office" id="oNewYork" value="new-york">New York</label>
+      </div>
+    </fieldset>
+    <div class="form-field form-wide">
+      <label class="form-label" for="cText">Message</label>
+      <textarea class="form-control" id="cText" name="message" rows="5" minlength="20" required></textarea>
+      <div class="invalid-feedback">A sentence or two, please: at least 20 characters.</div>
+    </div>
+    <div class="form-wide">
+      <button class="btn-solid theme-primary btn-large" type="submit" data-done-text="Demo: nothing was sent">Send</button>
+    </div>
+  </form>
+</section>
+
+<!-- Pictures of both offices -->
+<section class="g band contact-pics" aria-label="How to find the offices">
+  <figure class="span-4 mid-6">
+    <picture>
+      <source srcset="img/london.avif" type="image/avif">
+      <img src="img/london.jpg" width="900" height="1125" alt="Brick building in London with sash windows and a row of parked scooters" loading="lazy" decoding="async">
+    </picture>
+    <figcaption class="cap"><b>London</b> Ring the bell marked Framer. The studio is up the stairs and past the frames.</figcaption>
+  </figure>
+  <figure class="span-4 from-7 mid-6">
+    <picture>
+      <source srcset="img/new-york.avif" type="image/avif">
+      <img src="img/new-york.jpg" width="900" height="1125" alt="New York street seen from above with long shadows across the road markings" loading="lazy" decoding="async">
+    </picture>
+    <figcaption class="cap"><b>New York</b> The lift stops at two. Walk the last flight and follow the smell of ink.</figcaption>
+  </figure>
+</section>
+
+</main>
+
+<!-- Footer, the same on every page -->
+<footer class="site-footer">
+  <div class="g">
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">London</h2>
+      <address>Unit 4, Tanner Yard<br>Peckham<br>London SE15</address>
+      <p><a href="tel:+442079460147">020 7946 0147</a><br><a href="mailto:london@example.com">london@example.com</a></p>
+    </div>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">New York</h2>
+      <address>Third floor, 210 Harbor Row<br>Brooklyn<br>New York 11231</address>
+      <p><a href="tel:+17185550147">(718) 555-0147</a><br><a href="mailto:newyork@example.com">newyork@example.com</a></p>
+    </div>
+    <nav class="span-3 mid-6" aria-label="Footer">
+      <h2 class="cap-title">Pages</h2>
+      <ul class="plain">
+        <li><a href="portfolio.html">Work</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="typography.html">Style sheet</a></li>
+      </ul>
+    </nav>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">Colophon</h2>
+      <p>Set in Archivo, in one family from hairline to heavy. Printed on nothing.</p>
+      <p>© <span data-year>2026</span> Raster</p>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Raster</p>
+</footer>
+
+<!-- Basket, the same on every page, filled by assets/js/main.js -->
+<dialog class="drawer drawer-end basket" tabindex="-1" id="basket" aria-labelledby="basketLabel">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="basketLabel">Basket</h2>
+    <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+  </div>
+  <div class="drawer-body">
+    <p class="basket-empty" data-basket-empty>Nothing in here yet. <a href="products.html">Go to the shop</a></p>
+    <ul class="basket-lines" data-basket-lines></ul>
+  </div>
+  <div class="basket-foot" data-basket-foot hidden>
+    <dl class="sums">
+      <div><dt>Goods</dt><dd data-basket-goods>£0</dd></div>
+      <div><dt>Postage</dt><dd data-basket-postage>£6</dd></div>
+      <div class="sum-total"><dt>Total</dt><dd data-basket-total>£0</dd></div>
+    </dl>
+    <p class="small" data-basket-hint></p>
+    <button class="btn-solid theme-primary btn-wide" type="button" data-basket-checkout>Check out</button>
+    <p class="basket-note" data-basket-note role="status"></p>
+  </div>
+  <p class="visually-hidden" data-basket-live role="status"></p>
+</dialog>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

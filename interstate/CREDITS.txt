@@ -1,0 +1,43 @@
+INTERSTATE: CREDITS
+
+Photos from Unsplash, free to use under the Unsplash License (https://unsplash.com/license)
+
+img/truck-hero.jpg    https://images.unsplash.com/photo-1591768793355-74d04bb6608f
+img/trailer-dusk.jpg  https://images.unsplash.com/photo-1616432043562-3671ea2e5242
+img/reefer-dawn.jpg   https://images.unsplash.com/photo-1592838064575-70ed626d3a0e
+img/port.jpg          https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3
+img/box.jpg           https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55
+img/room.jpg          https://images.unsplash.com/photo-1513694203232-719a280e022f
+img/night-road.jpg    https://unsplash.com/photos/iWh8vVPMkp0
+img/desert-road.jpg   https://unsplash.com/photos/bcWOUe0914I
+img/p-ruth.jpg        https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8
+img/p-andre.jpg       https://images.unsplash.com/photo-1522529599102-193c0d76b5b6
+img/p-daniela.jpg     https://images.unsplash.com/photo-1567532939604-b6b5b0db2604
+img/p-hector.jpg      https://images.unsplash.com/photo-1530268729831-4b0b9e170218
+img/p-nadia.jpg       https://images.unsplash.com/photo-1590650153855-d9e808231d41
+img/p-owen.jpg        https://images.unsplash.com/photo-1643700973089-baa86a1ab9ee
+img/p-keisha.jpg      https://images.unsplash.com/photo-1611432579699-484f7990b127
+img/p-tomas.jpg       https://images.unsplash.com/photo-1607990281513-2c110a25bd8c
+img/cranes-dusk.jpg   https://unsplash.com/photos/Hf1Wk-T4Lxo
+img/racks.jpg         https://images.unsplash.com/photo-1587293852726-70cdb56c2866
+img/plane.jpg         https://unsplash.com/photos/XECNsH1IPtc
+
+Photos from Wikimedia Commons, public domain (the page of each file states it)
+
+img/van-storm.jpg     https://commons.wikimedia.org/wiki/File:Highway_395,_Indio,_United_States_(Unsplash).jpg
+img/lowboy.jpg        https://commons.wikimedia.org/wiki/File:Excavator_On_A_Truck_Bed.jpg
+img/air-pallet.jpg    https://commons.wikimedia.org/wiki/File:436_APS_Port_Dawgs_move_cargo_and_people_150504-F-BO262-059.jpg
+
+Each photo also has .avif versions made from the same file. Photos were cropped.
+Badges, license plates and lettering were removed or softened in truck-hero,
+trailer-dusk, reefer-dawn and lowboy. The plane was cut to a white ground.
+The people in the photos do not work for this company. All names are invented.
+
+Fonts, SIL Open Font License 1.1 (texts in assets/fonts)
+Overpass and Overpass Mono, Copyright 2021 The Overpass Project Authors
+https://github.com/RedHatOfficial/Overpass
+
+Bootstrap 6.0.0-alpha.2, MIT License, Copyright The Bootstrap Authors
+https://github.com/twbs/bootstrap
+
+Shields, signs, trailers, the map and all icons were drawn for this template.

@@ -1,0 +1,27 @@
+FORMAT: CREDITS
+
+Bootstrap 6.0.0-alpha.2
+MIT licence, https://github.com/twbs/bootstrap
+
+Archivo
+SIL Open Font License 1.1, https://github.com/Omnibus-Type/Archivo
+Licence text: assets/fonts/OFL-Archivo.txt
+
+Photographs
+Unsplash licence, https://unsplash.com/license
+Cropped, and turned to black and white except the pool.
+
+img/hero                 https://unsplash.com/photos/uOnxXwB3KNE
+img/pool                 https://unsplash.com/photos/OeRELASm6FA
+img/london               https://unsplash.com/photos/upypO_FbRJ4
+img/new-york             https://unsplash.com/photos/Vo-rKrFcAR8
+img/covers/slab          https://unsplash.com/photos/JBO8vdcy4Mo
+img/covers/night-shift   https://unsplash.com/photos/9EMpkQwelbc
+img/studio               https://images.unsplash.com/photo-1695712551846-4dc15433fbd4
+img/person-1             https://images.unsplash.com/photo-1614289371518-722f2615943d
+img/person-2             https://images.unsplash.com/photo-1534528741775-53994a69daeb
+img/person-3             https://images.unsplash.com/photo-1547312361-559a9b41ca86
+
+Project covers in img/covers
+All SVG files were drawn for this template.
+Clients, projects, books and people are invented.

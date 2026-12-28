@@ -1,7 +1,7 @@
 # Bootstrap Templates
 
-Free, self-contained website templates built on **Bootstrap 6 (6.0.0-alpha.1)**:
-28 full site templates and 6 component packs, all MIT licensed.
+Free, self-contained website templates built on the **Bootstrap 6 alpha**:
+39 full site templates and 6 component packs, all MIT licensed.
 
 Every template is a plain folder of HTML, CSS and ES modules. No build step, no
 bundler, no npm install to look at one. Open `index.html` and it works.
@@ -9,8 +9,10 @@ bundler, no npm install to look at one. Open `index.html` and it works.
 > [!IMPORTANT]
 > **Bootstrap 6 is in alpha.** 6.0.0-alpha.1 shipped on 8 October 2026
 > (`npm i bootstrap@6.0.0-alpha.1`), and the Bootstrap team expects more
-> breaking changes before beta. Each template bundles the exact build it was
-> tested against, so nothing changes under you when upstream moves.
+> breaking changes before beta. Interstate, Perennial, Raster, Redline and Verso
+> are built on 6.0.0-alpha.2, all others on 6.0.0-alpha.1. Each template bundles
+> the exact build it was tested against, so nothing changes under you when
+> upstream moves.
 >
 > Bootstrap 6 supports **Chrome and Edge 130+, Firefox 132+ and Safari 18+**,
 > with no polyfills for older browsers.
@@ -23,6 +25,7 @@ bundler, no npm install to look at one. Open `index.html` and it works.
 | --- | --- | --- | --- |
 | [`atelier`](atelier/) | Portfolio | 2 | [preview](https://uicookies.com/demo/#atelier) |
 | [`bedrock`](bedrock/) | Construction & Civil Engineering | 2 | [preview](https://uicookies.com/demo/#bedrock) |
+| [`cadence`](cadence/) | CRM Admin Dashboard | 5 | [preview](https://uicookies.com/demo/#cadence) |
 | [`caseworth`](caseworth/) | Law Firm & Accountancy | 2 | [preview](https://uicookies.com/demo/#caseworth) |
 | [`commerce`](commerce/) | E-commerce | 3 | [preview](https://uicookies.com/demo/#commerce) |
 | [`drafthouse`](drafthouse/) | Architecture & Interior Design | 2 | [preview](https://uicookies.com/demo/#drafthouse) |
@@ -30,17 +33,25 @@ bundler, no npm install to look at one. Open `index.html` and it works.
 | [`forecourt`](forecourt/) | Car Dealership | 2 | [preview](https://uicookies.com/demo/#forecourt) |
 | [`havenhomes`](havenhomes/) | Real Estate | 2 | [preview](https://uicookies.com/demo/#havenhomes) |
 | [`helm`](helm/) | Admin Dashboard | 8 | [preview](https://uicookies.com/demo/#helm) |
+| [`interstate`](interstate/) | Trucking & Freight | 19 | [preview](https://uicookies.com/demo/#interstate) |
 | [`ironworks`](ironworks/) | Gym & Fitness | 1 | [preview](https://uicookies.com/demo/#ironworks) |
+| [`keystone`](keystone/) | Corporate & Business | 3 | [preview](https://uicookies.com/demo/#keystone) |
 | [`lantern`](lantern/) | Hotel & Resort | 2 | [preview](https://uicookies.com/demo/#lantern) |
 | [`ledgerline`](ledgerline/) | Fintech & SaaS | 2 | [preview](https://uicookies.com/demo/#ledgerline) |
 | [`liftoff`](liftoff/) | Coming Soon | 3 | [preview](https://uicookies.com/demo/#liftoff) |
 | [`locale`](locale/) | Directory | 2 | [preview](https://uicookies.com/demo/#locale) |
+| [`longhand`](longhand/) | Personal Website & CV | 2 | [preview](https://uicookies.com/demo/#longhand) |
 | [`marigold`](marigold/) | Wedding | 2 | [preview](https://uicookies.com/demo/#marigold) |
 | [`meridian`](meridian/) | Medical & Clinic | 2 | [preview](https://uicookies.com/demo/#meridian) |
 | [`northgate`](northgate/) | School | 2 | [preview](https://uicookies.com/demo/#northgate) |
 | [`northmark`](northmark/) | Creative & Brand Agency | 2 | [preview](https://uicookies.com/demo/#northmark) |
+| [`northstar`](northstar/) | SaaS Analytics Dashboard | 5 | [preview](https://uicookies.com/demo/#northstar) |
 | [`openhands`](openhands/) | Charity & NGO | 2 | [preview](https://uicookies.com/demo/#openhands) |
+| [`perennial`](perennial/) | Marketing Agency | 10 | [preview](https://uicookies.com/demo/#perennial) |
 | [`pressroom`](pressroom/) | Blog & Magazine | 2 | [preview](https://uicookies.com/demo/#pressroom) |
+| [`raster`](raster/) | Graphic Design Studio | 7 | [preview](https://uicookies.com/demo/#raster) |
+| [`redline`](redline/) | Web Design Agency | 8 | [preview](https://uicookies.com/demo/#redline) |
+| [`roundtable`](roundtable/) | Forum & Community | 3 | [preview](https://uicookies.com/demo/#roundtable) |
 | [`shortlist`](shortlist/) | Job Board | 2 | [preview](https://uicookies.com/demo/#shortlist) |
 | [`silverhalide`](silverhalide/) | Photography | 1 | [preview](https://uicookies.com/demo/#silverhalide) |
 | [`soundstage`](soundstage/) | Band & Musician | 2 | [preview](https://uicookies.com/demo/#soundstage) |
@@ -49,6 +60,8 @@ bundler, no npm install to look at one. Open `index.html` and it works.
 | [`summit-conf`](summit-conf/) | Conference & Event | 1 | [preview](https://uicookies.com/demo/#summit-conf) |
 | [`syllabus`](syllabus/) | Online Course & E-Learning | 2 | [preview](https://uicookies.com/demo/#syllabus) |
 | [`tavola`](tavola/) | Restaurant | 2 | [preview](https://uicookies.com/demo/#tavola) |
+| [`threshold`](threshold/) | Landing Page | 2 | [preview](https://uicookies.com/demo/#threshold) |
+| [`verso`](verso/) | Consulting | 14 | [preview](https://uicookies.com/demo/#verso) |
 
 ## Component packs
 

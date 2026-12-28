@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Gull Ferry, before and after | Redline</title>
+  <meta name="description" content="How a ferry site with a PDF timetable became nine light pages that show the next boat and the free seats first. Old and new version, weights, price and time.">
+  <meta name="theme-color" content="#f3f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1318" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d62f1a' d='M2 5h17v22H2z'/%3E%3Cpath fill='%23b9c1c9' d='M22 5h8v22h-8z'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" crossorigin>
+  <!-- Bootstrap 6, bundled in assets/vendor/bootstrap6. The import map tells the scripts where to find it. -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+  <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sites.css">
+</head>
+<body class="is-case">
+  <a class="skip visually-hidden-focusable btn-solid theme-primary" href="#main">Skip to main content</a>
+
+  <!-- Header. Below 1280 px the links move into the menu drawer. -->
+  <header class="site-header">
+    <nav class="navbar xl:navbar-expand" aria-label="Main">
+      <div class="wrap bar">
+        <a class="wordmark" href="index.html">
+          <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path class="mark-new" d="M0 0h18v24H0z"/><path class="mark-old" d="M21 0h9v24h-9z"/></svg>
+          Redline
+        </a>
+
+        <dialog class="drawer drawer-end" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+          <div class="drawer-header">
+            <h2 class="drawer-title" id="navDrawerLabel">Menu</h2>
+            <button type="button" class="btn-icon" data-bs-dismiss="drawer" aria-label="Close menu">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+            </button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav">
+              <li class="nav-item"><a class="nav-link" href="index.html#speed">Speed check</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#portfolio">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#price">Prices</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#aboutus">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#blog">Writing</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+            </ul>
+            <p class="menu-phone"><a href="tel:+12185550140">218-555-0140</a><br>Monday to Friday, 9 to 5</p>
+          </div>
+        </dialog>
+
+        <div class="bar-tools">
+          <a class="bar-phone" href="tel:+12185550140">218-555-0140</a>
+          <button class="btn-icon" type="button" id="themeToggle" aria-label="Dark mode">
+            <svg class="theme-icon-light" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.500V15M15 8h-1.500M2.500 8H1m11.950-4.950-1.060 1.060M4.110 11.890l-1.060 1.060m0-9.900 1.060 1.060m7.780 7.780 1.060 1.060"/></svg>
+            <svg class="theme-icon-dark" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 9.600A5.900 5.900 0 0 1 6.400 2.500a5.900 5.900 0 1 0 7.100 7.100Z"/></svg>
+          </button>
+          <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.500 4.500h13M1.500 11.500h13"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="read case-page">
+      <!-- Title -->
+      <header class="wrap read-head">
+        <h1>A timetable that answers before you scroll</h1>
+        <p class="lede">Little Gull Ferry carries islanders, visitors and twelve cars at a time. Most people open the site on the pier, with cold hands and little signal.</p>
+      </header>
+      <!-- Before and after -->
+      <div class="wrap">
+        <div class="wipe wipe-wide" data-wipe style="--x: 50%">
+          <div class="wipe-new" aria-hidden="true">
+            <div class="win win-new">
+              <div class="win-bar"><i></i><i></i><i></i><span>littlegullferry.example</span></div>
+              <div class="win-body">
+                <div class="site ferry-new">
+                  <div class="pg">
+                    <div class="fn-bar"><b>Little Gull Ferry</b><span>Timetable</span><span>Fares</span><span>Bring a car</span><span>The island</span><i>Buy tickets</i></div>
+                    <div class="fn-sky">
+                      <svg class="fn-scene" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax slice">
+                        <circle cx="770" cy="118" r="62" fill="#ffd34d"/>
+                        <path d="M560 236c30-34 62-40 92-62 26-19 60-22 92-6 34 17 66 14 98 34 26 16 60 18 158 34z" fill="#5b9a7c"/>
+                        <path d="M690 236c40-20 70-18 104-34 40-18 90 6 206 34z" fill="#2f6f5b"/>
+                        <path d="M852 236v-52h12v52zM849 184h18l-3-14h-12z" fill="#fff"/>
+                        <path d="M852 200h12v9h-12z" fill="#ef6a4a"/>
+                        <path d="M0 232h1000v88H0z" fill="#0b5266"/>
+                        <g>
+                          <path d="M352 214h322l-34 50H384z" fill="#0b2a3a"/>
+                          <path d="M352 214h322l-6 9H357z" fill="#ffd34d"/>
+                          <path d="M392 178h222v36H392z" fill="#fff"/>
+                          <path d="M436 148h136v30H436z" fill="#fff"/>
+                          <path d="M538 122h30v26h-30z" fill="#0b2a3a"/>
+                          <path d="M538 128h30v8h-30z" fill="#ffd34d"/>
+                          <path d="M448 156h112v11H448z" fill="#0b5266"/>
+                          <path d="M406 190h16v12h-16zM432 190h16v12h-16zM458 190h16v12h-16zM484 190h16v12h-16zM510 190h16v12h-16zM536 190h16v12h-16zM562 190h16v12h-16zM588 190h14v12h-14z" fill="#0b5266"/>
+                          <path d="M470 148v-34h4v34z" fill="#0b2a3a"/>
+                          <path d="M474 114h24l-7 7 7 7h-24z" fill="#ef6a4a"/>
+                        </g>
+                        <path d="M0 262q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v58H0z" fill="#0f6379"/>
+                        <path d="M120 74q12-14 24 0 12-14 24 0M186 100q8-10 16 0 8-10 16 0" fill="none" stroke="#0b2a3a" stroke-width="4" stroke-linecap="round" transform="translate(500 -20)"/>
+                      </svg>
+                      <div class="fn-next">
+                        <strong>Next boat<br>10:15</strong>
+                        <p>Port Ansel, pier 2. 35 minutes across.<br>64 of 90 seats are free.</p>
+                      </div>
+                    </div>
+                    <div class="fn-times"><span class="is-gone">8:30</span><span class="is-next">10:15</span><span>12:00</span><span>2:30</span><span>5:00</span><span>7:15</span><em>Same times back, 45 minutes later</em></div>
+                    <div class="fn-low">
+                      <div><b>Fares</b><p>Adult $18 return<br>Child $9, under 4 free<br>Dog $4</p></div>
+                      <div><b>Bring a car</b><p>$46 return with driver.<br>12 car spaces on every boat. Book by the evening before.</p></div>
+                      <div><b>If it is windy</b><p>We decide at 7:00 every morning and write it here first.</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wipe-old" aria-hidden="true">
+            <div class="win win-old">
+              <div class="win-bar"><span>Little Gull Ferry - Home Page (1)</span><b>_</b><b>&#9633;</b><b>&times;</b></div>
+              <div class="win-body">
+                <div class="site ferry-old">
+                  <div class="pg">
+                    <div class="fo-head"><b>LITTLE GULL FERRY</b><i>~ Your Gateway To Island Fun Since 1974 ~</i></div>
+                    <div class="fo-run">*** WELCOME ABOARD !!! *** NEW SUMMER SCHEDULE COMING SOON *** PLEASE CALL TO CONFIRM ALL TIMES *** NO REFUNDS *** WELCOME ABOARD !!! ***</div>
+                    <div class="fo-cols">
+                      <div class="fo-nav"><span>HOME</span><span>About Us</span><span>Our Fleet</span><span>Our Captain</span><span>Schedule (PDF)</span><span>Rates (PDF)</span><span>Photo Album 1</span><span>Photo Album 2</span><span>Guest Book</span><span>Links</span><span>Webmaster</span><span>Site Map</span><u>Search</u><span class="fo-field"></span></div>
+                      <div class="fo-mid">
+                        <h6>Welcome To Our Homepage!</h6>
+                        <p>Thank you for visiting the official web site of the Little Gull Ferry. We are pleased to offer our valued passengers a unique and unforgettable experience. Please <u>click here</u> to download our schedule (4.2 MB, requires reader).</p>
+                        <div class="fo-pic"><svg viewBox="0 0 24 24"><path d="M2 2h20v20H2z" fill="#fff" stroke="#888"/><path d="m6 6 8 8m0-8-8 8" stroke="#d00" stroke-width="2.4"/></svg>ferry_boat_FINAL2.bmp</div>
+                        <table>
+                          <tr><th colspan="4">SUMMER SCHEDULE 2011 (subject to change)</th></tr>
+                          <tr><td>Dep. Port A.</td><td>8:30 *</td><td>10:15 **</td><td>12:00 ***</td></tr>
+                          <tr><td>Arr. L. Gull</td><td>9:05 *</td><td>10:50 **</td><td>12:35 ***</td></tr>
+                          <tr><td>Dep. L. Gull</td><td>9:15 *</td><td>11:00 **</td><td>12:45 ***</td></tr>
+                        </table>
+                        <small>* not Tue. ** Jul/Aug only *** weather permitting, see PDF page 7</small>
+                        <div class="fo-hr"></div>
+                        <p>For your convenience please note that vehicle reservations must be made by FAX no later than 72 hours prior to departure. Drivers should arrive 45 minutes early. The management accepts no responsibility.</p>
+                        <h6>Meet Our Captain!</h6>
+                        <p>Captain Walt has been sailing these waters for over thirty years and has many stories to tell. Please <u>click here</u> to read more about Captain Walt and his dog.</p>
+                        <h6>Photo Album (click to enlarge)</h6>
+                        <div class="fo-album"><i>boat1.gif</i><i>boat2.gif</i><i>walt_dog.gif</i><i>sunset.gif</i><i>boat3.gif</i><i>pier_old.gif</i><i>fog.gif</i><i>boat4.gif</i></div>
+                        <p>All photographs are the property of the Little Gull Ferry and may not be reproduced without written permission by FAX. If a photograph does not load please wait or press Reload.</p>
+                        <div class="fo-hr"></div>
+                        <h6>Friends Of The Ferry!</h6>
+                        <p><u>Port Ansel Chamber</u> | <u>Island Fudge</u> | <u>Tide Tables</u> | <u>Lighthouse Fans</u> | <u>Kayak Page</u> | <u>Walt Jr. Plumbing</u> | <u>Cool Links</u></p>
+                        <p>We are always looking for deck hands. Applications may be picked up at the office on Mondays between 9:00 and 11:30 except on holidays.</p>
+                        <div class="fo-hr"></div>
+                        <p>This page is optimized for a resolution of 1024 x 768 pixels. If the menu does not show, please <u>click here</u>.</p>
+                      </div>
+                      <div class="fo-side">
+                        <div class="fo-new">NEWS!!!</div>
+                        <p><b>05/12:</b> New T-shirts are in! <u>More...</u></p>
+                        <p><b>03/28:</b> Schedule delayed <u>More...</u></p>
+                        <p><b>11/02:</b> Closed for season <u>More...</u></p>
+                        <div class="fo-ad">YOUR AD HERE<br>CALL NOW</div>
+                        <p class="fo-count">You are visitor<br><b>0041827</b></p>
+                        <div class="fo-wx">WEATHER<br>Error: feed not found</div>
+                        <p>Best viewed in<br>1024 x 768</p>
+                        <div class="fo-ad is-two">FREE RINGTONES</div>
+                        <p><u>Sign our guest book</u></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wipe-line" aria-hidden="true">
+            <span class="knob"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+            <span class="tag tag-new"><b>1.0 s</b> 410 KB</span>
+            <span class="tag tag-old"><b>6.7 s</b> 6.8 MB</span>
+          </div>
+          <p class="visually-hidden" id="case-ferry-text">Drawing of two versions of one website. New, on the left: a pale blue page that says next boat 10:15, 64 of 90 seats free, with a drawn ferry and all times of the day. Old, on the right: a crowded page with a red banner, a button menu, a schedule full of footnotes, advertisements and a visitor counter.</p>
+          <input class="wipe-range" type="range" min="0" max="100" value="50" aria-label="Slide the Little Gull Ferry site from old to new" aria-valuetext="50 percent swept" aria-describedby="case-ferry-text">
+        </div>
+      </div>
+      <!-- Facts on the left, the story on the right -->
+      <div class="wrap read-grid">
+        <aside>
+          <dl class="facts">
+            <div><dt>Client</dt><dd>Island ferry, 90 seats, 12 car spaces</dd></div>
+            <div><dt>Load time on 4G</dt><dd class="mono">6.7 s to 1.0 s</dd></div>
+            <div><dt>Home page</dt><dd class="mono">6.8 MB to 410 KB</dd></div>
+            <div><dt>Package</dt><dd>9 pages, 2 languages</dd></div>
+            <div><dt>Price</dt><dd>$5,900</dd></div>
+            <div><dt>Time</dt><dd>7 weeks</dd></div>
+            <div><dt>Care plan</dt><dd>Basic, $45 a month</dd></div>
+            <div><dt>Launched</dt><dd>2025</dd></div>
+          </dl>
+        </aside>
+        <div class="read-text">
+          <h2>What we found</h2>
+          <p>The times were in a PDF of 4.2 MB. On the pier it took most people longer to load than the boat took to leave. The page around it had grown since 2003: a news column, a visitor counter, a weather box that had been broken for years.</p>
+          <p>We sat in the ticket hut for a day and wrote down every question. There were 61. In 44 of them people wanted to know when the next boat goes or whether there is room on it.</p>
+
+          <h2>What we did</h2>
+          <p>The next boat is now the largest thing on the page. It changes by itself after each departure. Free seats come straight from the ticket till, so the number on the phone is the number in the hut.</p>
+          <p>Everything else had to earn its line. Fares, cars and wind stayed. The captain's dog has a page of its own, because eleven people had asked about it.</p>
+          <ul class="cutlist">
+            <li><s>Schedule (PDF)</s> All six departures on one line</li>
+            <li><s>Rates (PDF)</s> Three fares, in words</li>
+            <li><s>Reserve by FAX, 72 hours prior</s> Book a car space until the evening before</li>
+            <li><s>Weather: feed not found</s> A yes or no from the captain at 7:00</li>
+          </ul>
+
+          <h2>What it weighs</h2>
+          <table class="weight">
+            <caption>What the home page of Little Gull Ferry sends to a visitor</caption>
+            <thead><tr><th scope="col">Part</th><th scope="col">Old</th><th scope="col">New</th><td aria-hidden="true"></td></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pictures</th>
+                <td class="mono">4.1 MB</td>
+                <td class="mono">240 KB</td>
+                <td class="weight-bars" aria-hidden="true"><i style="width: 100.0%"></i><i style="width: 5.9%"></i></td>
+              </tr>
+              <tr>
+                <th scope="row">Scripts</th>
+                <td class="mono">1.5 MB</td>
+                <td class="mono">28 KB</td>
+                <td class="weight-bars" aria-hidden="true"><i style="width: 36.6%"></i><i style="width: 1.0%"></i></td>
+              </tr>
+              <tr>
+                <th scope="row">Fonts</th>
+                <td class="mono">560 KB</td>
+                <td class="mono">72 KB</td>
+                <td class="weight-bars" aria-hidden="true"><i style="width: 13.7%"></i><i style="width: 1.8%"></i></td>
+              </tr>
+              <tr>
+                <th scope="row">Ads and trackers</th>
+                <td class="mono">440 KB</td>
+                <td class="mono">none</td>
+                <td class="weight-bars" aria-hidden="true"><i style="width: 10.7%"></i><i style="width: 0.0%"></i></td>
+              </tr>
+              <tr>
+                <th scope="row">Page and styles</th>
+                <td class="mono">200 KB</td>
+                <td class="mono">70 KB</td>
+                <td class="weight-bars" aria-hidden="true"><i style="width: 4.9%"></i><i style="width: 1.7%"></i></td>
+              </tr>
+            </tbody>
+            <tfoot><tr><th scope="row">All together</th><td class="mono">6.8 MB</td><td class="mono">410 KB</td><td aria-hidden="true"></td></tr></tfoot>
+          </table>
+          <p>The drawing of the boat is 3 KB. It replaced eleven photos of the same boat.</p>
+
+          <h2>What changed on the pier</h2>
+          <p>In the first summer the office counted its calls again. Calls about times went from 30 a day to 6. The site also exists in French now, for visitors from across the lake.</p>
+          <blockquote><p>People used to phone and ask when the boat goes. Now they phone to ask about the dog.</p><footer>Aino Carrow, who runs the office</footer></blockquote>
+
+          <p class="read-acts"><a class="btn-solid theme-primary btn-lg" href="index.html?pages=9&amp;shop=no&amp;lang=2&amp;texts=write&amp;care=basic#price">Price a site like this</a></p>
+        </div>
+      </div>
+      <!-- Next case -->
+      <nav class="wrap read-next" aria-label="More cases">
+        <a href="portfolio2.html" data-reader><span>Next case</span> Ostby Hardware</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p class="foot-name">Redline</p>
+      <address>
+        418 Herring Street, second floor<br>
+        Duluth, MN 55802<br>
+        Monday to Friday, 9 to 5
+      </address>
+      <p>
+        <a href="tel:+12185550140">218-555-0140</a><br>
+        <a href="mailto:hello@redline.example.com">hello@redline.example.com</a>
+      </p>
+      <ul>
+        <li><a href="index.html#portfolio">Work</a></li>
+        <li><a href="index.html#price">Prices</a></li>
+        <li><a href="index.html#blog">Writing</a></li>
+        <li><a href="typography.html">Style page</a></li>
+      </ul>
+      <p class="foot-small">The client sites shown here are invented and drawn for this page. © <span data-year>2026</span> Redline.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

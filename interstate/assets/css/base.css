@@ -1,0 +1,46 @@
+/*!
+ * Small shared layer under style.css, for Bootstrap 6.0.0-alpha.2.
+ *
+ * Bootstrap keeps its own CSS in cascade layers; this file and style.css are not
+ * in a layer, so they win whatever the order. Use margin-top, padding-inline and
+ * so on for elements that also carry Bootstrap spacing classes: a shorthand
+ * margin or padding here would switch those classes off.
+ */
+
+/* One brand color in, the whole Bootstrap "primary" family out. Set --brand in
+   style.css; buttons, links, checked fields and focus rings follow. */
+:root {
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-contrast: #fff;
+  --bs-primary-fg: light-dark(var(--brand), color-mix(in oklab, var(--brand), white 52%));
+  --bs-primary-fg-emphasis: light-dark(color-mix(in oklab, var(--brand), black 30%), color-mix(in oklab, var(--brand), white 72%));
+  --bs-primary-bg-subtle: light-dark(color-mix(in oklab, var(--brand), white 86%), color-mix(in oklab, var(--brand), black 58%));
+  --bs-primary-bg-muted: light-dark(color-mix(in oklab, var(--brand), white 72%), color-mix(in oklab, var(--brand), black 40%));
+  --bs-primary-border: light-dark(color-mix(in oklab, var(--brand), white 40%), color-mix(in oklab, var(--brand), white 34%));
+  --bs-primary-focus-ring: light-dark(color-mix(in oklab, var(--brand), transparent 35%), color-mix(in oklab, var(--brand), white 45%));
+}
+
+/* Two more button colors: class="btn-solid theme-signal" and "theme-asphalt". */
+.theme-signal {
+  --bs-theme-base: var(--signal);
+  --bs-theme-bg: var(--signal);
+  --bs-theme-contrast: #17191a;
+  --bs-theme-fg: light-dark(#5c4a00, var(--signal));
+  --bs-theme-border: var(--signal);
+  --bs-theme-focus-ring: color-mix(in oklab, var(--signal), transparent 35%);
+}
+
+.theme-asphalt {
+  --bs-theme-base: var(--bs-fg-body);
+  --bs-theme-bg: var(--bs-fg-body);
+  --bs-theme-contrast: var(--bs-bg-body);
+  --bs-theme-fg: var(--bs-fg-body);
+  --bs-theme-border: var(--bs-fg-body);
+  --bs-theme-focus-ring: color-mix(in oklab, var(--bs-fg-body), transparent 50%);
+}
+
+/* The dark-mode button shows the sun by day and the moon by night. */
+.theme-icon-dark { display: none; }
+[data-bs-theme="dark"] .theme-icon-light { display: none; }
+[data-bs-theme="dark"] .theme-icon-dark { display: block; }
