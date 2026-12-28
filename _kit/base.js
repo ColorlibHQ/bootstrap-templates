@@ -1,6 +1,6 @@
 /*!
  * Bootstrap 6 template kit — shared base JS
- * Bootstrap 6.0.0-alpha1 (pinned 59cee6c)
+ * Bootstrap 6.0.0-alpha.2
  *
  * Bootstrap 6 is ESM-only: there is no `window.bootstrap`, and importing the
  * bundle for its side effects is what registers the data-attribute API
@@ -8,7 +8,16 @@
  * Tooltip, Popover and Toast stay opt-in and must be constructed.
  */
 
-import { Tooltip, Popover, Toast } from 'bootstrap'
+import { Datepicker, Dialog, Drawer, Tooltip, Popover, Toast } from 'bootstrap'
+
+/* A browser can block localStorage (strict privacy settings). Reading and writing
+   then throw an error that would stop every script on the page. */
+const readStored = (key) => {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+const writeStored = (key, value) => {
+  try { localStorage.setItem(key, value) } catch { /* lasts for this page only */ }
+}
 
 /* Color mode — v6 has no $enable-dark-mode Sass flag; dark is always compiled
    and switched at runtime with data-bs-theme on <html>. */
@@ -17,7 +26,7 @@ export const initColorMode = (storageKey = 'bs6-theme') => {
   if (!toggle) return
 
   const root = document.documentElement
-  const stored = localStorage.getItem(storageKey)
+  const stored = readStored(storageKey)
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
 
   const apply = (mode) => {
@@ -29,12 +38,12 @@ export const initColorMode = (storageKey = 'bs6-theme') => {
 
   toggle.addEventListener('click', () => {
     const next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'
-    localStorage.setItem(storageKey, next)
+    writeStored(storageKey, next)
     apply(next)
   })
 
   prefersDark.addEventListener('change', (e) => {
-    if (!localStorage.getItem(storageKey)) apply(e.matches ? 'dark' : 'light')
+    if (!readStored(storageKey)) apply(e.matches ? 'dark' : 'light')
   })
 }
 
@@ -54,13 +63,30 @@ export const initStickyHeader = () => {
   ).observe(sentinel)
 }
 
-/* Close the mobile drawer after tapping an in-page link */
+/* Close the mobile drawer after tapping an in-page link.
+   Go through Bootstrap's hide(). A bare drawer.close() skips its cleanup, leaves
+   the scroll lock (html.dialog-open) behind and the page cannot be scrolled. */
 export const initDrawerAutoClose = () => {
   document.querySelectorAll('dialog.drawer').forEach((drawer) => {
     drawer.addEventListener('click', (e) => {
-      if (e.target.closest('a[href^="#"]')) drawer.close()
+      if (e.target.closest('a[href^="#"]')) Drawer.getOrCreateInstance(drawer).hide()
     })
   })
+}
+
+/* Calendar with a first or last allowed day: Bootstrap hides the arrow that leads
+   out of the range, but still sends Tab and the arrow keys to it. The focus then
+   never leaves the field. Take hidden arrows out of the tab order first, and put
+   them back once they show again. */
+export const initDatepickerKeys = () => {
+  if (!document.querySelector('[data-bs-toggle="datepicker"]')) return
+
+  document.addEventListener('keydown', (e) => {
+    if (!e.target.closest?.('[data-bs-toggle="datepicker"], [data-vc="calendar"]')) return
+    document.querySelectorAll('[data-vc-arrow]').forEach((arrow) => {
+      arrow.tabIndex = arrow.style.visibility === 'hidden' ? -1 : 0
+    })
+  }, true)
 }
 
 export const initTooltips = () => {
@@ -89,7 +115,10 @@ export const initDemoForms = () => {
       e.preventDefault()
 
       if (!form.checkValidity()) {
-        form.querySelector(':invalid')?.focus()
+        const field = form.querySelector(':invalid')
+        field?.focus()
+        // The focus opens the calendar, and that would cover the message.
+        if (field?.matches('[data-bs-toggle="datepicker"]')) Datepicker.getInstance(field)?.hide()
         return
       }
 
@@ -99,14 +128,16 @@ export const initDemoForms = () => {
 
       const original = btn.textContent
       btn.disabled = true
-      btn.textContent = btn.dataset.doneText || 'Sent ✓'
+      btn.textContent = btn.dataset.doneText || 'Demo: nothing was sent'
 
       window.setTimeout(() => {
         btn.disabled = false
         btn.textContent = original
-        form.reset()
-        form.closest('dialog.dialog')?.close()
-      }, 1400)
+        if (form.dataset.demoForm !== 'keep') form.reset()
+
+        const dialog = form.closest('dialog.dialog')
+        if (dialog) Dialog.getOrCreateInstance(dialog).hide()
+      }, 2000)
     })
   })
 }
@@ -116,6 +147,7 @@ export const initBase = () => {
   initColorMode()
   initStickyHeader()
   initDrawerAutoClose()
+  initDatepickerKeys()
   initTooltips()
   initPopovers()
   initDemoForms()

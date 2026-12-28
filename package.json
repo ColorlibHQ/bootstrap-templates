@@ -5,10 +5,11 @@
     "verify": "node _kit/verify.mjs"
   },
   "devDependencies": {
-    "playwright": "1.62.0"
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1"
   },
   "version": "1.0.0",
-  "description": "Free, self-contained website templates built on Bootstrap 6 \u2014 28 site templates and 6 component packs, MIT licensed.",
+  "description": "Free, self-contained website templates built on Bootstrap 6 — 28 site templates and 6 component packs, MIT licensed.",
   "license": "MIT",
   "repository": {
     "type": "git",
