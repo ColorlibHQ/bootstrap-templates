@@ -4,14 +4,14 @@
   "excerpt": "A Bootstrap 6 site for a small marketing agency, drawn like a botanical plate: the plant grows with each stage of work, and a trade calendar saves twelve campaigns as an .ics file.",
   "summary": "Perennial is a Bootstrap 6 template for a small marketing agency, with a front page, a journal and eight articles. Line drawings of an orchid run through the site. In the process section the plant grows from root to shoot, bud and bloom, and each stage shows the weeks, what the client gets and the price. A campaign calendar lists twelve months of topics for five trades with start dates and lead times, and saves the chosen months as a calendar file. The journal has a topic filter and a search that stay in the address, so a filtered list can be shared. Case studies, prices, a team section and a contact form complete the front page. It has light and dark mode and uses no jQuery.",
   "features": [
-    "Perennial drawings as SVG that take their colours from CSS variables",
+    "Orchid drawings as SVG that take their colors from CSS variables",
     "Process section with four stages: the plant grows, and weeks, results and price change with it",
     "Campaign calendar for five trades with twelve topics each, start dates and lead times",
     "Chosen months download as an .ics file made in the browser",
     "Journal with topic filter and search kept in the address",
     "Eight articles, one of them long with a contents list, a table and a photo",
     "Contact form with clear error messages that takes over the trade from the calendar",
-    "Light and dark mode, each with its own colours",
+    "Light and dark mode, each with its own colors",
     "Bodoni Moda and Instrument Sans, self-hosted",
     "Plain JavaScript modules, no jQuery and no build step"
   ],

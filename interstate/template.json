@@ -13,7 +13,7 @@
     "Calculators for air freight weight, moving crew and monthly freight management fee",
     "Mileage sign and network map that change with the chosen terminal",
     "Light and dark mode that follow the system and remember the visitor's choice",
-    "Vanilla JavaScript modules, fonts and photos in the folder, nothing loaded from other hosts"
+    "Vanilla JavaScript modules, no jQuery, fonts and photos in the folder, nothing loaded from other hosts"
   ],
   "pages": {
     "count": 19,

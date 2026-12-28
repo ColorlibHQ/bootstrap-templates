@@ -1,5 +1,5 @@
 # Dependencies
-node_modules/
+node_modules
 
 # macOS
 .DS_Store
@@ -8,8 +8,8 @@ node_modules/
 *.map
 
 # Generated hero screenshots — reproducible with `_kit/verify.mjs <dir> --hero <slug>`
-*-hd-1.png
-*-hd-1.jpg
+*-hd-*.png
+*-hd-*.jpg
 
 # Distribution pipeline for colorlib.com / uicookies.com. These name our own
 # servers, buckets and credential paths, so they stay out of the public repo.
