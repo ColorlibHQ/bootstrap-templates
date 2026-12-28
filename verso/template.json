@@ -1,0 +1,89 @@
+{
+  "slug": "verso",
+  "title": "Verso — Free Bootstrap 6 Consulting Website Template",
+  "excerpt": "A 14-page Bootstrap 6 site for a consultancy, set like a printed annual report, with a working pricing check, filtered project lists and a searchable FAQ.",
+  "summary": "Verso is a 14-page Bootstrap 6 template for a business consultancy. The site is laid out like a printed annual report: two-page spreads, large light serif headings, running heads and page numbers that match the contents. A pricing check takes turnover, margin, price change and expected volume loss, and shows the change in profit and the break-even point on a chart. Twelve projects come as a long read, a picture grid and a sortable table. All three share filters that stay in the address. The FAQ search opens the answers that match. Further pages cover one full case, clients, the team, one partner, notes, jobs, contact and a style page. It has light and dark mode and uses no jQuery.",
+  "features": [
+    "Pricing check with change in profit, break-even volume loss, a chart that redraws and the formula with your figures",
+    "Three views of the same projects: long read, picture grid and sortable table",
+    "Filters by sector and subject, kept in the address and carried from one view to the next",
+    "FAQ search that opens the matching answers and marks the words",
+    "SVG and HTML charts with direct labels; the larger ones have a table underneath",
+    "Two service packages with prices, scope and payment terms side by side",
+    "Page numbers on every spread, matched by the contents drawer",
+    "Contact and application forms with their own error messages, labels and autocomplete",
+    "Light and dark mode, each with its own colors",
+    "Newsreader and Hanken Grotesk, self-hosted; plain JavaScript modules, no jQuery and no build step"
+  ],
+  "pages": {
+    "count": 14,
+    "list": [
+      "index.html",
+      "firm.html",
+      "partner.html",
+      "clients.html",
+      "projects.html",
+      "projects-gallery.html",
+      "projects-table.html",
+      "project.html",
+      "notes.html",
+      "note.html",
+      "faq.html",
+      "jobs.html",
+      "contact.html",
+      "style.html"
+    ]
+  },
+  "jquery": false,
+  "categories": [
+    "bootstrap-6",
+    "business-services",
+    "finance"
+  ],
+  "yoastTitle": "Verso — Free Bootstrap 6 Consulting Website Template",
+  "yoastDesc": "Free 14-page Bootstrap 6 template for consultants, set like an annual report, with a pricing check, three filtered project views and FAQ search.",
+  "intro": "Verso is a free <strong>Bootstrap 6</strong> website template for consulting firms and advisers. Its 14 pages are set like a printed annual report: two-page spreads in deep green and paper white, large light serif headings, running heads and page numbers that match the contents list.",
+  "note": "A pricing check does in ten seconds what a first meeting often starts with. Visitors enter turnover, margin and a price change, and see the change in profit, the volume loss they could stand and a chart. The twelve sample projects come as a long read, a picture grid and a sortable table with shared filters.",
+  "shots": [
+    [
+      "project.html",
+      "A full client case in Verso with figures and a photo of the foundry"
+    ],
+    [
+      "projects-table.html",
+      "The sortable project table of Verso with filters by sector and subject"
+    ]
+  ],
+  "bestFor": [
+    "Management, pricing and operations consultants",
+    "Accountants, M&amp;A and succession advisers",
+    "Research firms and policy institutes",
+    "Companies that publish a yearly report online"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "14 pages plus a 404 page: opening, firm, partner, clients, three project views, one full case, notes, questions, jobs, contact and a style page",
+    "Light and dark mode",
+    "Newsreader and Hanken Grotesk, self-hosted; nothing loaded from other servers",
+    "Charts drawn in SVG and HTML, the larger ones with a table underneath"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Text is plain HTML, one comment before each section. Colors and type sizes are variables at the top of <code>assets/css/style.css</code>. The page numbers are ordinary text, so change them if you add or remove a spread. The contact and application forms need a form service or your own backend.",
+  "faq": [
+    [
+      "Can I change the figures in the charts?",
+      "Yes. The small charts are SVG or HTML with the numbers next to them in the page, and the pricing chart is drawn by the script from whatever the visitor enters."
+    ],
+    [
+      "Do I need all three project views?",
+      "No. They show the same projects in three ways so that you can choose. Delete the pages you do not want and their links in the filter bar."
+    ],
+    [
+      "Is Verso free for client work?",
+      "Yes. It is free for personal and commercial projects, client websites included. Attribution is welcome and not required. The full terms are on the uiCookies license page."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Verso carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ]
+}

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop: posters, books and type specimens. Raster</title>
+<meta name="description" content="Posters in A3, A2 and A1 from £18, books designed by the studio and two type specimens. Choose a format and see it to scale.">
+<meta name="theme-color" content="#fb255b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fb255b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23111' d='M8 5h17v6H15v4h8v6h-8v11H8z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var m=localStorage.getItem('bs6-theme');document.documentElement.dataset.bsTheme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+</head>
+<body>
+
+<a class="skip visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- Header, the same on every page -->
+<header class="site-header">
+  <nav class="navbar lg:navbar-expand" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Raster</a>
+    <p class="site-tag">Graphic design studio<br>London and New York</p>
+    <dialog class="drawer drawer-end nav-drawer" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="navDrawerLabel">Menu</h2>
+        <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+      </div>
+      <div class="drawer-body">
+        <ul class="nav navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </dialog>
+    <div class="site-tools">
+      <button class="btn-plain" type="button" id="themeToggle" aria-label="Dark mode"><span class="mode-dot" aria-hidden="true"></span></button>
+      <button class="btn-plain" type="button" data-bs-toggle="drawer" data-bs-target="#basket" aria-controls="basket">Basket <span data-basket-count>0</span></button>
+      <button class="btn-plain navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Page title -->
+<section class="field-hot shop-head" aria-labelledby="page-title">
+  <div class="g">
+    <h1 class="mega span-8" id="page-title">Shop</h1>
+    <div class="span-4 end shop-notes">
+      <p>Printed in the same two workshops that print our client work, and packed on Thursdays by Leila Moss.</p>
+      <ul class="plain">
+        <li><a href="#posters">Posters, from £18</a></li>
+        <li><a href="#books">Books, from £24</a></li>
+        <li><a href="#specimens">Type specimens, £9</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Posters. Prices also stand in assets/js/data.js -->
+<section class="band" id="posters" aria-labelledby="posters-title">
+  <div class="g">
+    <h2 class="display span-8" id="posters-title">Posters</h2>
+    <p class="span-4 end">Six designs, three formats. Choose one and the poster changes size against the sheet: the empty outline is always A1.</p>
+  </div>
+  <ul class="g products">
+    <li class="product span-4 mid-6" id="two" data-product="two" data-format="A2">
+      <div class="stage"><img src="img/covers/poster-two.svg" width="594" height="841" alt="Black poster with a cropped red figure 2" loading="lazy" decoding="async"></div>
+      <h3 class="product-name">Two <span data-price>£32</span></h3>
+      <p>The second of everything is the interesting one. One ink on black paper.</p>
+      <fieldset>
+        <legend class="cap">Format: <span data-size>420 × 594 mm</span></legend>
+        <div class="formats">
+          <label class="btn-check btn-outline theme-inverse" for="two-A3"><input type="radio" name="two-format" id="two-A3" value="A3" autocomplete="off">A3</label>
+          <label class="btn-check btn-outline theme-inverse" for="two-A2"><input type="radio" name="two-format" id="two-A2" value="A2" autocomplete="off" checked>A2</label>
+          <label class="btn-check btn-outline theme-inverse" for="two-A1"><input type="radio" name="two-format" id="two-A1" value="A1" autocomplete="off">A1</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Two</span></button>
+    </li>
+    <li class="product span-4 mid-6" id="say" data-product="say" data-format="A2">
+      <div class="stage"><img src="img/covers/poster-shorter.svg" width="594" height="841" alt="Yellow poster, five lines of advice that get shorter and larger" loading="lazy" decoding="async"></div>
+      <h3 class="product-name">Say <span data-price>£32</span></h3>
+      <p>Our advice to clients, and to ourselves. Hangs behind both front doors.</p>
+      <fieldset>
+        <legend class="cap">Format: <span data-size>420 × 594 mm</span></legend>
+        <div class="formats">
+          <label class="btn-check btn-outline theme-inverse" for="say-A3"><input type="radio" name="say-format" id="say-A3" value="A3" autocomplete="off">A3</label>
+          <label class="btn-check btn-outline theme-inverse" for="say-A2"><input type="radio" name="say-format" id="say-A2" value="A2" autocomplete="off" checked>A2</label>
+          <label class="btn-check btn-outline theme-inverse" for="say-A1"><input type="radio" name="say-format" id="say-A1" value="A1" autocomplete="off">A1</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Say</span></button>
+    </li>
+    <li class="product span-4 mid-6" id="and" data-product="and" data-format="A2">
+      <div class="stage"><img src="img/covers/poster-and.svg" width="594" height="841" alt="Red poster with a white ampersand cut off by the left edge" loading="lazy" decoding="async"></div>
+      <h3 class="product-name">And <span data-price>£32</span></h3>
+      <p>The hardest-working character in the case. Printed in one pass.</p>
+      <fieldset>
+        <legend class="cap">Format: <span data-size>420 × 594 mm</span></legend>
+        <div class="formats">
+          <label class="btn-check btn-outline theme-inverse" for="and-A3"><input type="radio" name="and-format" id="and-A3" value="A3" autocomplete="off">A3</label>
+          <label class="btn-check btn-outline theme-inverse" for="and-A2"><input type="radio" name="and-format" id="and-A2" value="A2" autocomplete="off" checked>A2</label>
+          <label class="btn-check btn-outline theme-inverse" for="and-A1"><input type="radio" name="and-format" id="and-A1" value="A1" autocomplete="off">A1</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: And</span></button>
+    </li>
+    <li class="product span-4 mid-6" id="nocturne" data-product="nocturne" data-format="A2">
+      <div class="stage"><img src="img/covers/nocturne.svg" width="594" height="841" alt="Blue poster with twenty moons going from new to full and back, and the word Nocturne" loading="lazy" decoding="async"></div>
+      <h3 class="product-name">Nocturne <span data-price>£38</span></h3>
+      <p>The season poster for Orrery Hall, without the dates on the back.</p>
+      <fieldset>
+        <legend class="cap">Format: <span data-size>420 × 594 mm</span></legend>
+        <div class="formats">
+          <label class="btn-check btn-outline theme-inverse" for="nocturne-A3"><input type="radio" name="nocturne-format" id="nocturne-A3" value="A3" autocomplete="off">A3</label>
+          <label class="btn-check btn-outline theme-inverse" for="nocturne-A2"><input type="radio" name="nocturne-format" id="nocturne-A2" value="A2" autocomplete="off" checked>A2</label>
+          <label class="btn-check btn-outline theme-inverse" for="nocturne-A1"><input type="radio" name="nocturne-format" id="nocturne-A1" value="A1" autocomplete="off">A1</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Nocturne</span></button>
+    </li>
+    <li class="product span-4 mid-6" id="columns" data-product="columns" data-format="A2">
+      <div class="stage"><img src="img/covers/poster-columns.svg" width="594" height="841" alt="White poster with twelve upright bars of different heights, one of them red" loading="lazy" decoding="async"></div>
+      <h3 class="product-name">Twelve Columns <span data-price>£32</span></h3>
+      <p>The grid under this studio, stood on its end. Column eight is out of line.</p>
+      <fieldset>
+        <legend class="cap">Format: <span data-size>420 × 594 mm</span></legend>
+        <div class="formats">
+          <label class="btn-check btn-outline theme-inverse" for="columns-A3"><input type="radio" name="columns-format" id="columns-A3" value="A3" autocomplete="off">A3</label>
+          <label class="btn-check btn-outline theme-inverse" for="columns-A2"><input type="radio" name="columns-format" id="columns-A2" value="A2" autocomplete="off" checked>A2</label>
+          <label class="btn-check btn-outline theme-inverse" for="columns-A1"><input type="radio" name="columns-format" id="columns-A1" value="A1" autocomplete="off">A1</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Twelve Columns</span></button>
+    </li>
+    <li class="product span-4 mid-6" id="chairs" data-product="chairs" data-format="A2">
+      <div class="stage"><img src="img/covers/ten-chairs.svg" width="594" height="841" alt="Red poster titled Ten Chairs with ten chairs in profile, nine black and one white" loading="lazy" decoding="async"></div>
+      <h3 class="product-name">Ten Chairs <span data-price>£38</span></h3>
+      <p>Reprinted from the original plates after the gallery ran out.</p>
+      <fieldset>
+        <legend class="cap">Format: <span data-size>420 × 594 mm</span></legend>
+        <div class="formats">
+          <label class="btn-check btn-outline theme-inverse" for="chairs-A3"><input type="radio" name="chairs-format" id="chairs-A3" value="A3" autocomplete="off">A3</label>
+          <label class="btn-check btn-outline theme-inverse" for="chairs-A2"><input type="radio" name="chairs-format" id="chairs-A2" value="A2" autocomplete="off" checked>A2</label>
+          <label class="btn-check btn-outline theme-inverse" for="chairs-A1"><input type="radio" name="chairs-format" id="chairs-A1" value="A1" autocomplete="off">A1</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Ten Chairs</span></button>
+    </li>
+  </ul>
+</section>
+
+<!-- Books. Prices also stand in assets/js/data.js -->
+<section class="band" id="books" aria-labelledby="books-title">
+  <div class="g">
+    <h2 class="display span-8" id="books-title">Books</h2>
+    <p class="span-4 end">Books we designed for other people. We keep a few cartons of each.</p>
+  </div>
+  <ul class="books">
+    <li class="book g" id="low-water" data-product="low-water" data-format="210 × 270 mm">
+      <div class="span-2 from-1 book-art size-210"><img src="img/covers/low-water.svg" width="210" height="270" alt="Green book cover with white bands that part a red disc, titled Low Water" loading="lazy" decoding="async"></div>
+      <h3 class="span-4 h-big">Low Water</h3>
+      <p class="span-3">Photographs by Esi Marlowe. 160 pages, forty plates, cloth spine.<br>210 × 270 mm</p>
+      <p class="span-1 book-price" data-price>£38</p>
+      <div class="span-2 book-add"><button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Low Water</span></button></div>
+    </li>
+    <li class="book g" id="slab" data-product="slab" data-format="240 × 300 mm">
+      <div class="span-2 from-1 book-art size-240"><picture><source srcset="img/covers/slab.avif" type="image/avif"><img src="img/covers/slab.jpg" width="960" height="1200" alt="Book cover with a black and white tower block under the word Slab in red" loading="lazy" decoding="async"></picture></div>
+      <h3 class="span-4 h-big">Slab</h3>
+      <p class="span-3">Photographs by Wen Castellane. 208 pages, open spine, lies flat.<br>240 × 300 mm</p>
+      <p class="span-1 book-price" data-price>£45</p>
+      <div class="span-2 book-add"><button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Slab</span></button></div>
+    </li>
+    <li class="book g" id="winds" data-product="winds" data-format="148 × 210 mm">
+      <div class="span-2 from-1 book-art size-148"><img src="img/covers/names-of-winds.svg" width="148" height="210" alt="Sky blue book cover with a field of black arrows that turn around a point, one of them white" loading="lazy" decoding="async"></div>
+      <h3 class="span-4 h-big">Names of Winds</h3>
+      <p class="span-3">By Aurel Finch-Adeyemi. 112 pages, forty-nine winds, paperback.<br>148 × 210 mm</p>
+      <p class="span-1 book-price" data-price>£24</p>
+      <div class="span-2 book-add"><button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Names of Winds</span></button></div>
+    </li>
+  </ul>
+</section>
+
+<!-- Type specimens. Prices also stand in assets/js/data.js -->
+<section class="band" id="specimens" aria-labelledby="specimens-title">
+  <div class="g">
+    <h2 class="display span-9" id="specimens-title">Type specimens</h2>
+  </div>
+  <ul class="books">
+    <li class="book g" id="halden-tile" data-product="halden-tile" data-format="210 × 297 mm">
+      <div class="span-2 from-1 book-art size-210"><img src="img/covers/specimen-tile.svg" width="210" height="297" alt="Red specimen showing an alphabet made of small white tiles" loading="lazy" decoding="async"></div>
+      <h3 class="span-4 h-big">Halden Tile</h3>
+      <p class="span-3">The forty characters drawn for Halden Baths, with a sheet of squared paper to draw your own.<br>210 × 297 mm</p>
+      <p class="span-1 book-price" data-price>£9</p>
+      <div class="span-2 book-add"><button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Halden Tile</span></button></div>
+    </li>
+    <li class="book g" id="eastwater" data-product="eastwater" data-format="210 × 297 mm">
+      <div class="span-2 from-1 book-art size-210"><img src="img/covers/specimen-numerals.svg" width="210" height="297" alt="Yellow specimen filled with the black figures 1 to 0" loading="lazy" decoding="async"></div>
+      <h3 class="span-4 h-big">Eastwater Numerals</h3>
+      <p class="span-3">Ten figures made to be read from a moving boat. 24 pages, two weights.<br>210 × 297 mm</p>
+      <p class="span-1 book-price" data-price>£9</p>
+      <div class="span-2 book-add"><button type="button" class="btn-solid theme-primary btn-wide" data-add>Add to basket<span class="visually-hidden">: Eastwater Numerals</span></button></div>
+    </li>
+  </ul>
+</section>
+
+<!-- Post and returns -->
+<section class="g band terms" aria-labelledby="terms-title">
+  <h2 class="h-big span-4" id="terms-title">Post and returns</h2>
+  <dl class="facts span-8">
+    <div><dt>Postage</dt><dd>£6 for any order in the UK or the US, nothing from £90. US orders leave from Brooklyn and are charged in pounds.</dd></div>
+    <div><dt>Packing</dt><dd>A3 goes flat between boards. A2 and A1 are rolled, with the print on the outside so that it lies down when you open it.</dd></div>
+    <div><dt>Time</dt><dd>Posted on the next Thursday. A1 is printed to order and takes a week longer.</dd></div>
+    <div><dt>Returns</dt><dd>30 days, for any reason. If a corner arrived bent, keep the print and tell us; we send another.</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<!-- Footer, the same on every page -->
+<footer class="site-footer">
+  <div class="g">
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">London</h2>
+      <address>Unit 4, Tanner Yard<br>Peckham<br>London SE15</address>
+      <p><a href="tel:+442079460147">020 7946 0147</a><br><a href="mailto:london@example.com">london@example.com</a></p>
+    </div>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">New York</h2>
+      <address>Third floor, 210 Harbor Row<br>Brooklyn<br>New York 11231</address>
+      <p><a href="tel:+17185550147">(718) 555-0147</a><br><a href="mailto:newyork@example.com">newyork@example.com</a></p>
+    </div>
+    <nav class="span-3 mid-6" aria-label="Footer">
+      <h2 class="cap-title">Pages</h2>
+      <ul class="plain">
+        <li><a href="portfolio.html">Work</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="typography.html">Style sheet</a></li>
+      </ul>
+    </nav>
+    <div class="span-3 mid-6">
+      <h2 class="cap-title">Colophon</h2>
+      <p>Set in Archivo, in one family from hairline to heavy. Printed on nothing.</p>
+      <p>© <span data-year>2026</span> Raster</p>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Raster</p>
+</footer>
+
+<!-- Basket, the same on every page, filled by assets/js/main.js -->
+<dialog class="drawer drawer-end basket" tabindex="-1" id="basket" aria-labelledby="basketLabel">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="basketLabel">Basket</h2>
+    <button type="button" class="btn-plain ms-auto" data-bs-dismiss="drawer">Close</button>
+  </div>
+  <div class="drawer-body">
+    <p class="basket-empty" data-basket-empty>Nothing in here yet. <a href="products.html">Go to the shop</a></p>
+    <ul class="basket-lines" data-basket-lines></ul>
+  </div>
+  <div class="basket-foot" data-basket-foot hidden>
+    <dl class="sums">
+      <div><dt>Goods</dt><dd data-basket-goods>£0</dd></div>
+      <div><dt>Postage</dt><dd data-basket-postage>£6</dd></div>
+      <div class="sum-total"><dt>Total</dt><dd data-basket-total>£0</dd></div>
+    </dl>
+    <p class="small" data-basket-hint></p>
+    <button class="btn-solid theme-primary btn-wide" type="button" data-basket-checkout>Check out</button>
+    <p class="basket-note" data-basket-note role="status"></p>
+  </div>
+  <p class="visually-hidden" data-basket-live role="status"></p>
+</dialog>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

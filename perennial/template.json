@@ -1,0 +1,85 @@
+{
+  "slug": "perennial",
+  "title": "Perennial — Free Bootstrap 6 Marketing Agency Website Template",
+  "excerpt": "A Bootstrap 6 site for a small marketing agency, drawn like a botanical plate: the plant grows with each stage of work, and a trade calendar saves twelve campaigns as an .ics file.",
+  "summary": "Perennial is a Bootstrap 6 template for a small marketing agency, with a front page, a journal and eight articles. Line drawings of an orchid run through the site. In the process section the plant grows from root to shoot, bud and bloom, and each stage shows the weeks, what the client gets and the price. A campaign calendar lists twelve months of topics for five trades with start dates and lead times, and saves the chosen months as a calendar file. The journal has a topic filter and a search that stay in the address, so a filtered list can be shared. Case studies, prices, a team section and a contact form complete the front page. It has light and dark mode and uses no jQuery.",
+  "features": [
+    "Perennial drawings as SVG that take their colours from CSS variables",
+    "Process section with four stages: the plant grows, and weeks, results and price change with it",
+    "Campaign calendar for five trades with twelve topics each, start dates and lead times",
+    "Chosen months download as an .ics file made in the browser",
+    "Journal with topic filter and search kept in the address",
+    "Eight articles, one of them long with a contents list, a table and a photo",
+    "Contact form with clear error messages that takes over the trade from the calendar",
+    "Light and dark mode, each with its own colours",
+    "Bodoni Moda and Instrument Sans, self-hosted",
+    "Plain JavaScript modules, no jQuery and no build step"
+  ],
+  "pages": {
+    "count": 10,
+    "list": [
+      "index.html",
+      "blog.html",
+      "blog-single.html",
+      "blog-vineyard-rain.html",
+      "blog-tuesday-loaves.html",
+      "blog-latin-names.html",
+      "blog-small-list.html",
+      "blog-photograph-bread.html",
+      "blog-price-on-the-sign.html",
+      "blog-mothers-day.html"
+    ]
+  },
+  "jquery": false,
+  "categories": [
+    "bootstrap-6",
+    "marketing",
+    "agency"
+  ],
+  "yoastTitle": "Perennial — Free Bootstrap 6 Marketing Agency Template",
+  "yoastDesc": "Free Bootstrap 6 template for a small marketing agency, drawn like a botanical plate, with a campaign calendar, case studies and a journal.",
+  "intro": "Perennial is a free <strong>Bootstrap 6</strong> website template for small marketing agencies. It looks like a plate from an old botany book: engraved line drawings of an orchid in violet and leaf green, with large Bodoni headings. In the process section the plant grows from root to bloom as the visitor moves through the four stages of work.",
+  "note": "A campaign calendar gives visitors something to take home. They choose a trade, see twelve months of topics with start dates and lead times, and save the months they want as a calendar file. The journal has a topic filter, a search and eight finished articles.",
+  "shots": [
+    [
+      "index.html#calendar",
+      "The campaign calendar of Perennial with topics, start dates and lead times"
+    ],
+    [
+      "blog.html",
+      "The journal of Perennial with topic filter and search"
+    ]
+  ],
+  "bestFor": [
+    "Small marketing and content agencies",
+    "Freelance marketers with one trade they know well",
+    "Florists, nurseries, wineries and garden brands",
+    "Studios that publish articles and notes"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "10 pages plus a 404 page: front page, journal and eight articles",
+    "Light and dark mode",
+    "Bodoni Moda and Instrument Sans, self-hosted; nothing loaded from other servers",
+    "Drawings as SVG that take their colors from your CSS variables"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Calendar topics and lead times for the five trades are in <code>assets/js/calendar-data.js</code>. The drawings follow the color variables at the top of <code>assets/css/style.css</code>. The contact form needs a form service or your own backend.",
+  "faq": [
+    [
+      "What happens with the calendar file?",
+      "The browser writes a standard .ics file with the chosen months. It opens in Google Calendar, Apple Calendar and Outlook. Nothing is sent to a server."
+    ],
+    [
+      "Can I use other drawings than the orchid?",
+      "Yes. The flower, leaf and pod are separate SVG files. The growing plant is one drawing in the page with a group for each stage, so replace it with your own groups or remove the animation."
+    ],
+    [
+      "Is Perennial free for client work?",
+      "Yes. It is free for personal and commercial projects, client websites included. Attribution is welcome and not required. The full terms are on the uiCookies license page."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Perennial carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ]
+}

@@ -1,0 +1,111 @@
+/*!
+ * Raster — fixes and brand colour mapping for Bootstrap 6
+ * For Bootstrap 6.0.0-alpha.2
+ *
+ * IMPORTANT: this file is deliberately NOT inside @layer. Bootstrap 6 wraps all
+ * of its own CSS in cascade layers, so unlayered author CSS wins regardless of
+ * source order. Consequence: avoid shorthand `margin` / `padding` / `background`
+ * on elements that also carry Bootstrap utilities — the shorthand silently beats
+ * `.mb-6` and friends. Use longhands.
+ */
+
+/* ---------------------------------------------------------------
+   Brand retheming
+
+   `.theme-primary` maps --bs-theme-* from the WHOLE --bs-primary-* family, so
+   setting --bs-primary-base alone retints your own CSS and leaves every
+   Bootstrap button, badge and pill stock blue. Stock values derive from a
+   --bs-blue-* scale with the hue inlined at every step, so there is no single
+   upstream variable to swap either.
+
+   This block rebuilds the family from one --brand token. A template only needs:
+
+       :root { --brand: oklch(50% 0.14 32); }
+
+   in its own stylesheet — everything below follows.
+   --------------------------------------------------------------- */
+
+:root {
+  --brand: var(--bs-blue-500);
+
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-contrast: var(--bs-white);
+  --bs-primary-fg: light-dark(
+    color-mix(in oklab, var(--brand), black 14%),
+    color-mix(in oklab, var(--brand), white 34%));
+  --bs-primary-fg-emphasis: light-dark(
+    color-mix(in oklab, var(--brand), black 38%),
+    color-mix(in oklab, var(--brand), white 62%));
+  --bs-primary-bg-subtle: light-dark(
+    color-mix(in oklab, var(--brand), white 88%),
+    color-mix(in oklab, var(--brand), black 64%));
+  --bs-primary-bg-muted: light-dark(
+    color-mix(in oklab, var(--brand), white 72%),
+    color-mix(in oklab, var(--brand), black 46%));
+  --bs-primary-border: light-dark(
+    color-mix(in oklab, var(--brand), white 56%),
+    color-mix(in oklab, var(--brand), black 28%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--brand), transparent 70%);
+}
+
+/* ---------------------------------------------------------------
+   Stacked-table correction
+   --------------------------------------------------------------- */
+
+/* v6's stacked rules only target `td`, but the correct markup for the
+   identifying cell in a row is `th scope="row"`. Left alone that cell keeps
+   `display: table-cell` inside a row that has become `display: block`, so it
+   renders on its own odd line. Restate the two rules for it.
+
+   Reminders, because all three bite silently:
+     • bare .table-stacked stacks at EVERY width — use md:table-stacked etc.
+     • the responsive variants are @container queries, so the table needs a
+       .table-responsive ancestor to give them a container to measure
+     • labels come from data-cell="…" on each cell, not from the thead
+
+   The correction has to be scoped exactly the way v6 scopes its own stacked
+   rules — one @container block per prefix, at v6's own breakpoints. An earlier
+   version of this file matched the class with a substring selector and no
+   query, which made `th[scope="row"]` display:block at EVERY width: on a wide
+   screen the label cell then broke out of the first column while its sibling
+   `td`s stayed table-cells. It looked fine in the exact case it was written for
+   (stacked, narrow) and wrong everywhere else. */
+
+.table-stacked > tbody > tr > th[scope="row"] {
+  display: block;
+  border: 0;
+  padding: calc(var(--bs-table-cell-padding-y) * 0.25) calc(var(--bs-table-cell-padding-x) * 2);
+}
+
+@container (width < 576px) {
+  .sm\:table-stacked > tbody > tr > th[scope="row"] {
+    display: block;
+    border: 0;
+    padding: calc(var(--bs-table-cell-padding-y) * 0.25) calc(var(--bs-table-cell-padding-x) * 2);
+  }
+}
+
+@container (width < 768px) {
+  .md\:table-stacked > tbody > tr > th[scope="row"] {
+    display: block;
+    border: 0;
+    padding: calc(var(--bs-table-cell-padding-y) * 0.25) calc(var(--bs-table-cell-padding-x) * 2);
+  }
+}
+
+@container (width < 1024px) {
+  .lg\:table-stacked > tbody > tr > th[scope="row"] {
+    display: block;
+    border: 0;
+    padding: calc(var(--bs-table-cell-padding-y) * 0.25) calc(var(--bs-table-cell-padding-x) * 2);
+  }
+}
+
+@container (width < 1280px) {
+  .xl\:table-stacked > tbody > tr > th[scope="row"] {
+    display: block;
+    border: 0;
+    padding: calc(var(--bs-table-cell-padding-y) * 0.25) calc(var(--bs-table-cell-padding-x) * 2);
+  }
+}

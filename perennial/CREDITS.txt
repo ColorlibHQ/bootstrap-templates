@@ -1,0 +1,18 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/garden-shop.jpg   https://unsplash.com/photos/lQxqvRXJ0oU
+  img/rye-loaves.jpg    https://images.unsplash.com/photo-1509440159596-0249088772ff
+  img/grapes.jpg        https://unsplash.com/photos/MoU9RTtaxWw
+  img/seedlings.jpg     https://images.unsplash.com/photo-1523348837708-15d4a09cfac2
+  img/three-pots.jpg    https://unsplash.com/photos/J8YByQQ7qXM
+  The places shown have nothing to do with the fictional agency or its clients.
+  The .avif files are the same pictures in a smaller format, -small.avif for small places.
+
+DRAWINGS
+  img/plate-flower.svg, plate-plant.svg, plate-parts.svg and flower-shape.svg
+  were made for this template and may be used with it.
+
+FONTS (SIL Open Font License 1.1, texts in assets/fonts/)
+  Bodoni Moda, Instrument Sans
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com

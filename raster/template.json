@@ -1,0 +1,82 @@
+{
+  "slug": "raster",
+  "title": "Raster — Free Bootstrap 6 Graphic Design Studio Website Template",
+  "excerpt": "A Swiss poster as a website: visible grid, one hot red, giant type and original project covers, with a filterable portfolio, a poster shop and a full case study.",
+  "summary": "Raster is a free Bootstrap 6 website template for a graphic design studio, designed like a Swiss poster: a visible twelve-column grid, one hot red, black, paper white and very large type. It has seven pages, including a full case study and a small shop, plus a 404 page. Projects can be shown as a grid of covers or as a typographic index and filtered by discipline and year, and every choice is kept in the address. The shop sells posters in three formats and keeps its basket after a reload. The contact page shows the local time in London and New York and whether each office is open. Sixteen covers are original SVG drawings. Light and dark mode are included, and there is no jQuery and no build step.",
+  "features": [
+    "Portfolio with grid and index view, where pointing at a row shows its cover",
+    "Filters by discipline and year, kept in the address so the back button works",
+    "Sixteen original SVG covers and posters, plus two photographic ones",
+    "Full case study with a floor plan, a sign schedule and a word setter made of tiles",
+    "Posters in A3, A2 and A1: the choice changes the price and the size of the picture",
+    "Basket in a drawer that survives a reload, with postage and total",
+    "Local time and open or closed for two offices, right on weekends and when clocks change",
+    "Contact form with labels, clear error messages and autocomplete",
+    "Light and dark mode, and motion that stops when the visitor asks for less",
+    "One self-hosted variable typeface, nothing loaded from other servers"
+  ],
+  "pages": {
+    "count": 7,
+    "list": [
+      "index.html",
+      "portfolio.html",
+      "portfolio-single.html",
+      "products.html",
+      "about.html",
+      "contact.html",
+      "typography.html"
+    ]
+  },
+  "jquery": false,
+  "categories": [
+    "bootstrap-6",
+    "portfolio",
+    "agency"
+  ],
+  "yoastTitle": "Raster — Free Bootstrap 6 Design Studio Template",
+  "yoastDesc": "Free Bootstrap 6 template for a graphic design studio, set like a Swiss poster: filtered portfolio, full case study, poster shop and dark mode.",
+  "intro": "Raster is a free <strong>Bootstrap 6</strong> website template for graphic design studios and designers. It is set like a Swiss poster: a visible twelve-column grid, one hot red, and type so large that the studio's name fills the first screen and changes color where it crosses the photo.",
+  "note": "Work can be seen as a grid of covers or as a typographic index, filtered by discipline and year, and every choice stays in the address, so a selection can be sent to a client. A small shop sells the studio's posters in three sizes with a basket that survives a reload.",
+  "shots": [
+    [
+      "portfolio.html",
+      "The portfolio of Raster with original project covers and filters"
+    ],
+    [
+      "portfolio-single.html",
+      "The case study page of Raster with a title set in tiles"
+    ]
+  ],
+  "bestFor": [
+    "Graphic design and branding studios",
+    "Type designers and illustrators",
+    "Architecture and exhibition practices with a strong visual side",
+    "Studios that sell prints or books"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "7 pages plus a 404 page: home, work, a full case study, shop, about, contact and a style page",
+    "Light and dark mode",
+    "Archivo, self-hosted; nothing loaded from other servers",
+    "Sixteen original SVG covers and posters, free to use in your site"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Projects are plain HTML cards; poster prices, sizes, postage and office hours are in <code>assets/js/data.js</code>. The giant name on the first screen is text, not a picture: write yours in <code>index.html</code>, best in two short lines. Shop and contact form need a payment and a form service.",
+  "faq": [
+    [
+      "Does the shop take payments?",
+      "Not by itself. The basket, sizes, postage and total work in the browser. Connect the last button to your payment service or shop system."
+    ],
+    [
+      "Will a longer studio name fit on the first screen?",
+      "Two lines of three to five letters look best. For a longer name, use its initials or lower the type size, which is one value in the stylesheet."
+    ],
+    [
+      "Is Raster free for client work?",
+      "Yes. It is free for personal and commercial projects, client websites included. Attribution is welcome and not required. The full terms are on the uiCookies license page."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Raster carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ]
+}

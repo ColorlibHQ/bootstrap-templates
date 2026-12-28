@@ -1,0 +1,94 @@
+{
+  "slug": "interstate",
+  "title": "Interstate — Free Bootstrap 6 Trucking & Freight Website Template",
+  "excerpt": "A free 19-page Bootstrap 6 template for trucking and freight companies, designed like highway signs, with a working lane-rate tool, load lookup, job filter and dark mode.",
+  "summary": "Interstate is a free Bootstrap 6 template for a trucking and freight company. It has 19 pages and a 404 page: two home pages, six services, company, people, jobs, road notes, questions, contact and a style page. The design follows American highway signs, with Overpass lettering, green guide signs, exit numbers and mileage lists. The home page opens with a lane-rate tool that prices a load between 14 cities by trailer and weight, and estimates the delivery day from driving-hour rules. Visitors can look up a sample load, filter jobs by terminal and role, search the questions, and work out air weight, a moving crew or a monthly fee. It has light and dark mode, runs without jQuery, and needs no build step.",
+  "features": [
+    "19 pages plus a 404 page, with two different home pages",
+    "Lane-rate tool for 14 US cities, three trailer types and any weight up to the trailer limit, shown as a price range",
+    "Delivery day estimated from 11 hours of driving and 10 hours of rest, drawn as a strip on the trucking page",
+    "Load lookup with four sample loads, a route line, dated stops and a link to each result",
+    "Job list with filters for terminal and kind of work, and one job page that serves all nine jobs",
+    "Question page with instant search and highlighted words",
+    "Calculators for air freight weight, moving crew and monthly freight management fee",
+    "Mileage sign and network map that change with the chosen terminal",
+    "Light and dark mode that follow the system and remember the visitor's choice",
+    "Vanilla JavaScript modules, fonts and photos in the folder, nothing loaded from other hosts"
+  ],
+  "pages": {
+    "count": 19,
+    "list": [
+      "index.html",
+      "index2.html",
+      "about.html",
+      "our-people.html",
+      "about-member.html",
+      "service.html",
+      "trucking.html",
+      "freight-management.html",
+      "shipping.html",
+      "air.html",
+      "marine.html",
+      "moving.html",
+      "career.html",
+      "job-post.html",
+      "faq.html",
+      "blog.html",
+      "blog-single.html",
+      "contact.html",
+      "typography.html"
+    ]
+  },
+  "jquery": false,
+  "categories": [
+    "bootstrap-6",
+    "transport-logistics",
+    "business-services"
+  ],
+  "yoastTitle": "Interstate — Free Bootstrap 6 Trucking & Freight Template",
+  "yoastDesc": "Free 19-page Bootstrap 6 template for trucking and freight companies, with a lane-rate tool, load lookup, job filter and dark mode. No jQuery.",
+  "intro": "Interstate is a free <strong>Bootstrap 6</strong> website template for trucking and freight companies. It has 19 pages, drawn like American highway signs: green guide signs, exit numbers, mileage lists and Overpass, the open typeface made after the lettering on the roads. The first screen asks the question a shipper has, what a load costs, and answers it.",
+  "note": "The lane-rate tool prices a load between 14 cities by trailer and weight, shows a range and works out the delivery day from legal driving hours. Rates, cities, terminals and jobs stand in one data file, so your own numbers replace the samples in one place.",
+  "shots": [
+    [
+      "shipping.html",
+      "The tracking page of Interstate with a sample load, its route and its stops"
+    ],
+    [
+      "trucking.html#rates",
+      "The lane-rate tool of Interstate with a price range and the hours the driver may drive"
+    ]
+  ],
+  "bestFor": [
+    "Trucking companies and owner-operators with their own lanes",
+    "Freight brokers and third-party logistics firms",
+    "Moving, drayage and warehousing companies",
+    "Agencies that build sites for carriers"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "19 pages plus a 404 page: two home pages, six services, company, people, jobs, road notes, questions, contact and a style page",
+    "Light and dark mode",
+    "Overpass and Overpass Mono, self-hosted; nothing loaded from other servers",
+    "Photos with sources and licenses listed in CREDITS.txt"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Cities, rates per mile, terminals and jobs are in <code>assets/js/data.js</code>; the pages repeat the main numbers as text, and the README lists where. Colors are variables at the top of <code>assets/css/style.css</code>. The forms check their fields and then need a form service or your own backend.",
+  "faq": [
+    [
+      "Does the rate tool use live freight prices?",
+      "No. It multiplies the miles between two sample cities by a rate per mile for each trailer type, fuel included, and shows a range. Put your own rates and cities into the data file. For live prices, connect it to your rating system."
+    ],
+    [
+      "Can customers really track a load?",
+      "The lookup shows how a tracking page works with four sample loads. To show real loads, let the script read them from your dispatch software."
+    ],
+    [
+      "Is Interstate free for client work?",
+      "Yes. It is free for personal and commercial projects, client websites included. Attribution is welcome and not required. The full terms are on the uiCookies license page."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Interstate carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+/*!
+ * Bootstrap 6 template kit: the shared base, cut down to what Verso uses.
+ * For Bootstrap 6.0.0-alpha.2
+ *
+ * This file is NOT inside @layer. Bootstrap 6 wraps all of its own CSS in
+ * cascade layers, so unlayered CSS wins regardless of source order. Avoid
+ * shorthand `margin` / `padding` on elements that also carry Bootstrap
+ * utilities: the shorthand silently beats `.mb-6` and friends.
+ */
+
+/* The whole --bs-primary-* family from one --brand token (set in style.css).
+   Buttons, checks and badges with `theme-primary` follow it. */
+:root {
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-contrast: var(--brand-ink);
+  --bs-primary-bg-subtle: color-mix(in oklab, var(--brand), var(--paper) 80%);
+  --bs-primary-bg-muted: color-mix(in oklab, var(--brand), var(--paper) 60%);
+  --bs-primary-border: var(--brand);
+}
+
+/* Colour mode switch: show the icon of the current mode */
+.theme-icon-dark { display: none; }
+[data-bs-theme="dark"] .theme-icon-light { display: none; }
+[data-bs-theme="dark"] .theme-icon-dark { display: block; }
