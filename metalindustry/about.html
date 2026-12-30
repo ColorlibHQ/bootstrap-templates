@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Metallix</title>
+  <meta name="description" content="Metallix has made steelwork in Glasgow since 1987. Meet the chairman and the board, and read how 46 people work in two halls.">
+  <meta name="theme-color" content="#333333">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="wrapper" id="wrapper">
+
+  <!-- Header: logo, address, phone -->
+  <header class="site-header">
+    <div class="header-top">
+      <a class="logo" href="index.html"><img src="img/logo.svg" width="190" height="40" alt="Metallix, steel fabrication: home"></a>
+      <button class="menu-toggle" type="button" data-bs-toggle="drawer" data-bs-target="#menu" aria-controls="menu" aria-label="Open menu"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#list"/></svg></button>
+      <div class="header-contact">
+        <address>89 Marmora Road<br>Glasgow G51 0CK</address>
+        <p class="header-phone">Call us! <a href="tel:+441414960140">0141 496 0140</a></p>
+      </div>
+    </div>
+
+    <!-- Navigation bar with search -->
+    <div class="nav-bar">
+      <nav aria-label="Main">
+        <ul class="main-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About Us</a></li>
+          <li class="has-sub">
+            <a href="service.html">Services</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show services"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#chevron-down"/></svg></button>
+            <ul class="sub-menu" id="services-menu">
+              <li><a href="tanks.html">Tanks</a></li>
+              <li><a href="stacks.html">Stacks</a></li>
+              <li><a href="duct.html">Ducting</a></li>
+              <li><a href="pipe.html">Pipe</a></li>
+              <li><a href="angle.html">Steel Angles</a></li>
+              <li><a href="beam.html">Steel Beams</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+      <form class="site-search" action="service.html" role="search" data-site-search>
+        <label class="visually-hidden" for="search">Search pages and services</label>
+        <input id="search" name="q" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results">
+        <button type="submit" aria-label="Search"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#search"/></svg></button>
+        <div class="search-results" id="search-results" hidden></div>
+        <p class="visually-hidden" role="status"></p>
+      </form>
+    </div>
+  </header>
+
+  <!-- Menu for phones -->
+  <dialog class="drawer drawer-end" tabindex="-1" id="menu" aria-labelledby="menu-title">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="menu-title">Menu</h2>
+      <button class="drawer-close" type="button" data-bs-dismiss="drawer" aria-label="Close menu"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#x-lg"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <form class="site-search" action="service.html" role="search" data-site-search>
+        <label class="visually-hidden" for="search-phone">Search pages and services</label>
+        <input id="search-phone" name="q" type="search" placeholder="Search" autocomplete="off" aria-controls="search-phone-results">
+        <button type="submit" aria-label="Search"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#search"/></svg></button>
+        <div class="search-results" id="search-phone-results" hidden></div>
+        <p class="visually-hidden" role="status"></p>
+      </form>
+      <nav aria-label="Phone menu">
+        <ul class="drawer-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About Us</a></li>
+          <li>
+            <a href="service.html">Services</a>
+            <ul>
+              <li><a href="tanks.html">Tanks</a></li>
+              <li><a href="stacks.html">Stacks</a></li>
+              <li><a href="duct.html">Ducting</a></li>
+              <li><a href="pipe.html">Pipe</a></li>
+              <li><a href="angle.html">Steel Angles</a></li>
+              <li><a href="beam.html">Steel Beams</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+      <a class="drawer-phone" href="tel:+441414960140"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#telephone-fill"/></svg> 0141 496 0140</a>
+    </div>
+  </dialog>
+
+  <!-- Breadcrumb -->
+  <div class="crumb-bar">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">About Us</li>
+      </ol>
+    </nav>
+    <ul class="crumb-social">
+      <li><a href="https://www.facebook.com/" aria-label="Metallix on Facebook"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#facebook"/></svg></a></li>
+      <li><a href="https://x.com/" aria-label="Metallix on Twitter"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#twitter-x"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/" aria-label="Metallix on LinkedIn"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg></a></li>
+      <li><a href="https://www.instagram.com/" aria-label="Metallix on Instagram"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#instagram"/></svg></a></li>
+    </ul>
+  </div>
+
+  <main id="content" tabindex="-1">
+
+    <div class="sheet block">
+      <!-- Company -->
+      <section class="company-intro">
+        <div>
+          <h1>Company</h1>
+          <h2 class="sub-head">About Metallix</h2>
+          <p>Metallix began in 1987 with one welding bay and a borrowed crane. The first order was a set of water tanks for a dairy, and one of them is still in use. Today 46 people work in two halls on Marmora Road, under two 16-tonne cranes.</p>
+          <p>We draw, cut, roll, weld, blast and paint in one place. That keeps the work in one pair of hands and makes it easy to say when it will be ready. We work to EN&nbsp;1090-2 up to execution class 3, and our welding is run to EN ISO&nbsp;3834-2. Every order leaves with material certificates, weld records and a drawing of what was built.</p>
+        </div>
+        <div class="collage">
+          <picture>
+            <source type="image/avif" srcset="img/about-worker.avif">
+            <img src="img/about-worker.jpg" width="620" height="780" alt="Steel erector in a yellow helmet working on a white beam">
+          </picture>
+          <picture>
+            <source type="image/avif" srcset="img/about-pipes.avif">
+            <img src="img/about-pipes.jpg" width="640" height="384" alt="Stacked steel pipes seen from the end">
+          </picture>
+          <picture>
+            <source type="image/avif" srcset="img/about-structure.avif">
+            <img src="img/about-structure.jpg" width="640" height="384" alt="Curved steel lattice seen from below">
+          </picture>
+        </div>
+      </section>
+
+      <!-- Message from the chairman -->
+      <section class="chairman">
+        <picture>
+          <source type="image/avif" srcset="img/chairman.avif">
+          <img src="img/chairman.jpg" width="1200" height="790" alt="Eric Blodan in a grey jacket, looking to one side" loading="lazy">
+        </picture>
+        <div>
+          <h2>Message from Chairman</h2>
+          <p>My father used to say that steel remembers who was in a hurry. We have turned down work because the date was wrong, and I have never regretted it. What we promise, we have already checked with the people on the floor.</p>
+          <p>If you visit, come in through the hall, not the office. You will see your job standing there with your name chalked on it, and you can ask the person welding it anything you like.</p>
+          <p>Thank You</p>
+          <svg class="signature" viewBox="0 0 240 60" width="240" height="60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" role="img" aria-label="Signature of Eric Blodan"><path d="M8 40c30-4 66-15 86-29 5-4 1-7-6-5C64 13 44 31 52 38c7 6 27-6 33-14-7 8-12 20-4 21 9 1 15-14 20-19-3 7-6 15 0 15 7 0 10-11 16-12 4 0-2 11 5 12 9 1 25-34 21-37-5-2-15 27-13 34 2 6 13-2 14-8 1-4-5-5-7-1-3 7 10 9 16 6 7-3 7-10 3-10-5 0-8 10-2 11 9 1 20-34 17-34s-10 32-4 34c5 1 9-12 14-12s-1 10 4 10 7-9 11-9 1 9 7 9 14-4 27-6"/><path d="M4 47c62-9 134-9 210-3"/></svg>
+          <h3>Eric Blodan</h3>
+          <p class="role">Chairman, Metallix</p>
+        </div>
+      </section>
+
+      <!-- Board of directors -->
+      <section class="board" id="board">
+        <h2>Board of Directors</h2>
+        <ul>
+          <li>
+            <picture>
+              <source type="image/avif" srcset="img/director-1.avif">
+              <img src="img/director-1.jpg" width="600" height="660" alt="Ingrid Solberg" loading="lazy">
+            </picture>
+            <h3>Ingrid Solberg</h3>
+            <p>Director Finance, Metallix</p>
+          </li>
+          <li>
+            <picture>
+              <source type="image/avif" srcset="img/director-2.avif">
+              <img src="img/director-2.jpg" width="600" height="660" alt="Karim Haddad" loading="lazy">
+            </picture>
+            <h3>Karim Haddad</h3>
+            <p>Director Production, Metallix</p>
+          </li>
+          <li>
+            <picture>
+              <source type="image/avif" srcset="img/director-3.avif">
+              <img src="img/director-3.jpg" width="600" height="660" alt="Marcus Adeyemi" loading="lazy">
+            </picture>
+            <h3>Marcus Adeyemi</h3>
+            <p>Director Quality, Metallix</p>
+          </li>
+          <li>
+            <picture>
+              <source type="image/avif" srcset="img/director-4.avif">
+              <img src="img/director-4.jpg" width="600" height="660" alt="Luca Ferrante" loading="lazy">
+            </picture>
+            <h3>Luca Ferrante</h3>
+            <p>Director Marketing, Metallix</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Call to action and testimonials -->
+    <section class="serve block" id="action-testimonial">
+      <div class="serve-text">
+        <h2>We Serve to Meet <span>Your Fabrication Need</span></h2>
+        <p>Send a drawing, a sketch or a photo with sizes. You get a price and a delivery week within two working days.</p>
+      </div>
+      <div class="carousel quotes" id="quotes" data-bs-ends="wrap" data-bs-autoplay="false" role="group" aria-roledescription="carousel" aria-label="What clients say">
+        <div class="carousel-inner" tabindex="0" role="group" aria-label="Client quotes">
+          <figure class="carousel-item quote active">
+            <picture>
+              <source type="image/avif" srcset="img/client-1.avif">
+              <img src="img/client-1.jpg" width="440" height="600" alt="Nadia Ferreira" loading="lazy">
+            </picture>
+            <div>
+              <blockquote><p>&ldquo;The footbridge arrived in three pieces and every bolt hole met. We had booked two nights on site and went home after one.&rdquo;</p></blockquote>
+              <figcaption><strong>Nadia Ferreira</strong> <span>Project Manager, Ardmoor Bridges</span></figcaption>
+            </div>
+          </figure>
+          <figure class="carousel-item quote">
+            <picture>
+              <source type="image/avif" srcset="img/client-2.avif">
+              <img src="img/client-2.jpg" width="440" height="600" alt="Elena Marchetti" loading="lazy">
+            </picture>
+            <div>
+              <blockquote><p>&ldquo;They rang about a mistake in our own drawing before they cut any steel. That one call saved us a month.&rdquo;</p></blockquote>
+              <figcaption><strong>Elena Marchetti</strong> <span>Operations Director, Halden Turbines</span></figcaption>
+            </div>
+          </figure>
+          <figure class="carousel-item quote">
+            <picture>
+              <source type="image/avif" srcset="img/client-3.avif">
+              <img src="img/client-3.jpg" width="440" height="600" alt="Tom Brannigan" loading="lazy">
+            </picture>
+            <div>
+              <blockquote><p>&ldquo;Six tanks, six delivery dates, all kept. The certificates were in the cab with the driver, so nobody had to chase paper.&rdquo;</p></blockquote>
+              <figcaption><strong>Tom Brannigan</strong> <span>Site Manager, Portsilo</span></figcaption>
+            </div>
+          </figure>
+        </div>
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#quotes" data-bs-slide-to="0" aria-label="Quote from Nadia Ferreira" class="active" aria-current="true"></button>
+          <button type="button" data-bs-target="#quotes" data-bs-slide-to="1" aria-label="Quote from Elena Marchetti"></button>
+          <button type="button" data-bs-target="#quotes" data-bs-slide-to="2" aria-label="Quote from Tom Brannigan"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="carousel strip client-strip block" id="our-client-thumb" data-bs-ends="wrap" data-bs-autoplay="false" aria-label="Our clients">
+      <div class="carousel-inner" tabindex="0" role="group" aria-label="Client logos">
+        <div class="carousel-item active"><img src="img/client-ardmoor.svg" width="162" height="60" alt="Ardmoor Bridges" loading="lazy"></div>
+        <div class="carousel-item"><img src="img/client-kestro.svg" width="150" height="60" alt="Kestro Welding" loading="lazy"></div>
+        <div class="carousel-item"><img src="img/client-halden.svg" width="150" height="60" alt="Halden Turbines" loading="lazy"></div>
+        <div class="carousel-item"><img src="img/client-portsilo.svg" width="160" height="60" alt="Portsilo" loading="lazy"></div>
+        <div class="carousel-item"><img src="img/client-mirvane.svg" width="150" height="60" alt="Mirvane Cranes" loading="lazy"></div>
+        <div class="carousel-item"><img src="img/client-tarnside.svg" width="156" height="60" alt="Tarnside" loading="lazy"></div>
+        <div class="carousel-item"><img src="img/client-osmere.svg" width="140" height="60" alt="Osmere" loading="lazy"></div>
+        <div class="carousel-item"><img src="img/client-brackwell.svg" width="173" height="60" alt="Brackwell" loading="lazy"></div>
+      </div>
+      <button class="strip-arrow prev" type="button" data-bs-target="#our-client-thumb" data-bs-slide="prev" aria-label="Previous clients"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#chevron-left"/></svg></button>
+      <button class="strip-arrow next" type="button" data-bs-target="#our-client-thumb" data-bs-slide="next" aria-label="Next clients"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#chevron-right"/></svg></button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer block">
+    <div class="footer-cols">
+      <section>
+        <h2>About Us</h2>
+        <picture>
+          <source type="image/avif" srcset="img/footer-welder.avif">
+          <img src="img/footer-welder.jpg" width="560" height="240" alt="Welder in a mask and thick gloves at work" loading="lazy">
+        </picture>
+        <p>Metallix has cut, welded and delivered steel from the same yard in Glasgow since 1987. Today 46 people work here.</p>
+        <p><a class="more" href="about.html">Read More<span class="visually-hidden"> about Metallix</span></a></p>
+      </section>
+      <section>
+        <h2>Latest News</h2>
+        <ul class="footer-news">
+          <li><a href="index.html#Profile">We are hiring two coded welders for the night shift.</a> <time datetime="2026-06-15">June 15, 2026</time></li>
+          <li><a href="tanks.html">Our largest tank so far, 100&nbsp;m&sup3;, left for Portsilo.</a> <time datetime="2026-04-21">April 21, 2026</time></li>
+          <li><a href="about.html">A second 16-tonne crane now runs in hall two.</a> <time datetime="2026-02-09">February 9, 2026</time></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Services</h2>
+        <ul class="footer-links">
+          <li><a href="beam.html">Structural</a></li>
+          <li><a href="pipe.html">Pipe</a></li>
+          <li><a href="tanks.html#water-tanks">Water Tanks</a></li>
+          <li><a href="tanks.html#oil-tanks">Oil Tanks</a></li>
+          <li><a href="angle.html">Steel Angles</a></li>
+          <li><a href="beam.html#sections">Steel Beams</a></li>
+          <li><a href="stacks.html">Stacks</a></li>
+          <li><a href="duct.html">Ducting</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Get in Touch</h2>
+        <ul class="contact-list">
+          <li><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#geo-alt-fill"/></svg> <address>89 Marmora Road, Glasgow G51&nbsp;0CK</address></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#telephone-fill"/></svg> <div><a href="tel:+441414960140">0141 496 0140</a><br>Mon&ndash;Fri, 9am until 6pm</div></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#envelope"/></svg> <div><a href="mailto:sales@metallix.example.com">sales@<wbr>metallix.example.com</a><br>We reply within 24 hours</div></li>
+        </ul>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; Metallix <span data-year>2026</span>. All Rights Reserved. | Design by: <a href="https://uicookies.com/">uiCookies</a></p>
+      <ul>
+        <li><a href="https://www.facebook.com/"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#facebook"/></svg> Facebook</a></li>
+        <li><a href="https://x.com/"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#twitter-x"/></svg> Twitter</a></li>
+        <li><a href="https://www.linkedin.com/"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg> LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#instagram"/></svg> Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</div>
+
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#chevron-up"/></svg></a>
+</body>
+</html>

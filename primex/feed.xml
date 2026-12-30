@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Primex Blog</title>
+    <link>https://www.example.com/blog.html</link>
+    <description>Notes from the Primex office. Replace example.com with your own address.</description>
+    <language>en</language>
+    <item>
+      <title>How to read a support contract before you sign it</title>
+      <link>https://www.example.com/blog.html#post-contract</link>
+      <guid>https://www.example.com/blog.html#post-contract</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 -0600</pubDate>
+      <description>Three lines decide whether the paper is worth anything on the night you need it.</description>
+    </item>
+    <item>
+      <title>Three lists that keep a project on time</title>
+      <link>https://www.example.com/blog-single.html</link>
+      <guid>https://www.example.com/blog-single.html</guid>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 -0600</pubDate>
+      <description>What must work on the first day, what can wait a month and what will not be built.</description>
+    </item>
+    <item>
+      <title>The best sentence we heard this autumn</title>
+      <link>https://www.example.com/blog.html#post-quote</link>
+      <guid>https://www.example.com/blog.html#post-quote</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 -0600</pubDate>
+      <description>One sentence from a shift lead that now hangs above our coffee cabinet.</description>
+    </item>
+  </channel>
+</rss>

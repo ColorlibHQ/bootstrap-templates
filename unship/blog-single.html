@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Fastest Shipment Service | Unship Blog</title>
+    <meta name="description" content="Where do the hours go when cargo flies? We followed one crate of machine parts from Fresno to Rotterdam and wrote down every stop on the way.">
+    <meta name="theme-color" content="#1779c6">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <!-- Top bar and menu -->
+    <header class="site-header" id="page-top">
+      <div class="container top-bar">
+        <p class="top-contact"><a href="tel:+18005550199">1-800-555-0199</a> <a href="mailto:info@example.com">info@example.com</a></p>
+        <a class="brand" href="index.html"><img src="img/logo.svg" width="120" height="86" alt="Unship, home"></a>
+        <div class="top-right">
+          <ul class="top-social">
+            <li><a href="https://www.facebook.com/" aria-label="Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+            <li><a href="https://x.com/" aria-label="X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+          </ul>
+          <div class="language">
+            <button type="button" class="language-open" data-bs-toggle="menu" aria-expanded="false"><span>Language</span> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z"/> <path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31"/></svg></button>
+            <div class="menu">
+              <button type="button" class="menu-item" data-lang="en" lang="en" aria-pressed="true">English</button>
+              <button type="button" class="menu-item" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
+              <button type="button" class="menu-item" data-lang="es" lang="es" aria-pressed="false">Español</button>
+              <button type="button" class="menu-item" data-lang="bn" lang="bn" aria-pressed="false">বাংলা</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <div class="container nav-bar">
+          <button type="button" class="nav-icon" data-bs-toggle="drawer" data-bs-target="#sideDrawer" aria-controls="sideDrawer" aria-label="Open the side panel"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
+          <nav aria-label="Main">
+            <ul class="main-nav">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li>
+                <button type="button" data-bs-toggle="menu" aria-expanded="false">Services</button>
+                <div class="menu">
+                  <a class="menu-item" href="service.html">Service</a>
+                  <a class="menu-item" href="service-single.html">Single Service</a>
+                </div>
+              </li>
+              <li>
+                <button type="button" class="active" data-bs-toggle="menu" aria-expanded="false">Blog</button>
+                <div class="menu">
+                  <a class="menu-item" href="blog.html">Blog standard</a>
+                  <a class="menu-item" aria-current="page" href="blog-single.html">Single blog</a>
+                </div>
+              </li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="typography.html">Typography</a></li>
+            </ul>
+          </nav>
+          <button type="button" class="nav-icon" id="searchOpen" aria-haspopup="dialog" aria-label="Search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Page title -->
+      <div class="page-title-section on-grey">
+        <div class="container">
+          <h1>Blog</h1>
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Blog</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <div class="section-padding bg-grey">
+        <div class="container with-sidebar">
+          <div>
+            <!-- One post is shown at a time, for example blog-single.html#overnight-run -->
+            <div data-entries data-keep-title>
+              <article id="fastest-shipment" data-title="The fastest shipment service">
+                <div class="post">
+                  <picture class="entry-photo">
+                    <source type="image/avif" srcset="img/single-air-900.avif 900w, img/single-air.avif 1640w" sizes="(width < 992px) 100vw, 892px">
+                    <img src="img/single-air.jpg" srcset="img/single-air-900.jpg 900w, img/single-air.jpg 1640w" sizes="(width < 992px) 100vw, 892px" width="1640" height="794" alt="Large cargo plane on the apron at night, lit from below" fetchpriority="high">
+                  </picture>
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-12-09">9 Dec, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Air+freight">Air freight</a></span> <span>3 Comments</span></p>
+                    <h2>The fastest shipment service</h2>
+                    <p>A flight from Los Angeles to Amsterdam takes about eleven hours. Even so, most air cargo needs four to six days from door to door. The difference is not the plane. It is everything that happens before it takes off and after it has landed.</p>
+                    <p>In November we followed one crate for a customer: gears for a packing machine, 210 pounds, from a workshop in Fresno to a factory near Rotterdam. The machine stood still, and each day cost more than the whole freight. This is where the hours went.</p>
+                    <div class="float-photo">
+                      <picture>
+                        <source type="image/avif" srcset="img/post-pallets.avif">
+                        <img src="img/post-pallets.jpg" width="620" height="810" alt="Yellow forklift between tall racks in a warehouse" loading="lazy" decoding="async">
+                      </picture>
+                      <div>
+                        <p>Monday, 2 pm: our driver picks up the crate. The workshop has sent the list of contents in the morning, with the value and the customs number, and that saves half a day right at the start. At 8 pm the crate is in our hall in Los Angeles. We weigh it again, because a wrong weight is the most common reason why cargo stays on the ground.</p>
+                        <p>Tuesday, 1 am: the security check. Cargo from senders who are registered goes through in an hour. Without the registration, it can take a day. If you ship by air more than twice a year, let us register you. It is free.</p>
+                      </div>
+                    </div>
+                    <p>Tuesday, 9 pm: take-off. We could have taken a cheaper flight with a stop, but every stop means that the crate is unloaded, stored and loaded again. For urgent goods we count the stops first and the dollars second.</p>
+                    <blockquote>
+                      <p>Fast freight is made on the ground. Whoever has the papers ready at noon is one day ahead of everybody who looks for them in the evening.</p>
+                    </blockquote>
+                    <div class="float-photo float-photo-end">
+                      <div>
+                        <p class="dropcap">Wednesday, 6 pm: the plane is in Amsterdam. Our partner has sent the papers to customs while it was still over the ocean, and the crate is free after two hours. Without that, it would have waited until the next morning in a long line of other crates.</p>
+                        <p>Thursday, 7 am: a van stops at the factory. From door to door, the gears took two days and eight hours. On Thursday afternoon the machine packed its first boxes. For normal goods, plan four to six days. And if you have five weeks, take the ship: it costs about a tenth.</p>
+                      </div>
+                      <picture>
+                        <source type="image/avif" srcset="img/post-belt.avif">
+                        <img src="img/post-belt.jpg" width="620" height="810" alt="Parcels on the belts of a sorting hall" loading="lazy" decoding="async">
+                      </picture>
+                    </div>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=The%20fastest%20shipment%20service" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=The%20fastest%20shipment%20service" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Air">Air</a></li>
+                      <li><a href="blog.html?tag=Express">Express</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="all-over-the-world" data-title="Shipping all over the world" hidden>
+                <div class="post">
+                  <img class="entry-photo" src="img/blog-truck.jpg" width="900" height="562" alt="Truck on a long straight road with the sun low ahead" fetchpriority="low" decoding="async">
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-11-24">24 Nov, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Planning">Planning</a></span> <span>No comments yet</span></p>
+                    <h2>Shipping all over the world</h2>
+                    <p>The first order from another country often arrives on a normal Tuesday. Somebody in Oslo likes your chairs and wants twelve of them. The price is agreed in two emails, and then somebody asks: how do they get there?</p>
+                    <p>Begin with three numbers: the size, the weight and the date. Twelve chairs in boxes are light but large, so they go by sea in a shared container or, if it is urgent, by air at a price that hurts. The date decides. If your customer can wait eight weeks, the freight costs less than one chair.</p>
+                    <h3>Who pays for what</h3>
+                    <p>Write into the offer where your part ends. At your door, at the port or at the customer’s door are three very different prices. Most trouble that we see comes from this one missing line, not from storms.</p>
+                    <p>Then ask what the goods are called in the language of customs. Every product has a number, and the duty depends on it. We look it up for you. It takes ten minutes and saves the call from the border.</p>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=Shipping%20all%20over%20the%20world" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=Shipping%20all%20over%20the%20world" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Containers">Containers</a></li>
+                      <li><a href="blog.html?tag=Road">Road</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="overnight-run" data-title="Two drivers, one overnight run" hidden>
+                <div class="post">
+                  <picture class="entry-photo">
+                    <source type="image/avif" srcset="img/blog-road.avif">
+                    <img src="img/blog-road.jpg" width="900" height="562" alt="White truck with several trailers on a country road" fetchpriority="low" decoding="async">
+                  </picture>
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-11-11">11 Nov, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Trucking">Trucking</a></span> <span>No comments yet</span></p>
+                    <h2>Two drivers, one overnight run</h2>
+                    <p>The rules are simple and good: after eleven hours at the wheel, a driver has to rest for ten. From Long Beach to Dallas, that means one night on a parking lot for the driver and for your cargo.</p>
+                    <p>With two drivers, one sleeps in the cabin while the other drives. The truck stops for fuel and for coffee and is in Dallas after about 24 hours instead of 40. A second driver costs roughly a third more.</p>
+                    <h3>When we recommend it</h3>
+                    <p>A line that stands still, a trade fair that opens in the morning, fresh food in the hot months: in these cases the second driver is the cheapest person in the whole story. For a pallet of paper that is needed next week, it is wasted money, and we will tell you so.</p>
+                    <p>Tell us the latest hour at which the goods may arrive, not the hour you would like. With the real limit we can often find a truck that is on the way anyhow.</p>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=Two%20drivers%2C%20one%20overnight%20run" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=Two%20drivers%2C%20one%20overnight%20run" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Road">Road</a></li>
+                      <li><a href="blog.html?tag=Express">Express</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="largest-container" data-title="The largest shipping container" hidden>
+                <div class="post">
+                  <picture class="entry-photo">
+                    <source type="image/avif" srcset="img/blog-containers.avif">
+                    <img src="img/blog-containers.jpg" width="900" height="562" alt="Stack of orange shipping containers against a dark sky" fetchpriority="low" decoding="async">
+                  </picture>
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-10-20">20 Oct, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Sea+freight">Sea freight</a></span> <span>No comments yet</span></p>
+                    <h2>The largest shipping container</h2>
+                    <p>The largest container that travels on ordinary ships is the 45-foot high cube. It is 45 feet long, 8 feet wide and 9 feet 6 inches tall outside, and holds about 3,000 cubic feet. That is room for the furniture of two houses.</p>
+                    <p>It is a fine box for light things: lamps, toys, empty bottles. For tiles or machine parts it makes no sense. On American roads the whole truck may weigh 80,000 pounds, and with heavy goods you reach that limit while half of the container is still empty.</p>
+                    <h3>The box for your goods</h3>
+                    <p>Heavy goods go into a 20-foot container, light ones into a 40-foot high cube, the most common box in our yard. The 45-foot size is a good choice between ports that see it often, such as Long Beach and Shanghai. In smaller ports, it can wait for days for the right trailer.</p>
+                    <p>You do not have to know any of this by heart. Send us the list of what you ship, with sizes and weights, and we tell you which box is the cheapest per piece.</p>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=The%20largest%20shipping%20container" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=The%20largest%20shipping%20container" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Containers">Containers</a></li>
+                      <li><a href="blog.html?tag=Sea">Sea</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="advanced-shipping" data-title="Most advanced shipping" hidden>
+                <div class="post">
+                  <picture class="entry-photo">
+                    <source type="image/avif" srcset="img/blog-night.avif">
+                    <img src="img/blog-night.jpg" width="900" height="562" alt="Container ship at a brightly lit quay at night with a tug beside it" fetchpriority="low" decoding="async">
+                  </picture>
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-10-06">6 Oct, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Sea+freight">Sea freight</a></span> <span>No comments yet</span></p>
+                    <h2>Most advanced shipping</h2>
+                    <p>A ship with 9,000 containers earns nothing while it is in port. So the port works through the night, with four or five cranes on one ship, and each crane moves a box every two minutes.</p>
+                    <p>What looks like a puzzle was solved days before. A program knows the weight of every container and the port where it gets off. Heavy boxes go down, light ones up, and nobody wants to lift 30 boxes to reach the one below.</p>
+                    <h3>What you notice of it</h3>
+                    <p>More than you may think. The place of your container on the ship decides whether the truck can fetch it in the first hours or on the third day. We ask for the good places when we book, and early bookings get them.</p>
+                    <p>The part that no computer does is the last hundred yards. A tug pulls the ship to the quay, and people in orange vests catch the lines, as they have done for a hundred years.</p>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=Most%20advanced%20shipping" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=Most%20advanced%20shipping" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Sea">Sea</a></li>
+                      <li><a href="blog.html?tag=Ports">Ports</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="night-shift" data-title="We are hiring for the night shift" hidden>
+                <div class="post">
+                  <picture class="entry-photo">
+                    <source type="image/avif" srcset="img/blog-parcels.avif">
+                    <img src="img/blog-parcels.jpg" width="900" height="562" alt="Rows of parcels on the conveyor belts of a sorting hall" fetchpriority="low" decoding="async">
+                  </picture>
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-09-15">15 Sep, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Company+news">Company news</a></span> <span>No comments yet</span></p>
+                    <h2>We are hiring for the night shift</h2>
+                    <p>From November on, a third line runs in our sorting hall in Long Beach. We need 14 people for the shift from 9 pm to 5 am: ten for the belts, two forklift drivers, one shift lead and one person at the night desk.</p>
+                    <p>You do not need to have worked in freight before. You get two weeks with somebody who knows the job, a forklift license paid by us, and a schedule that you know a month in advance. The night pays $27.50 an hour, and each Sunday night a fifth more.</p>
+                    <h3>How to apply</h3>
+                    <p>Send a few lines to <a href="mailto:info@example.com?subject=Night%20shift">info@example.com</a> with the subject “Night shift”, or call 1-800-555-0199. A resume is welcome but not needed. Grace Villanueva, who runs the night shift, answers every letter and shows you the hall before you decide.</p>
+                    <p>We also look for a customs broker in Newark and a truck dispatcher in Atlanta. Write to the same address.</p>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=We%20are%20hiring%20for%20the%20night%20shift" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=We%20are%20hiring%20for%20the%20night%20shift" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Jobs">Jobs</a></li>
+                      <li><a href="blog.html?tag=Warehouse">Warehouse</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="weekly-sailings" data-title="Weekly sailings from Long Beach" hidden>
+                <div class="post">
+                  <picture class="entry-photo">
+                    <source type="image/avif" srcset="img/blog-sailings.avif">
+                    <img src="img/blog-sailings.jpg" width="900" height="562" alt="Container ship on open water in the evening sun" fetchpriority="low" decoding="async">
+                  </picture>
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-08-25">25 Aug, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Company+news">Company news</a></span> <span>No comments yet</span></p>
+                    <h2>Weekly sailings from Long Beach</h2>
+                    <p>Until now we booked each ship on its own, and the day changed from week to week. From September on, we have fixed space on fixed days. That makes planning easier: you know on Monday that your container is at sea on Friday.</p>
+                    <h3>The schedule</h3>
+                    <div class="table-responsive">
+                      <table class="table">
+                      <thead>
+                      <tr><th scope="col">Route</th><th scope="col">Leaves</th><th scope="col">Days at sea</th></tr>
+                      </thead>
+                      <tbody>
+                      <tr><th scope="row">Long Beach - Shanghai</th><td>Friday</td><td>17</td></tr>
+                      <tr><th scope="row">Long Beach - Singapore</th><td>Wednesday</td><td>24</td></tr>
+                      <tr><th scope="row">Newark - Rotterdam</th><td>Saturday</td><td>11</td></tr>
+                      <tr><th scope="row">Houston - Rotterdam</th><td>Tuesday</td><td>16</td></tr>
+                      <tr><th scope="row">Vancouver - Shanghai</th><td>Monday</td><td>15</td></tr>
+                      </tbody>
+                      </table>
+                    </div>
+                    <p>Bring full containers to the port two days before the ship leaves, and pallets for a shared container four days before. The days at sea are averages. For the date at your door, add about a week at each end for the port, customs and the truck.</p>
+                    <p>Holidays move single sailings by a day. If yours is one of them, your contact person calls you.</p>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=Weekly%20sailings%20from%20Long%20Beach" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=Weekly%20sailings%20from%20Long%20Beach" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Sea">Sea</a></li>
+                      <li><a href="blog.html?tag=Ports">Ports</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="printing-press" data-title="A printing press on its way to an island" hidden>
+                <div class="post">
+                  <picture class="entry-photo">
+                    <source type="image/avif" srcset="img/blog-press.avif">
+                    <img src="img/blog-press.jpg" width="900" height="562" alt="Yellow and green floating crane on a barge in calm water at dusk" fetchpriority="low" decoding="async">
+                  </picture>
+                  <div class="post-body post-text">
+                    <p class="post-meta"><time datetime="2026-07-14">14 Jul, 2026</time> <span>By Nina Torres</span> <span>in: <a href="blog.html?category=Projects">Projects</a></span> <span>No comments yet</span></p>
+                    <h2>A printing press on its way to an island</h2>
+                    <p>The newspaper on the island had printed on the same press since 1971. The new one stood in a hall in Newark, in 31 parts. The heaviest weighed 38 tons, and the quay of the island may carry ten.</p>
+                    <p>So we did not use the quay. A barge took the press along the coast, and a floating crane lifted the parts over the harbor wall, straight onto low trailers with twelve axles. The whole harbor stood and watched.</p>
+                    <h3>Three weeks for one hour</h3>
+                    <p>The lift of the largest part took 55 minutes. The preparation took three weeks: we measured the wall, waited for a day without wind and asked the bakery to move its van.</p>
+                    <p>The first paper from the new press had a photo of the crane on page one. A copy hangs in our office at Maple Circle.</p>
+                  </div>
+                </div>
+                <div class="post-rows">
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"/></svg>
+                    <ul class="share" aria-label="Share this post">
+                      <li><a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+                      <li><a href="https://x.com/intent/post?text=A%20printing%20press%20on%20its%20way%20to%20an%20island" aria-label="Share on X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                      <li><a href="mailto:?subject=A%20printing%20press%20on%20its%20way%20to%20an%20island" aria-label="Share by email"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+                    <ul class="tags" aria-label="Tags">
+                      <li><a href="blog.html?tag=Sea">Sea</a></li>
+                      <li><a href="blog.html?tag=Heavy+cargo">Heavy cargo</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Author -->
+            <section class="author">
+              <img src="img/author.jpg" width="240" height="240" alt="Person with long dark hair in a black blazer, smiling" loading="lazy">
+              <div>
+                <h2>About Author</h2>
+                <p>Nina Torres leads our customer service in Long Beach and has answered questions about late ships, lost labels and customs forms since 2013. What people ask twice becomes a post on this blog.</p>
+              </div>
+            </section>
+
+            <!-- Related posts. The one that is open is left out. -->
+            <section class="related">
+              <h2>Related posts</h2>
+              <ul>
+                <li data-related="advanced-shipping">
+                  <picture>
+                    <source type="image/avif" srcset="img/blog-night.avif">
+                    <img src="img/blog-night.jpg" width="900" height="562" alt="" loading="lazy" decoding="async">
+                  </picture>
+                  <div>
+                    <p class="post-meta"><time datetime="2026-10-06">6 Oct, 2026</time> <span>By Nina Torres</span></p>
+                    <h3><a href="blog-single.html#advanced-shipping">Most advanced shipping</a></h3>
+                  </div>
+                </li>
+                <li data-related="all-over-the-world">
+                  <img src="img/blog-truck.jpg" width="900" height="562" alt="" loading="lazy" decoding="async">
+                  <div>
+                    <p class="post-meta"><time datetime="2026-11-24">24 Nov, 2026</time> <span>By Nina Torres</span></p>
+                    <h3><a href="blog-single.html#all-over-the-world">Shipping all over the world</a></h3>
+                  </div>
+                </li>
+                <li data-related="largest-container">
+                  <picture>
+                    <source type="image/avif" srcset="img/blog-containers.avif">
+                    <img src="img/blog-containers.jpg" width="900" height="562" alt="" loading="lazy" decoding="async">
+                  </picture>
+                  <div>
+                    <p class="post-meta"><time datetime="2026-10-20">20 Oct, 2026</time> <span>By Nina Torres</span></p>
+                    <h3><a href="blog-single.html#largest-container">The largest shipping container</a></h3>
+                  </div>
+                </li>
+                <li data-related="overnight-run">
+                  <picture>
+                    <source type="image/avif" srcset="img/blog-road.avif">
+                    <img src="img/blog-road.jpg" width="900" height="562" alt="" loading="lazy" decoding="async">
+                  </picture>
+                  <div>
+                    <p class="post-meta"><time datetime="2026-11-11">11 Nov, 2026</time> <span>By Nina Torres</span></p>
+                    <h3><a href="blog-single.html#overnight-run">Two drivers, one overnight run</a></h3>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Comments -->
+            <section class="comments" id="comments">
+              <h2>Comments</h2>
+              <ol data-comments="fastest-shipment">
+                <li class="comment">
+                  <span class="comment-face" aria-hidden="true">JW</span>
+                  <div class="comment-head">
+                    <h3>Jayden Willis</h3>
+                    <p><time>December 10, 2026 at 9:00 am</time> <button type="button" class="reply" data-name="Jayden Willis" aria-label="Reply to Jayden Willis">Reply</button></p>
+                  </div>
+                  <p>How early should we book a container for the weeks before the holidays? Last year we waited too long, and our goods arrived after the season.</p>
+                </li>
+                <li class="comment comment-reply">
+                  <img class="comment-face" src="img/author.jpg" width="240" height="240" alt="" loading="lazy">
+                  <div class="comment-head">
+                    <h3>Nina Torres</h3>
+                    <p><time>December 10, 2026 at 11:20 am</time> <button type="button" class="reply" data-name="Nina Torres" aria-label="Reply to Nina Torres">Reply</button></p>
+                  </div>
+                  <p>Book as soon as you know how much you want to send. The date can still be moved later, but free containers are hard to find in the last weeks of the year.</p>
+                </li>
+                <li class="comment">
+                  <span class="comment-face" aria-hidden="true">NL</span>
+                  <div class="comment-head">
+                    <h3>Nora Lindqvist</h3>
+                    <p><time>December 14, 2026 at 4:45 pm</time> <button type="button" class="reply" data-name="Nora Lindqvist" aria-label="Reply to Nora Lindqvist">Reply</button></p>
+                  </div>
+                  <p>We send a small part by air for that reason. It costs more, but the shelves are full in time and the rest can follow by ship.</p>
+                </li>
+              </ol>
+              <p class="no-comments" hidden>No comments yet. Write the first one.</p>
+            </section>
+
+            <!-- Comment form -->
+            <section class="add-comment">
+              <h2>Add Comment</h2>
+              <p>Your email address will not be published. Required fields are marked with *</p>
+              <form data-demo-form data-bs-validate novalidate>
+                <div class="fields">
+                  <div class="field">
+                    <label for="exampleInputName2"><span>Name</span><span aria-hidden="true">*</span></label>
+                    <input class="form-control" type="text" id="exampleInputName2" name="name" autocomplete="name" required>
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+                  <div class="field">
+                    <label for="exampleInputEmail2"><span>E-mail</span><span aria-hidden="true">*</span></label>
+                    <input class="form-control" type="email" id="exampleInputEmail2" name="email" autocomplete="email" required>
+                    <div class="invalid-feedback">Please enter an email address such as name@example.com.</div>
+                  </div>
+                  <div class="field">
+                    <label for="exampleInputWebsite2"><span>Website</span></label>
+                    <input class="form-control" type="url" id="exampleInputWebsite2" name="website" autocomplete="url">
+                    <div class="invalid-feedback">Please enter the full address, for example https://example.com.</div>
+                  </div>
+                  <div class="field wide">
+                    <label for="exampleInputMessage"><span>Message</span><span aria-hidden="true">*</span></label>
+                    <textarea class="form-control" id="exampleInputMessage" name="message" rows="7" required></textarea>
+                    <div class="invalid-feedback">Please write a few words.</div>
+                  </div>
+                </div>
+                <button type="submit" class="btn-solid theme-primary btn-lg" data-done-text="Thank you">Post comment</button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="sidebar" aria-label="Blog sidebar">
+            <form class="side-search" action="blog.html" role="search" aria-label="Blog">
+              <label class="visually-hidden" for="blogSearch">Search the blog</label>
+              <input type="search" id="blogSearch" name="q" placeholder="Search">
+              <button type="submit" aria-label="Search the blog"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg></button>
+            </form>
+            <div class="widget">
+              <div class="side-tabs" role="tablist" aria-label="Posts">
+                <button type="button" class="active" id="recent-post-tab" data-bs-toggle="tab" data-bs-target="#recent-post" role="tab" aria-controls="recent-post" aria-selected="true">Recent Post</button>
+                <button type="button" id="most-read-tab" data-bs-toggle="tab" data-bs-target="#most-read" role="tab" aria-controls="most-read" aria-selected="false">Most Read</button>
+              </div>
+              <div class="tab-content">
+                <div class="tab-pane show active" id="recent-post" role="tabpanel" aria-labelledby="recent-post-tab">
+                  <ul class="small-posts">
+                    <li>
+                      <a href="blog-single.html#fastest-shipment">
+                        <img src="img/thumb-single-air.jpg" width="200" height="200" alt="" loading="lazy">
+                        <span>The fastest shipment service</span>
+                      </a>
+                      <p class="post-meta"><time datetime="2026-12-09">9 Dec, 2026</time> <span>By Nina Torres</span></p>
+                    </li>
+                    <li>
+                      <a href="blog-single.html#all-over-the-world">
+                        <img src="img/thumb-blog-truck.jpg" width="200" height="200" alt="" loading="lazy">
+                        <span>Shipping all over the world</span>
+                      </a>
+                      <p class="post-meta"><time datetime="2026-11-24">24 Nov, 2026</time> <span>By Nina Torres</span></p>
+                    </li>
+                  </ul>
+                </div>
+                <div class="tab-pane" id="most-read" role="tabpanel" aria-labelledby="most-read-tab">
+                  <ul class="small-posts">
+                    <li>
+                      <a href="blog-single.html#largest-container">
+                        <img src="img/thumb-blog-containers.jpg" width="200" height="200" alt="" loading="lazy">
+                        <span>The largest shipping container</span>
+                      </a>
+                      <p class="post-meta"><time datetime="2026-10-20">20 Oct, 2026</time> <span>By Nina Torres</span></p>
+                    </li>
+                    <li>
+                      <a href="blog-single.html#all-over-the-world">
+                        <img src="img/thumb-blog-truck.jpg" width="200" height="200" alt="" loading="lazy">
+                        <span>Shipping all over the world</span>
+                      </a>
+                      <p class="post-meta"><time datetime="2026-11-24">24 Nov, 2026</time> <span>By Nina Torres</span></p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="widget">
+              <h2>Blog categories</h2>
+              <ul class="link-list">
+                <li><a href="blog.html?category=Air+freight"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Air freight</span></a></li>
+                <li><a href="blog.html?category=Company+news"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Company news</span></a></li>
+                <li><a href="blog.html?category=Planning"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Planning</span></a></li>
+                <li><a href="blog.html?category=Projects"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Projects</span></a></li>
+                <li><a href="blog.html?category=Sea+freight"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Sea freight</span></a></li>
+                <li><a href="blog.html?category=Trucking"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Trucking</span></a></li>
+              </ul>
+            </div>
+            <div class="widget">
+              <h2>Archived</h2>
+              <ul class="link-list">
+                <li><a href="blog.html?month=2026-12" data-month="2026-12"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>December 2026</span></a> (1)</li>
+                <li><a href="blog.html?month=2026-11" data-month="2026-11"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>November 2026</span></a> (2)</li>
+                <li><a href="blog.html?month=2026-10" data-month="2026-10"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>October 2026</span></a> (2)</li>
+                <li><a href="blog.html?month=2026-09" data-month="2026-09"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>September 2026</span></a> (1)</li>
+                <li><a href="blog.html?month=2026-08" data-month="2026-08"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>August 2026</span></a> (1)</li>
+                <li><a href="blog.html?month=2026-07" data-month="2026-07"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>July 2026</span></a> (1)</li>
+              </ul>
+            </div>
+            <div class="widget">
+              <h2>Tag cloud</h2>
+              <ul class="tags">
+                <li><a href="blog.html?tag=Air">Air</a></li>
+                <li><a href="blog.html?tag=Containers">Containers</a></li>
+                <li><a href="blog.html?tag=Express">Express</a></li>
+                <li><a href="blog.html?tag=Heavy+cargo">Heavy cargo</a></li>
+                <li><a href="blog.html?tag=Jobs">Jobs</a></li>
+                <li><a href="blog.html?tag=Ports">Ports</a></li>
+                <li><a href="blog.html?tag=Road">Road</a></li>
+                <li><a href="blog.html?tag=Sea">Sea</a></li>
+                <li><a href="blog.html?tag=Warehouse">Warehouse</a></li>
+              </ul>
+            </div>
+            <div class="widget">
+              <h2>Photos</h2>
+              <ul class="photo-stream" id="photoStream">
+                <li><a href="img/single-air.jpg" data-lightbox="Cargo plane at night" aria-label="Enlarge the picture: Cargo plane at night"><img src="img/thumb-single-air.jpg" width="200" height="200" alt="" loading="lazy"></a></li>
+                <li><a href="img/blog-truck.jpg" data-lightbox="Truck in the evening sun" aria-label="Enlarge the picture: Truck in the evening sun"><img src="img/thumb-blog-truck.jpg" width="200" height="200" alt="" loading="lazy"></a></li>
+                <li><a href="img/blog-containers.jpg" data-lightbox="Orange containers" aria-label="Enlarge the picture: Orange containers"><img src="img/thumb-blog-containers.jpg" width="200" height="200" alt="" loading="lazy"></a></li>
+                <li><a href="img/blog-night.jpg" data-lightbox="Ship in port at night" aria-label="Enlarge the picture: Ship in port at night"><img src="img/thumb-blog-night.jpg" width="200" height="200" alt="" loading="lazy"></a></li>
+                <li><a href="img/service-quick.jpg" data-lightbox="Parcels in the sorting hall" aria-label="Enlarge the picture: Parcels in the sorting hall"><img src="img/thumb-service-quick.jpg" width="200" height="200" alt="" loading="lazy"></a></li>
+                <li><a href="img/fleet-tug.jpg" data-lightbox="Tugboat at work" aria-label="Enlarge the picture: Tugboat at work"><img src="img/thumb-fleet-tug.jpg" width="200" height="200" alt="" loading="lazy"></a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer on-dark">
+      <div class="footer-main">
+        <img class="footer-truck" src="img/footer-truck.jpg" width="1120" height="1000" alt="" loading="lazy" decoding="async">
+        <div class="container footer-grid">
+          <div>
+            <h2>About</h2>
+            <p>Unship moves cargo by sea, air and road for firms of every size. We started in Long Beach in 2004 and work from eight offices today.</p>
+            <p class="footer-phone"><a href="tel:+18005550199">1-800-555-0199</a></p>
+            <p><a class="footer-mail" href="mailto:info@example.com">info@example.com</a></p>
+            <address>384 Maple Circle<br>Long Beach, CA 90813</address>
+          </div>
+          <div>
+            <h2>Useful Links</h2>
+            <div class="footer-links">
+              <ul>
+                <li><a href="about.html"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>About us</span></a></li>
+                <li><a href="blog.html"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Blog</span></a></li>
+                <li><a href="contact.html"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Contact</span></a></li>
+                <li><a href="blog-single.html#night-shift"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Career</span></a></li>
+                <li><a href="about.html#crew"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Staff</span></a></li>
+                <li><a href="blog.html?category=Company+news"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>News</span></a></li>
+                <li><a href="contact.html#contactForm"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Support</span></a></li>
+              </ul>
+              <ul>
+                <li><a href="index.html#prices"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Rates</span></a></li>
+                <li><a href="blog-single.html#weekly-sailings"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Schedules</span></a></li>
+                <li><a href="blog-single.html#printing-press"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Projects</span></a></li>
+                <li><a href="index.html#trusted"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Partners</span></a></li>
+                <li><a href="index.html#fleet"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg><span>Cargo</span></a></li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h2>Stay in Touch</h2>
+            <p>Enter your email address to receive news &amp; offers from us</p>
+            <form class="newsletter" data-demo-form data-bs-validate novalidate>
+              <label class="visually-hidden" for="InputEmail2">Your email address</label>
+              <input type="email" id="InputEmail2" name="email" placeholder="Your email address" autocomplete="email" required>
+              <button type="submit" class="btn-solid theme-primary" data-done-text="Thank you"><span>Send</span> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg></button>
+            </form>
+            <p class="newsletter-error">Please enter an email address such as name@example.com.</p>
+            <ul class="foot-social">
+              <li><a href="https://www.facebook.com/" aria-label="Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+              <li><a href="https://x.com/" aria-label="X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+              <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <div class="container">
+          <ul>
+            <li><a href="legal.html#privacy">Privacy &amp; Cookies</a></li>
+            <li><a href="legal.html#terms">Terms &amp; Conditions</a></li>
+            <li><a href="legal.html#accessibility">Accessibility</a></li>
+          </ul>
+          <p>Copyright &copy; <span data-year>2026</span> Unship. All Rights Reserved. Designed by <a href="https://uicookies.com/">uiCookies</a><br>
+            Proudly powered by <a href="https://html.spec.whatwg.org/">HTML5</a> and <a href="https://getbootstrap.com/">Bootstrap 6</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Side panel: newsletter, and on small screens also the menu and the languages -->
+    <dialog class="drawer drawer-start on-dark" tabindex="-1" id="sideDrawer" aria-label="Side panel">
+      <button type="button" class="drawer-close" data-bs-dismiss="drawer" aria-label="Close the side panel"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      <div class="drawer-body">
+        <nav class="drawer-nav" aria-label="Main, small screens">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="service-single.html">Single Service</a></li>
+            <li><a href="blog.html">Blog standard</a></li>
+            <li><a class="active" aria-current="page" href="blog-single.html">Single blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="typography.html">Typography</a></li>
+          </ul>
+        </nav>
+        <h2>Stay in Touch</h2>
+        <p>Enter your email address to receive news &amp; offers from us</p>
+        <form class="newsletter" data-demo-form data-bs-validate novalidate>
+          <label class="visually-hidden" for="InputEmail1">Your email address</label>
+          <input type="email" id="InputEmail1" name="email" placeholder="Your email address" autocomplete="email" required>
+          <button type="submit" class="btn-solid theme-primary" data-done-text="Thank you"><span>Send</span> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg></button>
+        </form>
+        <p class="newsletter-error">Please enter an email address such as name@example.com.</p>
+        <div class="drawer-more">
+          <ul class="foot-social">
+            <li><a href="https://www.facebook.com/" aria-label="Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+            <li><a href="https://x.com/" aria-label="X"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+          </ul>
+          <div class="drawer-languages" role="group" aria-label="Language">
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+            <button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
+            <button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+            <button type="button" data-lang="bn" lang="bn" aria-pressed="false">বাংলা</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Search over the whole page -->
+    <dialog class="search-page on-dark" id="search" aria-label="Search">
+      <button type="button" class="search-close" aria-label="Close the search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      <form action="blog.html">
+        <label class="visually-hidden" for="searchField">Search</label>
+        <input type="search" id="searchField" name="q" placeholder="type keyword(s) here" autocomplete="off">
+        <button type="submit" class="btn-solid theme-primary">Search</button>
+      </form>
+      <p id="searchStatus" role="status"></p>
+      <ul id="searchResults"></ul>
+    </dialog>
+
+    <a class="to-top" href="#page-top" aria-label="Back to the top"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/></svg></a>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+/*!
+ * Unship: brand tokens for Bootstrap 6
+ *
+ * Bootstrap 6 puts its own CSS in cascade layers. This file and style.css are
+ * not in a layer, so they win. Write margin-top or padding-inline instead of the
+ * short forms on elements that also carry Bootstrap utility classes.
+ *
+ * `.theme-primary` reads the whole --bs-primary-* family. This block builds the
+ * family from one colour, --brand, which is set at the top of style.css.
+ */
+
+:root {
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-contrast: #fff;
+  --bs-primary-fg: color-mix(in oklab, var(--brand), black 10%);
+  --bs-primary-fg-emphasis: color-mix(in oklab, var(--brand), black 38%);
+  --bs-primary-bg-subtle: color-mix(in oklab, var(--brand), white 88%);
+  --bs-primary-bg-muted: color-mix(in oklab, var(--brand), white 72%);
+  --bs-primary-border: color-mix(in oklab, var(--brand), white 56%);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--brand), transparent 70%);
+}
+
+/* Anchors stop below the menu bar, which stays at the top of the window. */
+:where(section, article, form, div, main)[id] {
+  scroll-margin-top: 4.5rem;
+}

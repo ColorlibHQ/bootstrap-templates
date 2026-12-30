@@ -1,0 +1,88 @@
+{
+  "slug": "primex",
+  "title": "Primex — Free Multi-Page Business Website Template",
+  "excerpt": "A free 14 page Bootstrap 6 template for software houses and small service firms, with a boxed layout, sliders, tabs, plans, portfolio, blog, jobs and contact form.",
+  "summary": "Primex is a free 14 page website template for software houses, IT services and other small firms. A large office photo opens the start page, and a boxed white column runs over it with services, tabs, finished projects, client quotes, logos and two plans. Further pages cover the team with six profiles, three portfolio grids and a project page, a blog with search and archive, clients, questions, five jobs, contact and typography. The template is built on Bootstrap 6 alpha with plain JavaScript modules, without jQuery and without a build step. Roboto and all pictures are part of the package, so no page loads anything from another server. The sliders wait for the visitor and work with buttons, keyboard and swipe. The forms check their fields and are ready to be connected to your own server.",
+  "features": [
+    "14 pages plus an error page, all with the same menu and footer",
+    "Start page with a photo slider, services, tabs, projects, client quotes, logos and two plans",
+    "Sliders with visible buttons, keyboard and swipe, without automatic start",
+    "Three portfolio grids with a filter that stays in the address and a large picture view",
+    "Blog with search, categories, months, tags and page numbers, plus a full article with comments",
+    "Six team profiles and five job offers, each with its own address",
+    "Questions page with search and topics",
+    "Contact form with its own error messages and a drawn map",
+    "Dropdown menus on wide screens and a drawer menu on phones",
+    "Self-hosted Roboto, AVIF pictures with JPG as fallback, no jQuery"
+  ],
+  "pages": {
+    "count": 14,
+    "list": [
+      "index.html",
+      "about-us.html",
+      "about-me.html",
+      "blog.html",
+      "blog-single.html",
+      "clients-page.html",
+      "contact.html",
+      "faq.html",
+      "job-page.html",
+      "portfolio-two.html",
+      "portfolio-three.html",
+      "portfolio-four.html",
+      "portfolio-single.html",
+      "typography.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Primex — Free Multi-Page Business Website Template",
+  "yoastDesc": "Primex is a free 14-page business template on Bootstrap 6 with about, portfolio, blog, FAQ, clients, job and contact pages. No jQuery.",
+  "intro": "Primex is a free 14-page <strong>Bootstrap 6</strong> business template for a company or consultancy that needs more than a homepage. A large office photo opens the start page, and a white column runs over it with services, tabs, projects, client quotes, logos and two pricing plans.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The look, the pages and the file names are the same as before; the text is larger, the sample content is real copy for a software house, and the sliders, filters and searches run without jQuery.",
+  "bestFor": [
+    "Companies and consultancies that need many inner pages",
+    "Software houses, IT services and other small service firms",
+    "Business sites with a blog and a project portfolio"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "14 pages plus a 404 page: home, about us, about me, blog, single post, three portfolio grids, single project, clients, jobs, FAQ, typography, contact",
+    "Light design",
+    "Roboto, self-hosted; nothing loaded from other servers",
+    "Forms check their fields and then need a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Colours are variables at the top of <code>assets/css/style.css</code>. Each slide, project, blog post and job is one block of HTML with a comment above it, so you copy or delete the blocks you need; the README lists where. Menu and footer are repeated in every page.",
+  "faq": [
+    [
+      "Can I use Primex for commercial or client projects?",
+      "Yes. Primex is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Primex moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The layout, the colours and the 14 page names stayed. Text is larger, photos and client logos are new, and the portfolio filter, the blog search and the search in the questions work without a server. Sites made with the old files keep working; the two versions share no code, so move your texts into the new pages to upgrade."
+    ],
+    [
+      "Does the contact form send messages?",
+      "Not until you connect it. All forms check their fields and show clear error messages, but they send nothing by themselves. Give the form your own address as its action, or put your request into the script; the README shows both ways."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Primex carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "about-us.html",
+      "The About page of Primex with the story of the firm"
+    ],
+    [
+      "portfolio-three.html",
+      "The portfolio of Primex in three columns with filter buttons"
+    ]
+  ],
+  "categories": [
+    "bootstrap-6"
+  ]
+}

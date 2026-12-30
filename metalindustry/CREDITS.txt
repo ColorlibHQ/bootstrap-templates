@@ -1,0 +1,54 @@
+METALLIX: CREDITS
+
+Bootstrap 6.0.0-alpha.2
+  https://getbootstrap.com/  MIT licence
+  assets/vendor/bootstrap6/
+
+Icons in img/icons.svg
+  Bootstrap Icons, https://icons.getbootstrap.com/  MIT licence
+  Copyright (c) 2019-2024 The Bootstrap Authors
+
+Font
+  Open Sans, https://fonts.google.com/specimen/Open+Sans
+  SIL Open Font License 1.1, see assets/fonts/OpenSans-OFL.txt
+
+Drawn for this template
+  img/logo.svg, img/favicon.svg, img/map.svg, img/client-*.svg,
+  the four product icons and the signature
+
+PHOTOS
+Cropped, and some toned or turned black and white.
+
+PxHere, CC0 (public domain)
+  hero-refinery               https://pxhere.com/en/photo/887860
+  hero-yard                   https://pxhere.com/en/photo/549699
+  tile-ducting                https://pxhere.com/en/photo/1225777
+  page-ducting                https://pxhere.com/en/photo/1225782
+  card-ducting                https://pxhere.com/en/photo/1099465
+  tile-stacks, page-stacks    https://pxhere.com/en/photo/1114445
+  tile, card, page-tanks      https://pxhere.com/en/photo/756419
+  tile-structural             https://pxhere.com/en/photo/1112998
+  about-structure             https://pxhere.com/en/photo/631888
+  card-beams                  https://pxhere.com/en/photo/946205
+  page-beams, about-worker    https://pxhere.com/en/photo/1265273
+  card-angles, page-angles    https://pxhere.com/en/photo/238
+  card, page, about-pipes     https://pxhere.com/en/photo/705497
+  card-moulding               https://pxhere.com/en/photo/911599
+  page-moulding               https://pxhere.com/en/photo/700619
+  welder                      https://pxhere.com/en/photo/1142060
+  footer-welder               https://pxhere.com/en/photo/796604
+  tab-hiring                  https://pxhere.com/en/photo/1376074
+  tab-magazine                https://pxhere.com/en/photo/701875
+  tab-values                  https://pxhere.com/en/photo/829849
+  tab-mission                 https://pxhere.com/en/photo/1089895
+  two-on-site                 https://pxhere.com/en/photo/874653
+  director-1                  https://pxhere.com/en/photo/1456591
+
+Unsplash, Unsplash licence (free use, https://unsplash.com/license)
+  chairman     https://images.unsplash.com/photo-1753455598828-482a9b029ed3
+  director-2   https://images.unsplash.com/photo-1770452603217-89b4f03e8271
+  director-3   https://images.unsplash.com/photo-1495603889488-42d1d66e5523
+  director-4   https://images.unsplash.com/photo-1718209881007-c0ecdfc00f9d
+  client-1     https://images.unsplash.com/photo-1520813792240-56fc4a3765a7
+  client-2     https://images.unsplash.com/photo-1559839734-2b71ea197ec2
+  client-3     https://images.unsplash.com/photo-1519085360753-af0119f7cbe7

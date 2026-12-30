@@ -1,0 +1,28 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/hero       https://unsplash.com/photos/YEC7VQzWQt8
+  img/band       https://images.unsplash.com/photo-1418118292097-998e6a14af3a
+  img/team-1     https://images.unsplash.com/photo-1542922725-ad34da3be429
+  img/team-2     https://images.unsplash.com/photo-1746378890786-6deefdf600b0
+  img/team-3     https://images.unsplash.com/photo-1546821182-20021e9dc207
+  img/team-4     https://images.unsplash.com/photo-1573497161161-c3e73707e25c
+  img/team-5     https://images.unsplash.com/photo-1548544559-032aa8bfc622
+  img/client-1   https://images.unsplash.com/photo-1583394293214-28ded15ee548
+  img/client-2   https://images.unsplash.com/photo-1484863137850-59afcfe05386
+  img/client-3   https://images.unsplash.com/photo-1572707692336-c67e0b4aa597
+  img/service-1  https://images.unsplash.com/photo-1554068865-24cecd4e34b8
+  img/service-2  https://images.unsplash.com/photo-1521302080334-4bebac2763a6
+  img/service-3  https://images.unsplash.com/photo-1586377886043-110355991950
+  img/service-4  https://images.unsplash.com/photo-1581029528581-269c283a4210
+  img/service-5  https://images.unsplash.com/photo-1587620962725-abab7fe55159
+  Pictures were cropped. The colours of hero and band were toned, and the sky in
+  the phone version of band was made taller. The people shown have nothing to do
+  with the fictional studio and its clients.
+
+ICONS (MIT licence, text in assets/LICENSE-phosphor-icons.txt)
+  Phosphor Icons, https://phosphoricons.com. The arrow was mirrored.
+
+FONT (SIL Open Font License 1.1, text in assets/fonts/OFL-work-sans.txt)
+  Work Sans, variable, Latin characters
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com

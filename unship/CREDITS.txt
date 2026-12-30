@@ -1,0 +1,88 @@
+UNSHIP: CREDITS
+
+Bootstrap 6.0.0-alpha.2
+  https://getbootstrap.com/  MIT licence
+  assets/vendor/bootstrap6/
+
+Icons
+  Bootstrap Icons 1.13.2, https://icons.getbootstrap.com/  MIT licence
+  Copyright (c) The Bootstrap Authors
+
+Fonts
+  Montserrat, https://fonts.google.com/specimen/Montserrat
+  Roboto, https://fonts.google.com/specimen/Roboto
+  SIL Open Font License 1.1, see assets/fonts/OFL-montserrat.txt and
+  assets/fonts/OFL-roboto.txt
+
+Made for this template
+  img/logo.svg, logo-light.svg, favicon.svg, the client logos (invented firms),
+  map.svg, the container picture (img/containers*), the two icons on the page
+  "About us", the PDFs in downloads/, and the film in media/ with its first
+  picture (img/film-poster.jpg), which is put together from the photos below
+
+PHOTOS
+Cropped and toned. Names and logos on ships, cranes, containers, planes and
+trucks are painted out. Files with a number at the end (-900) and the small
+squares (thumb-*) are the same pictures in a smaller size.
+
+Unsplash License, https://unsplash.com/license
+  hero-port             https://images.unsplash.com/photo-1578575437130-527eed3abbec
+  single-shipping-side, blog-containers
+    https://images.unsplash.com/photo-1605732562742-3023a888e56e
+  crew-freeman          https://images.unsplash.com/photo-1769636929231-3cd7f853d038
+  crew-1                https://images.unsplash.com/photo-1539571696357-5a69c17a67c6
+  crew-3                https://images.unsplash.com/photo-1686628092262-2ac7bc415e25
+  crew-4                https://images.unsplash.com/photo-1488426862026-3ee34a7d66df
+  crew-5                https://images.unsplash.com/photo-1541647376583-8934aaf3448a
+  crew-6                https://images.unsplash.com/photo-1709887139259-e5fdce21afa8
+  crew-7                https://images.unsplash.com/photo-1566676748387-ef433b662a35
+  crew-8                https://images.unsplash.com/photo-1564767616853-bb86382f6d11
+
+pxhere, CC0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+  hero-wing             https://pxhere.com/en/photo/1245082
+  service-air           https://pxhere.com/en/photo/682157
+  service-quick, blog-parcels, post-belt
+    https://pxhere.com/en/photo/1070638
+  service-world, single-logistics
+    https://pxhere.com/en/photo/1082141
+  fleet-cranes, single-marine-side, single-shipping
+    https://pxhere.com/en/photo/1222170
+  fleet-lifter          https://pxhere.com/en/photo/755425
+  fleet-crane, blog-press
+    https://pxhere.com/en/photo/99173
+  fleet-forklift        https://pxhere.com/en/photo/1292554
+  fleet-trucks          https://pxhere.com/en/photo/1611916
+  fleet-train           https://pxhere.com/en/photo/622309
+  fleet-papers          https://pxhere.com/en/photo/941436
+  featured-air          https://pxhere.com/en/photo/771865
+  featured-marine, blog-sailings
+    https://pxhere.com/en/photo/977977
+  featured-truck, blog-road
+    https://pxhere.com/en/photo/772190
+  single-air            https://pxhere.com/en/photo/1021272
+  single-air-side       https://pxhere.com/en/photo/629937
+  single-trucking       https://pxhere.com/en/photo/1339553
+  single-trucking-side  https://pxhere.com/en/photo/724084
+  single-logistics-side, post-pallets
+    https://pxhere.com/en/photo/1072797
+  single-moving         https://pxhere.com/en/photo/880246
+  blog-truck            https://pxhere.com/en/photo/99182
+  footer-truck          https://pxhere.com/en/photo/593542
+  boxes                 https://pxhere.com/en/photo/493554
+  about, author         https://pxhere.com/en/photo/1573329
+  crew-ferrera          https://pxhere.com/en/photo/1629588
+  crew-harwell          https://pxhere.com/en/photo/764654
+  crew-2                https://pxhere.com/en/photo/893407
+
+Wikimedia Commons, public domain or CC0
+  service-marine        https://commons.wikimedia.org/wiki/File:MSC_Michaela_bow.jpg
+  feature-plane
+    https://commons.wikimedia.org/wiki/File:DC-8_Airborne_Laboratory_in_flight_over_snow-capped_Sierra_Nevada_mountain_range.jpg
+  fleet-tug
+    https://commons.wikimedia.org/wiki/File:Bugsier_21_(tugboat,_2000)_IMO_9214989,_Port_of_Rotterdam_pic1.JPG
+  single-marine
+    https://commons.wikimedia.org/wiki/File:Maersk_Kyrenia_(ship,_2001)_by_night,_Deurganckdok,_Port_of_Antwerp,_Belgium.JPG
+  blog-night
+    https://commons.wikimedia.org/wiki/File:Houston_Express_at_Burchardkai-753331.jpeg
+  ad-ship
+    https://commons.wikimedia.org/wiki/File:CMA_CGM_Tosca_IMO_9299783_by_Night,_Port_of_Rotterdam,_Holland_29-Jan-2006.jpg

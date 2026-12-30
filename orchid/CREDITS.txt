@@ -1,0 +1,62 @@
+ORCHID: CREDITS
+
+Bootstrap 6.0.0-alpha.2
+  https://getbootstrap.com/  MIT license
+  assets/vendor/bootstrap6/
+
+Small interface icons
+  Bootstrap Icons 1.13.2, https://icons.getbootstrap.com/  MIT license
+  Copyright (c) The Bootstrap Authors
+
+Font
+  Roboto, https://fonts.google.com/specimen/Roboto
+  SIL Open Font License 1.1, see assets/fonts/OFL-roboto.txt
+  Logos, drawn as outlines: Antonio, Courier Prime, Oswald, Josefin Sans, Ultra,
+  Bebas Neue, Cormorant SC (all SIL Open Font License 1.1)
+
+Made for this template
+  img/logo.svg, img/logo-white.svg, img/favicon.svg, img/stars.svg, img/map.svg,
+  the client logos in img/logos/ (invented firms), the service and process icons
+
+PHOTOS
+Cropped, some toned. Lettering on the truck and the gauge is painted out.
+face-* are crops of team-*, thumb-* are small crops of the photo with that name.
+
+Unsplash License, https://unsplash.com/license
+
+  hero-1           https://images.unsplash.com/photo-1521737604893-d14cc237f11d
+  hero-2           https://unsplash.com/photos/9Vy0GUCP8NU
+  counter          https://images.unsplash.com/photo-1531973576160-7125cd663d86
+  work-opening     https://unsplash.com/photos/bC3s0Rrcx24
+  work-riding      https://unsplash.com/photos/wkZjjrcl9oo
+  work-terrace     https://unsplash.com/photos/bIZrEK-Z_cI
+  work-cafe        https://images.unsplash.com/photo-1453614512568-c4024d13c247
+  work-stationery  https://unsplash.com/photos/22_r4pgeL28
+  team-silva       https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e
+  team-phan        https://images.unsplash.com/photo-1544168190-79c17527004f
+  client-1         https://images.unsplash.com/photo-1546961329-78bef0414d7c
+  client-2         https://images.unsplash.com/photo-1581065178047-8ee15951ede6
+  client-3         https://images.unsplash.com/photo-1552058544-f2b08422138a
+  reader-2         https://images.unsplash.com/photo-1544005313-94ddf0286df2
+  blog-bicycle     https://unsplash.com/photos/vSl1odYyd8w
+  blog-lamp        https://unsplash.com/photos/RSGXmYouHSA
+  blog-lights      https://unsplash.com/photos/3kgiW7ufPEM
+  blog-road        https://unsplash.com/photos/v_JzMR1rlTw
+
+Burst by Shopify, free for commercial use, not to be sold as photo files
+https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved
+
+  work-walks       https://burst.shopify.com/photos/woman-holds-her-cellphone-and-sits-on-a-park-bench
+  work-tree        https://burst.shopify.com/photos/falling-snow-covers-abandoned-vintage-truck
+  work-watch       https://burst.shopify.com/photos/mens-watch-in-sun
+  team-ortiz       https://burst.shopify.com/photos/professional-man-portrait
+  reader-1         https://burst.shopify.com/photos/young-woman-in-orange-shirt-with-pomegranate-tattoo
+  blog-bus         https://burst.shopify.com/photos/back-of-the-bus
+  blog-knobs       https://burst.shopify.com/photos/mixing-board-black-and-white
+
+CC0, https://creativecommons.org/publicdomain/zero/1.0/
+
+  work-paint       https://isorepublic.com/ (pantone color book)
+  blog-gauge       https://isorepublic.com/photo/pressure-gauge/
+  blog-ride        https://isorepublic.com/photo/motorbike-man/
+  blog-gears       https://pxhere.com/en/photo/818429

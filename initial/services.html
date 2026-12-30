@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services and prices | Initial</title>
+  <meta name="description" content="What Initial does and what it costs: web design, development, texts, drawings, map entries and monthly care for small businesses. Websites from £2,800.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%236dc234'/%3E%3Cpath d='M13.5 7h5v18h-5z' fill='%2310240a'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/work-sans-latin-wght-normal.woff2" crossorigin>
+  <!-- Bootstrap 6, bundled in assets/vendor/bootstrap6. The import map tells the scripts where to find it. -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+  <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip visually-hidden-focusable btn-solid theme-primary" href="#main">Skip to main content</a>
+
+  <!-- ============ Navigation. Below 1024 px it opens as a drawer ============ -->
+  <header class="site-header">
+    <nav class="site-nav wrap lg:navbar-expand" aria-label="Main">
+      <a class="brand" href="index.html">Initial</a>
+      <button class="menu-btn" type="button" data-bs-toggle="drawer" data-bs-target="#probootstrap-nav" aria-controls="probootstrap-nav" aria-label="Open menu">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h22M3 14h22M3 21h22"/></svg>
+      </button>
+      <dialog class="drawer drawer-end nav-drawer" tabindex="-1" id="probootstrap-nav" aria-labelledby="navLabel">
+        <div class="drawer-header">
+          <p class="drawer-title brand" id="navLabel">Initial</p>
+          <button class="menu-btn" type="button" data-bs-dismiss="drawer" aria-label="Close menu">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 16 16M22 6 6 22"/></svg>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <ul class="nav navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html"><span>Home</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html"><span>About</span></a></li>
+            <li class="nav-item"><a class="nav-link active" href="services.html" aria-current="page"><span>Services</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html"><span>Contact</span></a></li>
+          </ul>
+        </div>
+      </dialog>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ Title on the photo ============ -->
+    <section class="cover">
+      <picture>
+        <source media="(width < 768px)" srcset="img/hero-tall.avif" type="image/avif">
+        <source media="(width < 768px)" srcset="img/hero-tall.jpg">
+        <source srcset="img/hero-1440.avif 1440w, img/hero.avif 2400w" sizes="100vw" type="image/avif">
+        <img class="cover-photo" src="img/hero.jpg" srcset="img/hero-1440.jpg 1440w, img/hero.jpg 2400w" sizes="100vw" width="2400" height="1500" alt="" fetchpriority="high">
+      </picture>
+      <div class="wrap">
+        <h1>Good Services</h1>
+        <p class="cover-lead">From the first drawing to <a href="#prices">monthly care</a></p>
+        <a class="btn-solid theme-primary btn-main" href="contact.html#write">Get started</a>
+      </div>
+    </section>
+
+    <!-- ============ Services in pictures and in detail ============ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="intro" id="pictures">
+          <h2>The Services <span>In Pictures</span></h2>
+          <p>Five things that happen in every project, whether you need three pages or a whole shop. A small website takes about five weeks.</p>
+        </div>
+        <section class="slides" aria-label="Services in pictures" data-slides>
+          <ul class="slides-row" tabindex="0" aria-label="Services in pictures, scroll sideways">
+            <li>
+              <article class="photo-card photo-card-plain">
+                <picture>
+                  <source srcset="img/service-1.avif" type="image/avif">
+                  <img src="img/service-1.jpg" width="900" height="600" alt="Tennis player serving from the white line of an orange clay court, seen from above" loading="lazy" draggable="false">
+                </picture>
+                <div class="photo-card-text">
+                  <h3>Start From the Line</h3>
+                  <p>We begin with one question: what should a visitor do on your website? Book, call or drop in. The rest follows from that.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="photo-card photo-card-plain">
+                <picture>
+                  <source srcset="img/service-2.avif" type="image/avif">
+                  <img src="img/service-2.jpg" width="900" height="600" alt="Black coffee in a glass cup that throws a long shadow" loading="lazy" draggable="false">
+                </picture>
+                <div class="photo-card-text">
+                  <h3>Talk Over Coffee</h3>
+                  <p>The first hour costs nothing. We ask, you tell us about your business, and the coffee is strong.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="photo-card photo-card-plain">
+                <picture>
+                  <source srcset="img/service-3.avif" type="image/avif">
+                  <img src="img/service-3.jpg" width="900" height="600" alt="Coloured drawings of flowers on a wooden table beside dried flowers and scissors" loading="lazy" draggable="false">
+                </picture>
+                <div class="photo-card-text">
+                  <h3>Drawn by Hand</h3>
+                  <p>Some shops deserve more than a stock photo. Petra draws your flowers, your shop front or the whole menu.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="photo-card photo-card-plain">
+                <picture>
+                  <source srcset="img/service-4.avif" type="image/avif">
+                  <img src="img/service-4.jpg" width="900" height="600" alt="Surfer inside a large turquoise wave" loading="lazy" draggable="false">
+                </picture>
+                <div class="photo-card-text">
+                  <h3>Ready for Big Waves</h3>
+                  <p>One mention on the radio can bring a thousand visitors in an hour. We test that your website can take it.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="photo-card photo-card-plain">
+                <picture>
+                  <source srcset="img/service-5.avif" type="image/avif">
+                  <img src="img/service-5.jpg" width="900" height="600" alt="Laptop with lines of code on the screen, next to a small cactus" loading="lazy" draggable="false">
+                </picture>
+                <div class="photo-card-text">
+                  <h3>Built to Last</h3>
+                  <p>Plain, tidy code that any other developer can take over. It belongs to you from the first day.</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <div class="intro" id="prices">
+          <h2>The Services <span>In Detail</span></h2>
+          <p>What we do and what it costs. You get one fixed price in writing before we start. All prices are without VAT.</p>
+        </div>
+        <div class="icon-cards">
+          <div class="icon-card">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234,80.12A24,24,0,0,0,216,72H160V56a40,40,0,0,0-40-40,8,8,0,0,0-7.16,4.42L75.06,96H32a16,16,0,0,0-16,16v88a16,16,0,0,0,16,16H204a24,24,0,0,0,23.82-21l12-96A24,24,0,0,0,234,80.12ZM32,112H72v88H32Z"/></svg>
+            <h3>Honest Advice</h3>
+            <p>We check your present website and write down what to keep. £180, taken off the bill if we build the new one.</p>
+          </div>
+          <div class="icon-card">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a72,72,0,0,1-100.94,66L79,222.22c-.12.14-.26.29-.39.42a32,32,0,0,1-45.26-45.26c.14-.13.28-.27.43-.39L94,124.94a72.07,72.07,0,0,1,83.54-98.78,8,8,0,0,1,3.93,13.19L144,80l5.66,26.35L176,112l40.65-37.52a8,8,0,0,1,13.19,3.93A72.6,72.6,0,0,1,232,96Z"/></svg>
+            <h3>Web Development</h3>
+            <p>Built by hand and tested on real phones. Small websites cost from £2,800, online shops from £5,400.</p>
+          </div>
+          <div class="icon-card">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"/></svg>
+            <h3>Care After Launch</h3>
+            <p>Updates, daily backups and one hour of changes a month for £45. You can stop at the end of any month.</p>
+          </div>
+          <div class="icon-card">
+            <svg class="flip" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M248,121.58a15.76,15.76,0,0,1-11.29,15l-.2.06-78,21.84-21.84,78-.06.2a15.77,15.77,0,0,1-15,11.29h-.3a15.77,15.77,0,0,1-15.07-10.67L41,61.41a1,1,0,0,1-.05-.16A16,16,0,0,1,61.25,40.9l.16.05,175.92,65.26A15.78,15.78,0,0,1,248,121.58Z"/></svg>
+            <h3>Search and Maps</h3>
+            <p>Page titles, map entry and opening hours, set up once and explained to you. £320 for each address.</p>
+          </div>
+          <div class="icon-card">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm0,144H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></svg>
+            <h3>Web Design</h3>
+            <p>Your start page and up to five more page types, drawn for phones and computers. Part of every website.</p>
+          </div>
+          <div class="icon-card">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM192,108.68,147.31,64l24-24L216,84.68Z"/></svg>
+            <h3>Words and Drawings</h3>
+            <p>One hour of questions, then short and clear texts for £90 a page. Drawings cost from £120 each.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Second photo band ============ -->
+    <section class="cover cover-band">
+      <picture>
+        <source media="(width < 768px)" srcset="img/band-tall.avif" type="image/avif">
+        <source media="(width < 768px)" srcset="img/band-tall.jpg">
+        <source srcset="img/band-1440.avif 1440w, img/band.avif 2400w" sizes="100vw" type="image/avif">
+        <img class="cover-photo" src="img/band.jpg" srcset="img/band-1440.jpg 1440w, img/band.jpg 2400w" sizes="100vw" width="2400" height="1348" alt="" loading="lazy">
+      </picture>
+      <div class="wrap">
+        <h2>Subscribe To Our Letter</h2>
+        <p class="cover-lead">One useful email a month, and <a href="legal.html#privacy">nothing else</a></p>
+        <a class="btn-solid theme-primary btn-main" href="contact.html?about=letter#write">Subscribe</a>
+      </div>
+    </section>
+
+    <!-- ============ Invitation ============ -->
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="invite">
+          <h2>Let’s Work Together. Get Started.</h2>
+          <div>
+            <p>Tell us what you do and what your website should do for you. You get an answer within two working days, with a first idea and a price range. The first hour is free, at our table in Tanner’s Yard or on the phone.</p>
+            <a class="btn-solid theme-primary btn-main" href="contact.html#write">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div><a class="brand" href="index.html">Initial</a></div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html?about=jobs#write">Jobs</a></li>
+            <li><a href="contact.html?about=press#write">Press</a></li>
+            <li><a href="contact.html?about=letter#write">News by email</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul>
+            <li><a href="contact.html?about=support#write">Support</a></li>
+            <li><a href="contact.html?about=charity#write">Help for charities</a></li>
+            <li><a href="index.html#clients">Our clients</a></li>
+            <li><a href="about.html#team">The team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Useful links</h2>
+          <ul>
+            <li><a href="services.html#pictures">How we work</a></li>
+            <li><a href="services.html#prices">What it costs</a></li>
+            <li><a href="legal.html#privacy">Your data</a></li>
+            <li><a href="contact.html">Write to us</a></li>
+          </ul>
+        </div>
+        <!-- Put the addresses of your own profiles here -->
+        <ul class="social">
+          <li><a href="https://x.com/" aria-label="Initial on X"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M215,219.85a8,8,0,0,1-7,4.15H160a8,8,0,0,1-6.75-3.71l-40.49-63.63L53.92,221.38a8,8,0,0,1-11.84-10.76l61.77-68L41.25,44.3A8,8,0,0,1,48,32H96a8,8,0,0,1,6.75,3.71l40.49,63.63,58.84-64.72a8,8,0,0,1,11.84,10.76l-61.77,67.95,62.6,98.38A8,8,0,0,1,215,219.85Z"/></svg></a></li>
+          <li><a href="https://www.facebook.com/" aria-label="Initial on Facebook"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/" aria-label="Initial on Instagram"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-end">
+        <ul>
+          <li><a href="legal.html">Legal</a></li>
+          <li><a href="legal.html#privacy">Privacy</a></li>
+          <li><a href="legal.html#cookies">Cookies</a></li>
+          <li><a href="legal.html#terms">Terms</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <p>&copy; Initial <span data-year>2026</span>. All rights reserved.<br>Made with <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><span class="visually-hidden">love</span> by <a href="https://uicookies.com/">uiCookies</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/hero, hero-tall, office, office-2, office-3 and studio come from the previous
+  version of Format, which named Unsplash as their source.
+  img/building     https://unsplash.com/photos/sfze-8LfCXI  Jason Briscoe
+  img/building-2   https://unsplash.com/photos/Aa8_X_YgrO4  Anthony Delanoix
+  img/building-3   https://unsplash.com/photos/noWZ40ewAz0  Aaron Birch
+  img/pool         https://unsplash.com/photos/WxrzEdRvCO0  Deco Fernandes
+  img/pool-2       https://unsplash.com/photos/H8NvdQGnYrY  Michael Pointner
+  img/pool-3       https://unsplash.com/photos/Isi_5-5Hx0I  Jesse Wilkens
+  img/lips         https://unsplash.com/photos/RnuIAWvlHBw  Elise Wilcox
+  img/lips-2       https://unsplash.com/photos/mzstXkKH8DI  Marek Studzinski
+  img/lips-3       https://unsplash.com/photos/GwA9CZi7fPE  Pawel Czerwinski
+  img/barn         https://unsplash.com/photos/Prly9i1ja8o
+  img/barn-2       https://unsplash.com/photos/U0pBhgVFGkQ  Nihon Graphy
+  img/barn-3       https://unsplash.com/photos/M4rBe27ytng  T
+  img/explorer     https://unsplash.com/photos/uqC5Tb-7L3A  Matteo Di Iorio
+  img/explorer-2   https://unsplash.com/photos/snZ13qQceUU  iuliu illes
+  img/explorer-3   https://unsplash.com/photos/TQOqgqNGU8g  Francisco Moreno
+  img/team-1       https://unsplash.com/photos/_7LbC5J-jw4  Ivana Cajina
+  img/team-2       https://unsplash.com/photos/FbhIj2OMML4  Khan Nirob
+  img/team-3       https://unsplash.com/photos/8vT-DgHZDG4  christian ferrer
+  img/team-4       https://unsplash.com/photos/wKOKidNT14w  Brooke Cagle
+  Pictures were cropped. The colours of pool and lips were made brighter, and brand
+  marks were removed in studio. Files ending in a number such as -800 are smaller
+  copies. The people shown have nothing to do with the fictional agency.
+
+VIDEO
+  video/format-reel was made for this template from the photos above.
+
+ICONS (MIT licence, text in assets/LICENSE-phosphor-icons.txt)
+  Phosphor Icons, https://phosphoricons.com. The list dot was drawn for this template.
+
+FONT (SIL Open Font License 1.1, text in assets/fonts/OFL-rubik.txt)
+  Rubik, variable, Latin characters
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com

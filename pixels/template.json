@@ -1,0 +1,80 @@
+{
+  "slug": "pixels",
+  "title": "Pixels — Free Creative Agency Portfolio Website Template",
+  "excerpt": "A creative agency template with a yellow title area, bold white headlines, photos beside navy text blocks, team, services, case studies and a contact form.",
+  "summary": "Pixels is a Bootstrap 6 template for a small creative agency or studio. Every page opens with two pencils on bright yellow paper and a bold white headline. Below, photos and navy text blocks change sides from row to row. The start page has two title slides, a featured project, the team, four numbered services and client quotes. The portfolio shows three projects, and each opens its case study in place with client, tasks and time. The about page introduces four people and lists all services. The contact page has a form with field checks, the address and a phone number. On large screens the page slides up and uncovers a yellow footer. The sample text is written for an agency in New York. No jQuery and no build step.",
+  "features": [
+    "Yellow title area with bold white headlines and a separate photo crop for phones",
+    "Two title slides with dots, arrows, keyboard and swipe, and no automatic start",
+    "Photos and navy text blocks that change sides from row to row",
+    "Three sample projects with case studies that open in place or straight from a link",
+    "Team of four with portraits, roles and short descriptions",
+    "Client quotes, two side by side on large screens and one on phones",
+    "Contact form with field checks and error messages, ready to connect to a server",
+    "Menu that becomes a drawer below 768 px",
+    "Rubik variable font, inline SVG icons and photos, all self-hosted",
+    "Plain JavaScript modules, no jQuery"
+  ],
+  "pages": {
+    "count": 4,
+    "list": [
+      "index.html",
+      "about.html",
+      "portfolio.html",
+      "contact.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Pixels — Free Creative Agency Portfolio Website Template",
+  "yoastDesc": "Pixels is a free Bootstrap 6 template for creative agencies: yellow title area, photo and navy blocks, case studies, team, services and contact form.",
+  "intro": "Pixels is a free <strong>Bootstrap 6</strong> website template for small creative agencies. It opens with bold white headlines on bright yellow, followed by photos and navy text blocks that change sides. Home, about, portfolio and contact pages are included.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The look, the page names and the order of the sections are the same; the text is easier to read, the projects have their own case studies, and every link and button leads somewhere.",
+  "bestFor": [
+    "Small creative agencies and design studios with a handful of strong projects",
+    "Freelancers who work as a team and want to show the people behind the work",
+    "Small firms that need a colourful four-page site with a contact form"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "4 pages plus a 404 page: home, about, portfolio, contact",
+    "Light design only, with yellow title areas and navy text blocks",
+    "Rubik, self-hosted; nothing loaded from other servers",
+    "The form checks its fields and then needs a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. The yellow and the navy are variables at the top of <code>assets/css/style.css</code>; the yellow of the title area is part of the photos in <code>img/</code>. To add a project, copy one of the sections in <code>portfolio.html</code> and give it a new id.",
+  "faq": [
+    [
+      "Can I use Pixels for commercial or client projects?",
+      "Yes. Pixels is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Pixels moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The yellow title area, the photo and navy blocks and the page names stayed. New are the texts, the portraits, a case study for each project, a full list of services and navy text on yellow where white was hard to read. Sites made with the old files keep working."
+    ],
+    [
+      "Can I change the yellow?",
+      "Yes, in two places. Buttons and footer follow a variable at the top of the style file. The title area is a photo on yellow paper, so replace the pictures there with your own."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Pixels carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "portfolio.html#watch-application",
+      "A project of Pixels with a smartwatch photo beside a navy text block"
+    ],
+    [
+      "about.html#team",
+      "The team section of Pixels with four round portraits beside pink lips behind torn paper"
+    ]
+  ],
+  "categories": [
+    "bootstrap-6",
+    "agency",
+    "portfolio"
+  ]
+}

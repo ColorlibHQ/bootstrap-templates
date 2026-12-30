@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Orchid Blog: comments</title>
+    <link>https://www.example.com/blog-single.html#comments</link>
+    <description>Comments on the Orchid blog. Replace example.com with your own address.</description>
+    <language>en</language>
+    <item>
+      <title>Elise Brandt on What a Bicycle Shop Taught Us About Front Pages</title>
+      <link>https://www.example.com/blog-single.html#comments</link>
+      <guid isPermaLink="false">blog-single.html#comments-18-Sep-2026-103</guid>
+      <pubDate>Fri, 18 Sep 2026 14:20:00 -0400</pubDate>
+      <description>How do you explain this to a boss who wants all five offers at the top? I have shown the numbers twice.</description>
+    </item>
+    <item>
+      <title>Nadia Farrow on What a Bicycle Shop Taught Us About Front Pages</title>
+      <link>https://www.example.com/blog-single.html#comments</link>
+      <guid isPermaLink="false">blog-single.html#comments-16-Sep-2026-45</guid>
+      <pubDate>Wed, 16 Sep 2026 08:05:00 -0400</pubDate>
+      <description>All three. I am now looking for the next one.</description>
+    </item>
+    <item>
+      <title>Renata Silva on What a Bicycle Shop Taught Us About Front Pages</title>
+      <link>https://www.example.com/blog-single.html#comments</link>
+      <guid isPermaLink="false">blog-single.html#comments-15-Sep-2026-22</guid>
+      <pubDate>Tue, 15 Sep 2026 16:40:00 -0400</pubDate>
+      <description>Did they buy the wool?</description>
+    </item>
+  </channel>
+</rss>

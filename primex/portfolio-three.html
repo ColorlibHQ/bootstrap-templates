@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfolio, Three Columns | Primex</title>
+    <meta name="description" content="Twelve Primex projects in three columns: order desks, stock lists, booking pages, shift apps and training for small firms, sorted by subject.">
+    <meta name="theme-color" content="#171717">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body class="inner">
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <!-- Navigation bar -->
+    <header class="site-header on-dark">
+      <div class="container">
+        <a class="brand" href="index.html"><img src="img/logo.svg" width="174" height="36" alt="Primex, home"></a>
+        <nav aria-label="Main">
+          <ul class="main-nav">
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <button type="button" data-bs-toggle="menu" aria-expanded="false">About</button>
+              <div class="menu">
+                <a class="menu-item" href="about-us.html">About Us</a>
+                <a class="menu-item" href="about-me.html">About Me</a>
+              </div>
+            </li>
+            <li>
+              <button type="button" data-bs-toggle="menu" aria-expanded="false">Blog</button>
+              <div class="menu">
+                <a class="menu-item" href="blog.html">Blog Standard</a>
+                <a class="menu-item" href="blog-single.html">Blog Single</a>
+              </div>
+            </li>
+            <li>
+              <button type="button" class="active" data-bs-toggle="menu" aria-expanded="false">Portfolio</button>
+              <div class="menu">
+                <a class="menu-item" href="portfolio-four.html">Portfolio Four Col</a>
+                <a class="menu-item" href="portfolio-three.html" aria-current="page">Portfolio Three Col</a>
+                <a class="menu-item" href="portfolio-two.html">Portfolio Two Col</a>
+              </div>
+            </li>
+            <li>
+              <button type="button" data-bs-toggle="menu" aria-expanded="false">Pages</button>
+              <div class="menu">
+                <a class="menu-item" href="job-page.html">Job Page</a>
+                <a class="menu-item" href="clients-page.html">Clients Page</a>
+                <a class="menu-item" href="faq.html">FAQ Page</a>
+                <a class="menu-item" href="typography.html">Typography</a>
+              </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="nav-open" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open the menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Page header -->
+      <div class="page-header on-dark">
+        <picture class="page-header-photo">
+          <source type="image/avif" srcset="img/page-header.avif">
+          <img src="img/page-header.jpg" width="1800" height="567" alt="" fetchpriority="high">
+        </picture>
+        <div class="container">
+          <h1 class="page-title">Portfolio</h1>
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="index.html">Home</a></li>
+              <li>Portfolio</li>
+              <li aria-current="page">Portfolio Three Column</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Boxed column -->
+      <div class="container">
+        <div class="box">
+          <!-- Filter -->
+          <div class="filter" id="filter" role="group" aria-label="Filter the projects">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="orders" aria-pressed="false">Orders</button>
+            <button type="button" data-filter="stock" aria-pressed="false">Stock</button>
+            <button type="button" data-filter="bookings" aria-pressed="false">Bookings</button>
+            <button type="button" data-filter="shifts" aria-pressed="false">Shifts</button>
+            <button type="button" data-filter="websites" aria-pressed="false">Websites</button>
+            <button type="button" data-filter="training" aria-pressed="false">Training</button>
+          </div>
+          <p class="visually-hidden" id="filterStatus" role="status"></p>
+
+          <!-- Projects -->
+          <ul class="grid grid-3" id="grid">
+            <li data-group="orders">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-01-760.avif 760w, img/project-01.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-01.jpg" srcset="img/project-01-760.jpg 760w, img/project-01.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Hands writing on paper between two laptops" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Order forms for Halden</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-01.jpg" data-lightbox="Order forms for Halden" aria-label="Large picture: Order forms for Halden"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Order forms for Halden"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="bookings">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-02-760.avif 760w, img/project-02.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-02.jpg" srcset="img/project-02-760.jpg 760w, img/project-02.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Group with laptops around a wooden table" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Class bookings for Stillwater</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-02.jpg" data-lightbox="Class bookings for Stillwater" aria-label="Large picture: Class bookings for Stillwater"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Class bookings for Stillwater"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="websites">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-03-760.avif 760w, img/project-03.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-03.jpg" srcset="img/project-03-760.jpg 760w, img/project-03.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Hand sketching on a tablet with a pen" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>A new menu page for Verena</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-03.jpg" data-lightbox="A new menu page for Verena" aria-label="Large picture: A new menu page for Verena"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: A new menu page for Verena"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="training">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-04-760.avif 760w, img/project-04.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-04.jpg" srcset="img/project-04-760.jpg 760w, img/project-04.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Four people in front of a whiteboard in a brick office" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Kick-off week at Lakeside Youth</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-04.jpg" data-lightbox="Kick-off week at Lakeside Youth" aria-label="Large picture: Kick-off week at Lakeside Youth"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Kick-off week at Lakeside Youth"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="bookings">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-05-760.avif 760w, img/project-05.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-05.jpg" srcset="img/project-05-760.jpg 760w, img/project-05.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Hands holding a phone above a laptop" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Boat hire by phone for Captain Moss</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-05.jpg" data-lightbox="Boat hire by phone for Captain Moss" aria-label="Large picture: Boat hire by phone for Captain Moss"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Boat hire by phone for Captain Moss"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="stock">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-06-760.avif 760w, img/project-06.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-06.jpg" srcset="img/project-06-760.jpg 760w, img/project-06.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Laptop, notepad, phone and mug on a wooden desk" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Paper and cloth list for Fennick</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-06.jpg" data-lightbox="Paper and cloth list for Fennick" aria-label="Large picture: Paper and cloth list for Fennick"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Paper and cloth list for Fennick"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="shifts">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-07-760.avif 760w, img/project-07.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-07.jpg" srcset="img/project-07-760.jpg 760w, img/project-07.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Two people talking at a table with a laptop, brick wall behind" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Shift handover for Bracket</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-07.jpg" data-lightbox="Shift handover for Bracket" aria-label="Large picture: Shift handover for Bracket"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Shift handover for Bracket"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="stock">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-08-760.avif 760w, img/project-08.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-08.jpg" srcset="img/project-08-760.jpg 760w, img/project-08.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Tablet with a stock list beside printed charts on a table" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Stock count at Nilo Cycle Works</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-08.jpg" data-lightbox="Stock count at Nilo Cycle Works" aria-label="Large picture: Stock count at Nilo Cycle Works"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Stock count at Nilo Cycle Works"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="websites">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-09-760.avif 760w, img/project-09.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-09.jpg" srcset="img/project-09-760.jpg 760w, img/project-09.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Laptop with code on a white desk with a lamp" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Tour pages for Farfield</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-09.jpg" data-lightbox="Tour pages for Farfield" aria-label="Large picture: Tour pages for Farfield"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Tour pages for Farfield"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="shifts">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-10-760.avif 760w, img/project-10.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-10.jpg" srcset="img/project-10-760.jpg 760w, img/project-10.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Large open office in the evening with many desks" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Support rota for Halden</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-10.jpg" data-lightbox="Support rota for Halden" aria-label="Large picture: Support rota for Halden"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Support rota for Halden"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="orders">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-11-760.avif 760w, img/project-11.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-11.jpg" srcset="img/project-11-760.jpg 760w, img/project-11.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Table with laptops, phones and coffee seen from above" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Supplier orders for Verena</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-11.jpg" data-lightbox="Supplier orders for Verena" aria-label="Large picture: Supplier orders for Verena"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Supplier orders for Verena"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-group="training">
+              <div class="single-portfolio">
+                <picture>
+                  <source type="image/avif" srcset="img/project-12-760.avif 760w, img/project-12.avif 1500w" sizes="(width < 768px) 100vw, 360px">
+                  <img src="img/project-12.jpg" srcset="img/project-12-760.jpg 760w, img/project-12.jpg 1500w" sizes="(width < 768px) 100vw, 360px" width="1500" height="1000" alt="Laptop on a brown leather sofa" loading="lazy" decoding="async">
+                </picture>
+                <div class="portfolio-over">
+                  <h2>Training from home at Farfield</h2>
+                  <div class="portfolio-links">
+                    <a href="img/project-12.jpg" data-lightbox="Training from home at Farfield" aria-label="Large picture: Training from home at Farfield"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/> <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/> <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/></svg></a>
+                    <a href="portfolio-single.html" aria-label="Project page: Training from home at Farfield"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer on-dark">
+      <div class="container footer-main">
+        <div class="footer-about">
+          <p>Primex plans, builds and looks after the software that small firms run on. Our office is in Milwaukee, and the support line is open day and night.</p>
+          <h2>Subscribe to newsletter</h2>
+          <form class="newsletter" data-demo-form data-bs-validate novalidate>
+            <label class="visually-hidden" for="exampleInputEmail1">Email address</label>
+            <input type="email" id="exampleInputEmail1" name="email" placeholder="Email" autocomplete="email" required>
+            <button type="submit" class="btn-solid theme-primary" data-done-text="Thank you">Subscribe</button>
+          </form>
+          <p class="newsletter-error">Please enter an email address such as name@example.com.</p>
+          <ul class="social">
+            <li><a href="feed.xml" style="--tile: #fcab1c; --on-tile: #202020" aria-label="News feed"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2m0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2m.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></a></li>
+            <li><a href="https://www.facebook.com/" style="--tile: #3a5ba0" aria-label="Facebook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+            <li><a href="https://bsky.app/" style="--tile: #1b7fa3" aria-label="Bluesky"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"/></svg></a></li>
+            <li><a href="https://www.instagram.com/" style="--tile: #111111" aria-label="Instagram"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></li>
+            <li><a href="https://www.youtube.com/" style="--tile: #c4161c" aria-label="YouTube"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a></li>
+            <li><a href="https://www.pinterest.com/" style="--tile: #a8206c" aria-label="Pinterest"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.915 15.452c-.07-.633-.134-1.606.027-2.297.146-.625.938-3.977.938-3.977s-.239-.479-.239-1.187c0-1.113.645-1.943 1.448-1.943.682 0 1.012.512 1.012 1.127 0 .686-.437 1.712-.663 2.663-.188.796.4 1.446 1.185 1.446 1.422 0 2.515-1.5 2.515-3.664 0-1.915-1.377-3.254-3.342-3.254-2.276 0-3.612 1.707-3.612 3.471 0 .688.265 1.425.595 1.826a.24.24 0 0 1 .056.23c-.061.252-.196.796-.222.907-.035.146-.116.177-.268.107-1-.465-1.624-1.926-1.624-3.1 0-2.523 1.834-4.84 5.286-4.84 2.775 0 4.932 1.977 4.932 4.62 0 2.757-1.739 4.976-4.151 4.976-.811 0-1.573-.421-1.834-.919l-.498 1.902c-.181.695-.669 1.566-.995 2.097A8 8 0 1 0 8 0"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/" style="--tile: #1238c4" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Customer Care</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#support">Customer Support</a></li>
+            <li><a href="index.html#plans">Enterprise Plan</a></li>
+            <li><a href="index.html#plans">Basic Plan</a></li>
+            <li><a href="faq.html?topic=start">Getting Started</a></li>
+            <li><a href="portfolio-three.html?filter=training">Training</a></li>
+            <li><a href="faq.html?topic=support">Support Questions</a></li>
+            <li><a href="contact.html#contactForm">Write to Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Information</h2>
+          <ul class="footer-links">
+            <li><a href="about-us.html#downloads">Press</a></li>
+            <li><a href="blog-single.html">Articles</a></li>
+            <li><a href="clients-page.html">Clients</a></li>
+            <li><a href="index.html#testimonials">Testimonials</a></li>
+            <li><a href="job-page.html">Jobs</a></li>
+            <li><a href="blog.html#post-video">Video Clips</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Solutions</h2>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Center</a></li>
+            <li><a href="faq.html">Knowledge</a></li>
+            <li><a href="about-us.html#team">Management</a></li>
+            <li><a href="portfolio-single.html">Shift Handover</a></li>
+            <li><a href="index.html#skills">Performance Metrics</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <div class="container">
+          <p>Copyright &copy; <span data-year>2026</span> Primex. All rights reserved. Designed by <a href="https://uicookies.com/">uicookies.com</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Menu for phones and tablets -->
+    <dialog class="drawer drawer-end on-dark" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+      <div class="drawer-header">
+        <h2 id="navDrawerLabel">Menu</h2>
+        <button type="button" class="drawer-close" data-bs-dismiss="drawer" aria-label="Close the menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="drawer-body">
+        <nav aria-label="Main, small screens">
+          <ul class="drawer-nav">
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <span class="group">About</span>
+              <ul>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="about-me.html">About Me</a></li>
+              </ul>
+            </li>
+            <li>
+              <span class="group">Blog</span>
+              <ul>
+                <li><a href="blog.html">Blog Standard</a></li>
+                <li><a href="blog-single.html">Blog Single</a></li>
+              </ul>
+            </li>
+            <li>
+              <span class="group">Portfolio</span>
+              <ul>
+                <li><a href="portfolio-four.html">Portfolio Four Col</a></li>
+                <li><a href="portfolio-three.html" aria-current="page">Portfolio Three Col</a></li>
+                <li><a href="portfolio-two.html">Portfolio Two Col</a></li>
+              </ul>
+            </li>
+            <li>
+              <span class="group">Pages</span>
+              <ul>
+                <li><a href="job-page.html">Job Page</a></li>
+                <li><a href="clients-page.html">Clients Page</a></li>
+                <li><a href="faq.html">FAQ Page</a></li>
+                <li><a href="typography.html">Typography</a></li>
+              </ul>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </dialog>
+  </body>
+</html>

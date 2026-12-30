@@ -1,0 +1,81 @@
+{
+  "slug": "unlock",
+  "title": "Unlock — Free Multipurpose Bootstrap 6 Website Template",
+  "excerpt": "A landing page template for an app or small product: violet to pink gradient, photo grid, phone with a drawn app screen, sign up and log in pages.",
+  "summary": "Unlock is a Bootstrap 6 template for an app or a small product. The start page opens with a full-width gradient from violet to pink, a light headline and two pill buttons. Below it stand three short texts beside a two by two photo grid, a second gradient section with a phone and four more texts, and a row of green icons. The app screen in the phone is plain HTML, so you can edit its words or replace it with a screenshot. About, Services and Contact use the same parts. Sign up and Log in have forms with clear error messages. The sample text describes a photo album app and is easy to change for another product. No jQuery and no build step.",
+  "features": [
+    "Full-width gradient cover, drawn as one small SVG file",
+    "Phone with three different app screens in editable HTML",
+    "Photo grid with a large picture view: arrows, keyboard and swipe",
+    "Sign up and log in pages with field checks and a show password button",
+    "Contact form with error messages, ready to connect to a server",
+    "Menu that becomes a drawer below 1024 px",
+    "Inline SVG icons in one style, no icon font",
+    "Raleway variable font, self-hosted",
+    "Pictures in AVIF with JPG as a fallback",
+    "Plain JavaScript modules, no jQuery"
+  ],
+  "pages": {
+    "count": 7,
+    "list": [
+      "index.html",
+      "about.html",
+      "services.html",
+      "contact.html",
+      "signup.html",
+      "login.html",
+      "legal.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Unlock — Free Multipurpose Bootstrap 6 Website Template",
+  "yoastDesc": "Unlock is a free multipurpose Bootstrap 6 template with a violet gradient, home, about, services and contact pages, sign up and log in. No jQuery.",
+  "intro": "Unlock is a free multipurpose <strong>Bootstrap 6</strong> website template with home, about, services and contact pages, plus sign up and log in. It opens with a full-width gradient from violet to pink, a light headline and two pill buttons, followed by a photo grid, a phone with an app screen and a row of green icons.",
+  "note": "This is the new version of the template that was built on Bootstrap 4. The look and the page names are the same; the text is easier to read, the phone shows a drawn app screen, and the sign up, log in and legal links lead to real pages. The sample text describes a photo album app and is easy to change for another product.",
+  "bestFor": [
+    "Apps and small products that need a landing page",
+    "Small businesses that need a simple site with a few pages",
+    "Projects that want sign up and log in pages in the same style"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "7 pages plus a 404 page: home, about, services, contact, sign up, log in, legal",
+    "Light design with gradient sections",
+    "Raleway, self-hosted; nothing loaded from other servers",
+    "Forms check their fields and then need a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Button and icon colours are variables at the top of <code>assets/css/style.css</code>, and the gradient is the small file <code>img/cover-bg.svg</code>. The phone is plain HTML: change its words and pictures, or put one screenshot of your own app into it.",
+  "faq": [
+    [
+      "Can I use Unlock for commercial or client projects?",
+      "Yes. Unlock is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Unlock moved from Bootstrap 4 with jQuery to Bootstrap 6 with plain JavaScript. The gradient, the layout and the page names stayed. New are the app screen in the phone, a large picture view for the photos, and pages for sign up, log in and legal texts. Sites made with the old files keep working."
+    ],
+    [
+      "Do the sign up and log in pages work?",
+      "They check the fields, show clear error messages and let the visitor see the password while typing. They do not create accounts: connect them to your own backend or login service."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Unlock carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "services.html",
+      "The services page of Unlock with nine green icons"
+    ],
+    [
+      "signup.html",
+      "The sign up page of Unlock on the violet gradient"
+    ]
+  ],
+  "categories": [
+    "bootstrap-6"
+  ]
+}

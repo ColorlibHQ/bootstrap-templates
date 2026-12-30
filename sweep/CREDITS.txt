@@ -1,0 +1,61 @@
+SWEEP: CREDITS
+
+Bootstrap 6.0.0-alpha.2
+  https://getbootstrap.com/  MIT licence
+  assets/vendor/bootstrap6/
+
+Icons
+  Lucide 1.96.0, https://lucide.dev/  ISC licence
+  Copyright (c) Lucide Contributors
+  Marks of the social sites: Bootstrap Icons 1.13.2, https://icons.getbootstrap.com/
+  MIT licence, Copyright (c) The Bootstrap Authors
+
+Font
+  Lato, https://fonts.google.com/specimen/Lato
+  SIL Open Font License 1.1, see assets/fonts/OFL-lato.txt
+
+Made for this template
+  The logo, img/favicon.svg, the twelve client marks (invented firms), the map and
+  the app screens, labels and film titles in img/work-* and img/project-*
+
+PHOTOS
+Unsplash License, https://unsplash.com/license
+Cropped, some toned. Brand marks on devices are painted out. The screens in
+hero-1, hero-3 and blog-1 show our own drawings. The four team photos stand on a
+white background instead of the original one.
+
+  hero-1              https://images.unsplash.com/photo-1522202176988-66273c2fd55f
+  hero-2              https://unsplash.com/photos/G59UIKfHz6o
+  hero-3, blog-1      https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0
+  blog-2              https://unsplash.com/photos/vfrtRoww7Eo
+  blog-3              https://unsplash.com/photos/pNRLVLA1gNU
+  team-, author-andre https://images.unsplash.com/photo-1595211877493-41a4e5f236b3
+  team-, author-nico  https://images.unsplash.com/photo-1557862921-37829c790f19
+  team-, author-elise https://images.unsplash.com/photo-1601934025804-c631e2777f26
+  team-simon          https://images.unsplash.com/photo-1612813560949-e1d3f2774c31
+  reader-1            https://images.unsplash.com/photo-1501441858156-e505fb04bfbc
+  reader-2            https://images.unsplash.com/photo-1476657680631-c07285ff2581
+  reader-3            https://images.unsplash.com/photo-1519345182560-3f2917c472ef
+  work-hill-site      https://images.unsplash.com/photo-1496181133206-80ce9b88a853 (laptop)
+
+Objects and pictures inside work-*, project-* and the tablet of hero-3 and blog-1
+  cactus              https://images.unsplash.com/photo-1459411552884-841db9b3cc2a
+  succulent           https://images.unsplash.com/photo-1485955900006-10f4d324d411
+  books               https://images.unsplash.com/photo-1503676260728-1c00da094a0b
+  mug                 https://images.unsplash.com/photo-1514228742587-6b1558fcca3d
+  bananas             https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e
+  knitwear            https://unsplash.com/photos/nLNimOqmbpg
+                      https://images.unsplash.com/photo-1572187092690-63fffd19feb2
+                      https://images.unsplash.com/photo-1574201635302-388dd92a4c3f
+  polo shirts         https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99
+  clothes rail        https://images.unsplash.com/photo-1490481651871-ab68de25d43d
+  jacket              https://images.unsplash.com/photo-1591047139829-d91aecb6caea
+  hills               https://unsplash.com/photos/jU-JOEZ2saQ
+                      https://unsplash.com/photos/sdILCl9VRX4
+                      https://unsplash.com/photos/xYELvQ3tMfg
+                      https://unsplash.com/photos/YETY9SV-V6Q
+                      https://unsplash.com/photos/k6GpdsPJSZw
+  film stills         https://unsplash.com/photos/Q17vEHiPN7s
+                      https://unsplash.com/photos/DTmwF_L_SQ0
+                      https://unsplash.com/photos/9Gmf3HPHK8o
+                      https://unsplash.com/photos/H-KXryoq2wE

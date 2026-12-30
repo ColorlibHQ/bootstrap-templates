@@ -1,0 +1,94 @@
+{
+  "slug": "transportation",
+  "title": "Transportation — Free Logistics & Trucking Website Template",
+  "excerpt": "A free 20-page Bootstrap 6 template for trucking, freight and moving companies, with two start pages, six service pages, team, jobs, blog and a form for a rate. No jQuery.",
+  "summary": "Transportation is a free 20 page website template for trucking, freight, shipping and moving companies. It comes with two start pages: one with round service photos and rounded buttons, one with wide photos, a globe scene and square corners. Both open with a white and teal slider full of trucks. Further pages cover six services, the history of the company, six team profiles, four jobs, a blog with search and archive, questions, contact, legal notes and all text styles. A form for a rate opens from every page, and the search in the header finds words on all pages without a server program. The template is built on Bootstrap 6 alpha with plain JavaScript modules, without jQuery and without a build step. Font and pictures are included.",
+  "features": [
+    "20 pages plus an error page, all with the same menu, footer and form for a rate",
+    "Two start pages with different service photos, tabs, quotes and button shapes",
+    "Six service pages with sidebar, downloads and office hours",
+    "Site search in the header that needs no server program",
+    "Four tabs with drawings that can be opened by a link",
+    "About page with a history slider and three annual reports as PDF",
+    "Six team profiles and four job posts, each with its own address",
+    "Blog with search, categories, months, tags, page numbers, film and sound",
+    "Dropdown menus on wide screens and a side panel with the full menu on phones",
+    "Self-hosted Source Sans 3, AVIF pictures with JPG or WebP as fallback, no jQuery"
+  ],
+  "pages": {
+    "count": 20,
+    "list": [
+      "index.html",
+      "index2.html",
+      "about.html",
+      "our-people.html",
+      "about-member.html",
+      "service.html",
+      "air.html",
+      "marine.html",
+      "trucking.html",
+      "moving.html",
+      "shipping.html",
+      "transportation.html",
+      "career.html",
+      "job-post.html",
+      "faq.html",
+      "blog.html",
+      "blog-single.html",
+      "contact.html",
+      "typography.html",
+      "legal.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Transportation: Free Trucking Website Template | uiCookies",
+  "yoastDesc": "Transportation is a free 20-page Bootstrap 6 template for trucking, freight and moving companies, with two start pages, jobs and blog. No jQuery.",
+  "intro": "Transportation is a free 20-page <strong>Bootstrap 6</strong> template for trucking, freight and moving companies. Trucks on white with teal buttons open two different start pages, and six service pages, a team, jobs, a blog and a form for a rate follow.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The look, the pages and the file names are the same as before; the text is larger, the sample content is real copy for a freight company, and the sliders, menus and searches run without jQuery.",
+  "bestFor": [
+    "Trucking, freight and shipping companies",
+    "Movers and storage firms that want one page per service",
+    "Logistics companies that publish jobs, reports and news"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "20 pages plus a 404 page: two start pages, about, team, profile, services overview, six services, career, job post, FAQ, blog, single post, contact, typography, legal notes",
+    "Light design",
+    "Source Sans 3, self-hosted; nothing loaded from other servers",
+    "Forms check their fields and then need a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Colours are variables at the top of <code>assets/css/style.css</code>, and each slide, blog post, team member and job is one block of HTML that you copy or delete. The README lists where.",
+  "faq": [
+    [
+      "Can I use Transportation for commercial or client projects?",
+      "Yes. Transportation is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Transportation moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The layout, the colours and the page names stayed. Text is larger, photos and client logos are new, the menu works by touch and keyboard, and the site search and the blog archive work without a server. Sites made with the old files keep working; the two versions share no code, so move your texts into the new pages to upgrade."
+    ],
+    [
+      "Does the form for a rate send messages?",
+      "Not until you connect it. All forms check their fields and show clear error messages, but they send nothing by themselves. Give the form your own address as its action, or put your request into the script; the README shows both ways."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Transportation carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "index2.html#services",
+      "The second start page of Transportation with wide photos of trucks, a ship and a plane"
+    ],
+    [
+      "about.html",
+      "The About page of Transportation with a parcel at the front door, figures and the company history"
+    ]
+  ],
+  "categories": [
+    "bootstrap-6"
+  ]
+}
