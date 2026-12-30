@@ -16,7 +16,7 @@
 <a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#main">Skip to main content</a>
 
 <div class="announce">
-  Free shipping over $75 &middot; <a href="#">30-day returns</a>
+  Free shipping over $75 &middot; <a href="#service">30-day returns</a>
 </div>
 
 <header class="site-header">
@@ -40,12 +40,12 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
               </button>
               <div class="menu">
-                <a class="menu-item" href="#shop">New arrivals</a>
-                <a class="menu-item" href="#shop">Best sellers</a>
-                <a class="menu-item" href="#shop">Kitchen</a>
-                <a class="menu-item" href="#shop">Home textiles</a>
+                <a class="menu-item" href="#shop" data-show="new">New arrivals</a>
+                <a class="menu-item" href="#shop" data-show="popular">Best sellers</a>
+                <a class="menu-item" href="#shop" data-show="kitchen">Kitchen</a>
+                <a class="menu-item" href="#shop" data-show="textiles">Home textiles</a>
                 <hr class="menu-divider">
-                <a class="menu-item" href="#shop">Sale</a>
+                <a class="menu-item" href="#shop" data-show="sale">Sale</a>
               </div>
             </li>
             <li class="nav-item"><a class="nav-link" href="product.html">Product page</a></li>
@@ -63,9 +63,9 @@
           <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1m11-4-1 1M5 11l-1 1m0-8 1 1m6 6 1 1"/></svg>
           <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
         </button>
-        <button class="btn-icon" type="button" data-bs-toggle="drawer" data-bs-target="#cartDrawer" aria-label="Open cart (3 items)">
+        <button class="btn-icon" type="button" data-bs-toggle="drawer" data-bs-target="#cartDrawer" aria-label="Open cart (3 items)" data-cart-label="Open cart">
           <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h1.6l1.7 8.2h7.3l1.4-6H4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="13.5" r="1.1"/><circle cx="12" cy="13.5" r="1.1"/></svg>
-          <span class="badge theme-primary ms-1">3</span>
+          <span class="badge theme-primary ms-1" data-cart="count">3</span>
         </button>
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open navigation">
           <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -106,11 +106,11 @@
         <div class="lg:col-6">
           <div class="row g-4">
             <div class="col-7">
-              <div class="ph ph-3x4 rounded-6"><img src="img/hero-kettle.jpg" alt="A copper kettle on a stovetop" width="700" height="933" loading="eager"></div>
+              <div class="ph ph-3x4 rounded-6"><img src="img/hero-kettle.jpg" alt="Copper pots and kettles on a shelf" width="700" height="933" loading="eager"></div>
             </div>
             <div class="col-5">
-              <div class="ph ph-1x1 rounded-6 mb-4"><img src="img/hero-linen.jpg" alt="Folded linen textiles" width="500" height="500" loading="eager"></div>
-              <div class="ph ph-1x1 rounded-6"><img src="img/hero-stoneware.jpg" alt="Stoneware bowls stacked" width="500" height="500" loading="eager"></div>
+              <div class="ph ph-1x1 rounded-6 mb-4"><img src="img/hero-linen.jpg" alt="Linen fabric" width="500" height="500" loading="eager"></div>
+              <div class="ph ph-1x1 rounded-6"><img src="img/hero-stoneware.jpg" alt="Hands shaping a bowl on a potter's wheel" width="500" height="500" loading="eager"></div>
             </div>
           </div>
         </div>
@@ -119,7 +119,7 @@
   </section>
 
   <!-- Trust -->
-  <section class="pb-12">
+  <section class="pb-12" id="service">
     <div class="container">
       <div class="trust">
         <div class="trust-item">
@@ -150,13 +150,13 @@
           <p class="eyebrow fs-sm fg-primary mb-3">Collections</p>
           <h2 class="fs-3xl fw-bold mb-0">Shop by room</h2>
         </div>
-        <a class="btn-text" href="#shop">All collections →</a>
+        <a class="btn-text" href="#shop" data-show="all">All collections →</a>
       </div>
       <div class="row g-4">
-        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop"><div class="ph ph-4x3">Kitchen</div><span class="cat-tile-label">Kitchen</span></a></div>
-        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop"><div class="ph ph-4x3">Dining</div><span class="cat-tile-label">Dining</span></a></div>
-        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop"><div class="ph ph-4x3">Textiles</div><span class="cat-tile-label">Textiles</span></a></div>
-        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop"><div class="ph ph-4x3">Storage</div><span class="cat-tile-label">Storage</span></a></div>
+        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop" data-show="kitchen"><div class="ph ph-4x3"><img src="img/room-kitchen.jpg" alt="Wooden boards, salt and pepper shakers and a jar of spoons on a white worktop" width="800" height="600" loading="lazy"></div><span class="cat-tile-label">Kitchen</span></a></div>
+        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop" data-show="dining"><div class="ph ph-4x3"><img src="img/room-dining.jpg" alt="Table laid with stoneware plates, glasses and bread on a linen cloth" width="800" height="600" loading="lazy"></div><span class="cat-tile-label">Dining</span></a></div>
+        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop" data-show="textiles"><div class="ph ph-4x3"><img src="img/room-textiles.jpg" alt="Folded linen cloths in soft colours stacked on a stool" width="800" height="600" loading="lazy"></div><span class="cat-tile-label">Textiles</span></a></div>
+        <div class="sm:col-6 lg:col-3"><a class="cat-tile" href="#shop" data-show="storage"><div class="ph ph-4x3"><img src="img/room-storage.jpg" alt="Sideboard with plants beside a stand of woven baskets" width="800" height="600" loading="lazy"></div><span class="cat-tile-label">Storage</span></a></div>
       </div>
     </div>
   </section>
@@ -216,9 +216,7 @@
               <h3>Material</h3>
               <div class="chip-input" data-bs-chips>
                 <label class="chip-input-label visually-hidden" for="materialInput">Materials</label>
-                <span class="chip">stoneware</span>
-                <span class="chip">linen</span>
-                <input type="text" class="form-ghost" id="materialInput" placeholder="Add…">
+                <input type="text" class="form-ghost" id="materialInput" placeholder="linen, glass…">
               </div>
             </div>
 
@@ -228,9 +226,13 @@
                 <input type="checkbox" class="check" id="fStock" checked>
                 <label for="fStock">In stock</label>
               </div>
-              <div class="form-field">
+              <div class="form-field mb-3">
                 <input type="checkbox" class="check" id="fSale">
                 <label for="fSale">On sale</label>
+              </div>
+              <div class="form-field">
+                <input type="checkbox" class="check" id="fSaved">
+                <label for="fSaved">Saved (<span id="savedCount">0</span>)</label>
               </div>
             </div>
           </div>
@@ -239,19 +241,20 @@
         <!-- Grid -->
         <div class="lg:col-9">
           <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
-            <p class="fs-sm fg-2 mb-0 me-auto">Showing <strong class="fg-1">8</strong> of 124 products</p>
-            <span class="chip">stoneware <button type="button" class="chip-dismiss" aria-label="Remove stoneware filter"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg></button></span>
-            <span class="chip">under $180 <button type="button" class="chip-dismiss" aria-label="Remove price filter"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg></button></span>
+            <p class="fs-sm fg-2 mb-0 me-auto" id="shopCount" tabindex="-1" aria-live="polite">Showing <strong class="fg-1">6</strong> of 6 products</p>
+            <div class="d-flex flex-wrap gap-3" id="shopChips">
+              <span class="chip">up to $180 <button type="button" class="chip-dismiss" aria-label="Remove price filter"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg></button></span>
+            </div>
           </div>
 
-          <div class="row g-5">
+          <div class="row g-5" id="productGrid">
 
-            <div class="sm:col-6 xl:col-4">
+            <div class="sm:col-6 xl:col-4" data-id="kettle" data-category="kitchen" data-material="copper" data-price="148" data-added="6">
               <article class="product">
                 <div class="product-media">
                   <span class="badge theme-primary product-flag">New</span>
-                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Ridge kettle"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                  <div class="ph ph-1x1">Ridge kettle</div>
+                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Ridge kettle" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                  <div class="ph ph-1x1"><img src="img/kettle.jpg" alt="Hammered copper kettle with a cane-wrapped handle, standing on a braided trivet" width="720" height="720" loading="lazy"></div>
                 </div>
                 <h3 class="product-title"><a href="product.html">Ridge copper kettle</a></h3>
                 <p class="fs-xs fg-3 mb-1">Kitchen</p>
@@ -260,11 +263,11 @@
               </article>
             </div>
 
-            <div class="sm:col-6 xl:col-4">
+            <div class="sm:col-6 xl:col-4" data-id="bowls" data-category="dining" data-material="stoneware" data-price="96" data-added="2">
               <article class="product">
                 <div class="product-media">
-                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Marl bowls"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                  <div class="ph ph-1x1">Marl bowls</div>
+                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Marl bowls" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                  <div class="ph ph-1x1"><img src="img/bowls.jpg" alt="Stack of four beige stoneware bowls on a wooden shelf" width="720" height="720" loading="lazy"></div>
                 </div>
                 <h3 class="product-title"><a href="product.html">Marl stoneware bowls, set of 4</a></h3>
                 <p class="fs-xs fg-3 mb-1">Dining</p>
@@ -273,12 +276,12 @@
               </article>
             </div>
 
-            <div class="sm:col-6 xl:col-4">
+            <div class="sm:col-6 xl:col-4" data-id="throw" data-category="textiles" data-material="linen" data-price="89" data-added="4" data-sale>
               <article class="product">
                 <div class="product-media">
                   <span class="badge badge-subtle theme-danger product-flag">-25%</span>
-                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Flax throw"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                  <div class="ph ph-1x1">Flax throw</div>
+                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Flax throw" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                  <div class="ph ph-1x1"><img src="img/throw.jpg" alt="Folds of a washed oat-coloured linen throw with a frayed edge" width="720" height="720" loading="lazy"></div>
                 </div>
                 <h3 class="product-title"><a href="product.html">Flax washed linen throw</a></h3>
                 <p class="fs-xs fg-3 mb-1">Textiles</p>
@@ -287,11 +290,11 @@
               </article>
             </div>
 
-            <div class="sm:col-6 xl:col-4">
+            <div class="sm:col-6 xl:col-4" data-id="board" data-category="kitchen" data-material="wood" data-price="132" data-added="3">
               <article class="product">
                 <div class="product-media">
-                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Pitch board"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                  <div class="ph ph-1x1">Pitch board</div>
+                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Pitch board" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                  <div class="ph ph-1x1"><img src="img/board.jpg" alt="Corner of a thick end-grain board with a checkered pattern" width="720" height="720" loading="lazy"></div>
                 </div>
                 <h3 class="product-title"><a href="product.html">Pitch end-grain board</a></h3>
                 <p class="fs-xs fg-3 mb-1">Kitchen</p>
@@ -299,11 +302,11 @@
               </article>
             </div>
 
-            <div class="sm:col-6 xl:col-4">
+            <div class="sm:col-6 xl:col-4" data-id="carafe" data-category="dining" data-material="glass" data-price="54" data-added="1">
               <article class="product">
                 <div class="product-media">
-                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Ember carafe"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                  <div class="ph ph-1x1">Ember carafe</div>
+                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Ember carafe" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                  <div class="ph ph-1x1"><img src="img/carafe.jpg" alt="Clear glass carafe of water with a red glass stopper, in striped sunlight" width="720" height="720" loading="lazy"></div>
                 </div>
                 <h3 class="product-title"><a href="product.html">Ember glass carafe</a></h3>
                 <p class="fs-xs fg-3 mb-1">Dining</p>
@@ -311,12 +314,12 @@
               </article>
             </div>
 
-            <div class="sm:col-6 xl:col-4">
+            <div class="sm:col-6 xl:col-4" data-id="basket" data-category="storage" data-material="seagrass" data-price="68" data-added="5">
               <article class="product">
                 <div class="product-media">
                   <span class="badge badge-subtle theme-warning product-flag">Low stock</span>
-                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Crate basket"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                  <div class="ph ph-1x1">Crate basket</div>
+                  <button class="btn-icon btn-sm product-fav" type="button" aria-label="Save Crate basket" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                  <div class="ph ph-1x1"><img src="img/basket.jpg" alt="Round basket with a black and natural zigzag weave and two rope handles, a grey cloth over its rim" width="720" height="720" loading="lazy"></div>
                 </div>
                 <h3 class="product-title"><a href="product.html">Crate woven basket</a></h3>
                 <p class="fs-xs fg-3 mb-1">Storage</p>
@@ -327,14 +330,13 @@
           </div>
 
           <nav aria-label="Product pages" class="mt-7">
-            <ul class="pagination mb-0">
-              <li class="page-item"><a class="page-link" href="#shop">Previous</a></li>
-              <li class="page-item"><a class="page-link active" aria-current="page" href="#shop">1</a></li>
-              <li class="page-item"><a class="page-link" href="#shop">2</a></li>
-              <li class="page-item"><a class="page-link" href="#shop">3</a></li>
-              <li class="page-item"><a class="page-link" href="#shop">Next</a></li>
+            <ul class="pagination mb-0" id="shopPages">
+              <li class="page-item"><a class="page-link disabled" aria-disabled="true">Previous</a></li>
+              <li class="page-item"><a class="page-link active" aria-current="page" href="#shop" data-page="1">1</a></li>
+              <li class="page-item"><a class="page-link disabled" aria-disabled="true">Next</a></li>
             </ul>
           </nav>
+          <p class="d-flex flex-wrap align-items-center gap-3 fg-2 mb-0" id="shopEmpty" hidden>No product fits these filters. <button class="btn-text btn-sm" type="button" data-show="all">Clear all filters</button></p>
         </div>
       </div>
     </div>
@@ -394,7 +396,7 @@
       <div class="row g-5">
         <div class="md:col-4">
           <article class="surface lift h-100 overflow-hidden">
-            <div class="ph ph-16x9">Seasoning</div>
+            <div class="ph ph-16x9"><img src="img/journal-board.jpg" alt="Hand rubbing oil into a wooden surface with a cloth" width="960" height="540" loading="lazy"></div>
             <div class="surface-pad">
               <span class="chip mb-4">Kitchen</span>
               <h3 class="fs-lg fw-semibold mb-3">How to season a board so it lasts</h3>
@@ -404,7 +406,7 @@
         </div>
         <div class="md:col-4">
           <article class="surface lift h-100 overflow-hidden">
-            <div class="ph ph-16x9">Linen</div>
+            <div class="ph ph-16x9"><img src="img/journal-linen.jpg" alt="White linen cloths drying on a line in front of a tree" width="960" height="540" loading="lazy"></div>
             <div class="surface-pad">
               <span class="chip mb-4">Textiles</span>
               <h3 class="fs-lg fw-semibold mb-3">Washing linen without wrecking it</h3>
@@ -414,7 +416,7 @@
         </div>
         <div class="md:col-4">
           <article class="surface lift h-100 overflow-hidden">
-            <div class="ph ph-16x9">Repair</div>
+            <div class="ph ph-16x9"><img src="img/journal-kintsugi.jpg" alt="Stoneware plate with its cracks repaired in gold" width="960" height="540" loading="lazy"></div>
             <div class="surface-pad">
               <span class="chip mb-4">Repair</span>
               <h3 class="fs-lg fw-semibold mb-3">Kintsugi for people in a hurry</h3>
@@ -440,7 +442,7 @@
             </div>
             <input type="email" class="form-ghost" placeholder="you@example.com" aria-label="Email address" required>
           </div>
-          <div><button class="btn-solid theme-primary" type="submit" data-done-text="Subscribed ✓">Subscribe</button></div>
+          <div><button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Subscribe</button></div>
         </form>
       </div>
     </div>
@@ -460,17 +462,17 @@
       <div class="col-6 lg:col-2">
         <h3 class="fs-sm fw-semibold mb-4">Shop</h3>
         <ul class="vstack gap-3 fs-sm list-unstyled mb-0">
-          <li><a class="fg-2" href="#shop">All products</a></li>
-          <li><a class="fg-2" href="#shop">New arrivals</a></li>
-          <li><a class="fg-2" href="#shop">Sale</a></li>
-          <li><a class="fg-2" href="product.html">Gift cards</a></li>
+          <li><a class="fg-2" href="#shop" data-show="all">All products</a></li>
+          <li><a class="fg-2" href="#shop" data-show="new">New arrivals</a></li>
+          <li><a class="fg-2" href="#shop" data-show="sale">Sale</a></li>
+          <li><a class="fg-2" href="product.html">Product page</a></li>
         </ul>
       </div>
       <div class="col-6 lg:col-2">
         <h3 class="fs-sm fw-semibold mb-4">Help</h3>
         <ul class="vstack gap-3 fs-sm list-unstyled mb-0">
-          <li><a class="fg-2" href="#">Shipping</a></li>
-          <li><a class="fg-2" href="#">Returns</a></li>
+          <li><a class="fg-2" href="#service">Shipping</a></li>
+          <li><a class="fg-2" href="#service">Returns</a></li>
           <li><a class="fg-2" href="#">Track order</a></li>
           <li><a class="fg-2" href="#">Contact</a></li>
         </ul>
@@ -480,7 +482,7 @@
         <ul class="vstack gap-3 fs-sm list-unstyled mb-0">
           <li><a class="fg-2" href="#">Our makers</a></li>
           <li><a class="fg-2" href="#journal">Journal</a></li>
-          <li><a class="fg-2" href="#">Repairs</a></li>
+          <li><a class="fg-2" href="#journal">Repairs</a></li>
           <li><a class="fg-2" href="#">Careers</a></li>
         </ul>
       </div>
@@ -508,18 +510,22 @@
     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
   </div>
   <div class="drawer-body">
-    <div class="form-control form-adorn mb-5">
-      <div class="form-adorn-icon">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4" stroke-linecap="round"/></svg>
+    <form class="d-flex gap-3 mb-3" id="searchForm" role="search">
+      <div class="form-control form-adorn">
+        <div class="form-adorn-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4" stroke-linecap="round"/></svg>
+        </div>
+        <input type="search" class="form-ghost" placeholder="Search products…" aria-label="Search products">
       </div>
-      <input type="search" class="form-ghost" placeholder="Search products…" aria-label="Search products">
-    </div>
+      <button class="btn-solid theme-primary" type="submit">Search</button>
+    </form>
+    <p class="fs-sm fg-2 mb-5" id="searchNote" aria-live="polite">Searches the names, rooms and materials in the shop.</p>
     <p class="eyebrow fs-xs fg-3 mb-3">Popular</p>
     <div class="d-flex flex-wrap gap-3">
-      <a class="chip" href="#shop">kettle</a>
-      <a class="chip" href="#shop">linen</a>
-      <a class="chip" href="#shop">stoneware</a>
-      <a class="chip" href="#shop">board</a>
+      <a class="chip" href="#shop" data-search="kettle">kettle</a>
+      <a class="chip" href="#shop" data-search="linen">linen</a>
+      <a class="chip" href="#shop" data-search="stoneware">stoneware</a>
+      <a class="chip" href="#shop" data-search="board">board</a>
     </div>
   </div>
 </dialog>
@@ -527,41 +533,67 @@
 <!-- Cart drawer -->
 <dialog class="drawer drawer-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
   <div class="drawer-header">
-    <h5 class="drawer-title" id="cartDrawerLabel">Your cart (3)</h5>
+    <h5 class="drawer-title" id="cartDrawerLabel">Your cart (<span data-cart="count">3</span>)</h5>
     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
   </div>
   <div class="drawer-body">
-    <div class="vstack gap-5">
+    <div class="vstack gap-5" data-cart-lines>
       <div class="mini-item">
-        <div class="ph ph-1x1">Kettle</div>
+        <div class="ph ph-1x1"><img src="img/kettle.jpg" alt="" width="56" height="56" data-line="image"></div>
         <div class="flex-grow-1">
-          <p class="fw-semibold fs-sm mb-1">Ridge copper kettle</p>
-          <p class="fg-3 fs-xs mb-0">Copper · Qty 1</p>
+          <p class="fw-semibold fs-sm mb-1" data-line="name">Ridge copper kettle</p>
+          <p class="fg-3 fs-xs mb-2" data-line="note">Copper · 1.7 L</p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="qty qty-sm" role="group" aria-label="Quantity">
+              <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+              <output data-line="qty">1</output>
+              <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn-text btn-sm" type="button" data-line="remove">Remove</button>
+          </div>
         </div>
-        <p class="fw-semibold fs-sm mb-0">$148</p>
+        <p class="fw-semibold fs-sm mb-0" data-line="price">$148</p>
       </div>
       <div class="mini-item">
-        <div class="ph ph-1x1">Bowls</div>
+        <div class="ph ph-1x1"><img src="img/bowls.jpg" alt="" width="56" height="56" data-line="image"></div>
         <div class="flex-grow-1">
-          <p class="fw-semibold fs-sm mb-1">Marl stoneware bowls</p>
-          <p class="fg-3 fs-xs mb-0">Clay · Qty 1</p>
+          <p class="fw-semibold fs-sm mb-1" data-line="name">Marl stoneware bowls</p>
+          <p class="fg-3 fs-xs mb-2" data-line="note">Set of 4</p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="qty qty-sm" role="group" aria-label="Quantity">
+              <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+              <output data-line="qty">1</output>
+              <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn-text btn-sm" type="button" data-line="remove">Remove</button>
+          </div>
         </div>
-        <p class="fw-semibold fs-sm mb-0">$96</p>
+        <p class="fw-semibold fs-sm mb-0" data-line="price">$96</p>
       </div>
       <div class="mini-item">
-        <div class="ph ph-1x1">Throw</div>
+        <div class="ph ph-1x1"><img src="img/throw.jpg" alt="" width="56" height="56" data-line="image"></div>
         <div class="flex-grow-1">
-          <p class="fw-semibold fs-sm mb-1">Flax linen throw</p>
-          <p class="fg-3 fs-xs mb-0">Oat · Qty 1</p>
+          <p class="fw-semibold fs-sm mb-1" data-line="name">Flax linen throw</p>
+          <p class="fg-3 fs-xs mb-2" data-line="note">Oat</p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="qty qty-sm" role="group" aria-label="Quantity">
+              <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+              <output data-line="qty">1</output>
+              <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn-text btn-sm" type="button" data-line="remove">Remove</button>
+          </div>
         </div>
-        <p class="fw-semibold fs-sm mb-0">$89</p>
+        <p class="fw-semibold fs-sm mb-0" data-line="price">$89</p>
       </div>
     </div>
+    <p class="fg-2 mb-0" data-cart-empty hidden>Your cart is empty.</p>
     <hr class="my-5">
-    <div class="summary-line"><span class="fg-2">Subtotal</span><span>$333</span></div>
-    <div class="summary-line"><span class="fg-2">Shipping</span><span class="fg-success">Free</span></div>
-    <div class="summary-line summary-total"><span>Total</span><span>$333</span></div>
-    <a class="btn-solid theme-primary w-100 mt-5" href="checkout.html">Checkout</a>
+    <div class="summary-line"><span class="fg-2">Subtotal</span><span data-cart="subtotal">$333</span></div>
+    <div class="summary-line"><span class="fg-2">Shipping</span><span class="fg-success" data-cart="shipping">Free</span></div>
+    <div class="summary-line summary-total"><span>Total</span><span data-cart="total" aria-live="polite">$333</span></div>
+    <a class="btn-solid theme-primary w-100 mt-5" href="checkout.html" data-needs-cart>Checkout</a>
+    <p class="fs-xs fg-3 text-center mt-4 mb-0">Sample cart. Promo codes and tax are added at checkout.</p>
   </div>
 </dialog>
 

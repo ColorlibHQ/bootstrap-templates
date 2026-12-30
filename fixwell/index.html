@@ -127,7 +127,8 @@
                 <div class="col-6">
                   <div class="form-field">
                     <label class="form-label" for="qDate">Preferred date</label>
-                    <input type="text" class="form-control" id="qDate" data-bs-toggle="datepicker" autocomplete="off" placeholder="Any day…">
+                    <input type="text" class="form-control" id="qDate" data-bs-toggle="datepicker" data-bs-date-min="today" autocomplete="off" placeholder="Any day…">
+                    <div class="invalid-feedback">Please choose today or a later date.</div>
                   </div>
                 </div>
               </div>
@@ -148,7 +149,7 @@
                 </div>
               </div>
 
-              <button class="btn-solid theme-primary w-100 btn-lg" type="submit" data-done-text="Quote requested ✓">Get my quote</button>
+              <button class="btn-solid theme-primary w-100 btn-lg" type="submit" data-done-text="Demo: nothing was sent">Get my quote</button>
               <p class="fs-xs fg-3 text-center mt-4 mb-0">No obligation. We'll never pass your number on.</p>
             </form>
           </div>
@@ -287,20 +288,29 @@
       <div class="row g-5">
         <div class="md:col-4">
           <figure class="mb-0">
-            <div class="ba"><div class="ph ph-1x1">Before</div><div class="ph ph-1x1">After</div></div>
-            <figcaption>Bathroom retile · Chorlton</figcaption>
+            <div class="ba">
+              <figure class="mb-0"><div class="ph ph-1x1"><img src="img/work-bathroom-before.jpg" alt="Bare room with cracked, stained plaster and a frosted sash window" width="400" height="400" loading="lazy"></div><figcaption>Before</figcaption></figure>
+              <figure class="mb-0"><div class="ph ph-1x1"><img src="img/work-bathroom-after.jpg" alt="White bathroom with a black and white tiled floor, a basin and a toilet by the window" width="400" height="400" loading="lazy"></div><figcaption>After</figcaption></figure>
+            </div>
+            <figcaption>Bathroom refit · Chorlton</figcaption>
           </figure>
         </div>
         <div class="md:col-4">
           <figure class="mb-0">
-            <div class="ba"><div class="ph ph-1x1">Before</div><div class="ph ph-1x1">After</div></div>
+            <div class="ba">
+              <figure class="mb-0"><div class="ph ph-1x1"><img src="img/work-alcove-before.jpg" alt="Empty alcove with bare white walls beside a chimney breast" width="400" height="400" loading="lazy"></div><figcaption>Before</figcaption></figure>
+              <figure class="mb-0"><div class="ph ph-1x1"><img src="img/work-alcove-after.jpg" alt="Alcove with fitted shelves full of books and plants above a white cupboard" width="400" height="400" loading="lazy"></div><figcaption>After</figcaption></figure>
+            </div>
             <figcaption>Alcove shelving · Didsbury</figcaption>
           </figure>
         </div>
         <div class="md:col-4">
           <figure class="mb-0">
-            <div class="ba"><div class="ph ph-1x1">Before</div><div class="ph ph-1x1">After</div></div>
-            <figcaption>Fence replacement · Sale</figcaption>
+            <div class="ba">
+              <figure class="mb-0"><div class="ph ph-1x1"><img src="img/work-shed-before.jpg" alt="Horizontal timber boards with flaking white and blue-grey paint" width="400" height="400" loading="lazy"></div><figcaption>Before</figcaption></figure>
+              <figure class="mb-0"><div class="ph ph-1x1"><img src="img/work-shed-after.jpg" alt="Horizontal timber boards in an even teal colour" width="400" height="400" loading="lazy"></div><figcaption>After</figcaption></figure>
+            </div>
+            <figcaption>Shed repaint · Sale</figcaption>
           </figure>
         </div>
       </div>
@@ -387,12 +397,17 @@
                 <input type="email" class="form-control" id="pfEmail" required>
                 <div class="invalid-feedback">Required.</div>
               </div>
+              <div class="form-field mb-4">
+                <label class="form-label" for="pfPhotos">Photos of the job</label>
+                <input type="file" class="form-control" id="pfPhotos" accept="image/*" multiple required>
+                <div class="invalid-feedback">Add at least one photo.</div>
+              </div>
               <div class="form-field mb-5">
                 <label class="form-label" for="pfNotes">What needs doing?</label>
                 <textarea class="form-control" id="pfNotes" rows="3" required></textarea>
                 <div class="invalid-feedback">A sentence is plenty.</div>
               </div>
-              <button class="btn-outline theme-secondary w-100" type="submit" data-done-text="Sent ✓">Send it over</button>
+              <button class="btn-outline theme-secondary w-100" type="submit" data-done-text="Demo: nothing was sent">Send it over</button>
             </form>
           </div>
         </div>

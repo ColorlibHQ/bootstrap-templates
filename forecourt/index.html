@@ -63,10 +63,10 @@
       </div>
     </div>
 
-    <form class="find-bar" role="search" onsubmit="return false">
+    <form class="find-bar" id="stockSearch" role="search">
       <div class="form-control form-adorn">
         <div class="form-adorn-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4" stroke-linecap="round"/></svg></div>
-        <input type="search" class="form-ghost" placeholder="Make or model" aria-label="Make or model">
+        <input type="search" class="form-ghost" name="model" placeholder="Make or model" aria-label="Make or model">
       </div>
       <div>
         <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-name="budget" data-bs-placeholder="Monthly budget">
@@ -111,7 +111,9 @@
         <a class="btn-outline theme-secondary" href="#stock">View all 218</a>
       </div>
 
-      <div class="row g-5">
+      <p class="fg-2 mb-5" id="stockFound" role="status"></p>
+
+      <div class="row g-5" id="stockCars">
         <div class="sm:col-6 lg:col-4">
           <a class="car" href="vehicle.html">
             <div class="car-media">
@@ -358,7 +360,7 @@
                   </div>
                 </div>
                 <div class="col-12">
-                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Valuation requested ✓">Get a valuation</button>
+                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Get a valuation</button>
                 </div>
               </div>
             </form>

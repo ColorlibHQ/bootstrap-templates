@@ -128,6 +128,29 @@
   border-top: 1px solid var(--bs-border-color);
 }
 
+/* Phones: the text runs over the whole picture, so the light veil is stronger there. */
+@media (width < 768px) {
+  .marquee.has-hero-img {
+    --hero-scrim: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--bs-bg-body), transparent 6%) 0%,
+      color-mix(in oklab, var(--bs-bg-body), transparent 24%) 100%
+    );
+  }
+}
+
+/* Phones: text and button share one row, so the bar covers less of the page. */
+@media (width < 768px) {
+  .ticket-bar { padding-inline: 0; }
+
+  .ticket-bar > .container {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+
+  .ticket-bar .btn-solid { flex-shrink: 0; }
+}
+
 /* --------------------------------------------------------------- Venue */
 
 .venue-map {
@@ -144,3 +167,19 @@
   .speaker .ph { transition: none; }
   .speaker:hover .ph { transform: none; }
 }
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}
+
+/* Wide tables scroll sideways only. Half a pixel of height too much made them
+   catch the finger, and the page did not move when a swipe began on a table. */
+.table-responsive { overflow-y: hidden; }

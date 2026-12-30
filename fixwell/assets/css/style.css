@@ -41,6 +41,9 @@
   padding: 1.75rem;
 }
 
+/* Room for the value bubble, or it covers the label of the slider. */
+.hero-quote .form-range { margin-top: 2.25rem; }
+
 .badge-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
 
 .trust-pill {
@@ -111,3 +114,18 @@
 
 .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .ba figcaption { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bs-fg-3); margin-top: 0.5rem; }
+
+/* The first wrong field of a form stops below the fixed header. */
+[data-demo-form] :is(.form-control, .form-ghost, .check) { scroll-margin-top: 7rem; }
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}

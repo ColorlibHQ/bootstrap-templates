@@ -380,3 +380,25 @@ body {
 }
 
 .spec-row:last-child { border-bottom: 0; }
+
+/* A date picker inside a dialog or drawer opens as a popover (see base.js):
+   take away the centring that browsers give popovers. */
+dialog [data-vc="calendar"] {
+  inset: auto;
+  margin: 0;
+}
+
+/* Over the photo the light icon needs a dark ground, not the pale button colour. */
+body:not(.sub-head-page) .site-header #themeToggle { background: rgb(0 0 0 / 0.28); }
+
+.sub-head-page .site-header .wordmark { color: var(--bs-fg-body); }
+
+/* Phone menu: .ms-auto pushes the list to the right in the desktop header.
+   Inside the drawer the links start at the left, under the word "Menu". */
+@media (width < 1024px) {
+  .drawer .navbar-nav { margin-inline-start: 0; }
+}
+
+/* The calendar opens below its field and would cover a message there, so the
+   message of a date field stands between the label and the field. */
+.form-field > [data-bs-toggle="datepicker"] { order: 1; }

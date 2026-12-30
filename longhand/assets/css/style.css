@@ -224,7 +224,7 @@
 .case-sub { color: var(--bs-fg-3, inherit); font-size: 0.95rem; }
 .case .eyebrow a { color: inherit; }
 
-.case-facts { margin-bottom: 0; border-top: 1px solid var(--lh-rule); }
+.case-facts { margin-bottom: 2rem; border-top: 1px solid var(--lh-rule); }
 
 .case-facts > div {
   display: grid;

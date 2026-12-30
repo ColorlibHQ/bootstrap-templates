@@ -8,7 +8,7 @@
  * (data-bs-toggle="dialog", "drawer", "menu", …).
  */
 
-import { Tooltip, Popover, Toast } from 'bootstrap'
+import { Combobox, Dialog, Drawer, Tooltip, Popover, Toast } from 'bootstrap'
 
 /* ---------------------------------------------------------------
    Opt-in plugins
@@ -112,42 +112,100 @@ const initPricingToggle = () => {
 }
 
 /* ---------------------------------------------------------------
-   Signup form
+   Comboboxes with a search field
+   Bootstrap narrows the list to what is typed. Enter then takes the
+   first match, instead of sending the form around the list.
+   --------------------------------------------------------------- */
+
+const initComboboxSearch = () => {
+  document.querySelectorAll('.combobox-search-input').forEach((input) => {
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return
+      event.preventDefault()
+      const first = [...input.closest('.menu').querySelectorAll('.menu-item')]
+        .find((item) => item.style.display !== 'none')
+      if (input.value.trim()) first?.click()
+    })
+  })
+}
+
+/* ---------------------------------------------------------------
+   Integrations: the list narrows the tiles below it to the chosen one
+   --------------------------------------------------------------- */
+
+const initIntegrations = () => {
+  const pick = document.getElementById('integrationPick')
+  const grid = document.getElementById('integrationGrid')
+  const note = document.getElementById('integrationNote')
+  if (!pick || !grid || !note) return
+
+  const tiles = [...grid.children]
+
+  pick.addEventListener('change.bs.combobox', (event) => {
+    const name = event.item.textContent.trim()
+    const all = event.value === 'all'
+    let shown = 0
+
+    tiles.forEach((tile) => {
+      const hit = all || tile.querySelector('strong').textContent === name
+      tile.hidden = !hit
+      if (hit) shown += 1
+    })
+
+    grid.classList.toggle('justify-content-center', !all)
+    note.hidden = all
+    note.querySelector('[role="status"]').textContent = all ? '' : `Showing ${shown} of ${tiles.length}: ${name}.`
+  })
+
+  note.querySelector('button').addEventListener('click', () => {
+    pick.parentElement.querySelector('[data-bs-value="all"]').click()
+  })
+}
+
+/* ---------------------------------------------------------------
+   Forms
    v6 replaces .needs-validation / .was-validated with the
    data-bs-validate attribute and native :user-invalid styling,
    so there is no class juggling left to do here.
+   Every form is caught: with `novalidate` an unhandled submit reloads
+   the page and the error texts are never seen.
    --------------------------------------------------------------- */
 
-const initSignupForm = () => {
-  const form = document.getElementById('signupForm')
-  if (!form) return
+const initForms = () => {
+  document.querySelectorAll('form[data-bs-validate]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
-
-    if (!form.checkValidity()) {
-      // Don't call reportValidity() — `novalidate` is on the form precisely to
-      // suppress the browser's bubbles so Bootstrap's :user-invalid styling and
-      // .invalid-feedback can show instead. Just move focus to the first problem.
-      form.querySelector(':invalid')?.focus()
-      return
-    }
-
-    // Frontend-only template: swap this for a real endpoint.
-    const submit = document.querySelector('[form="signupForm"]')
-    if (submit) {
-      submit.disabled = true
-      submit.textContent = 'Workspace created ✓'
-    }
-
-    window.setTimeout(() => {
-      document.getElementById('signupDialog')?.close()
-      form.reset()
-      if (submit) {
-        submit.disabled = false
-        submit.textContent = 'Create workspace'
+      if (!form.checkValidity()) {
+        // Don't call reportValidity() — `novalidate` is on the form precisely to
+        // suppress the browser's bubbles so Bootstrap's :user-invalid styling and
+        // .invalid-feedback can show instead. Just move focus to the first problem.
+        form.querySelector(':invalid')?.focus()
+        return
       }
-    }, 1200)
+
+      // Frontend-only template: swap this for a real endpoint.
+      const submit = form.querySelector('[type="submit"]')
+        || document.querySelector(`[form="${form.id}"]`)
+      if (!submit) return
+
+      const original = submit.textContent
+      submit.disabled = true
+      submit.textContent = 'Demo: nothing was sent'
+
+      window.setTimeout(() => {
+        submit.disabled = false
+        submit.textContent = original
+
+        // Bootstrap's hide(), not a bare close(): close() leaves the scroll lock
+        // (html.dialog-open) behind and the page cannot be scrolled afterwards.
+        const dialog = form.closest('dialog.dialog')
+        if (dialog) Dialog.getOrCreateInstance(dialog).hide()
+
+        // The validation demo keeps its values, so the success styling stays visible.
+        if (form.dataset.bsValidate !== 'valid') form.reset()
+      }, 2000)
+    })
   })
 }
 
@@ -161,7 +219,57 @@ const initDrawerAutoClose = () => {
 
   drawer.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]')
-    if (link) drawer.close()
+    // hide(), not close(), so that Bootstrap also releases the scroll lock
+    if (link) Drawer.getOrCreateInstance(drawer).hide()
+  })
+}
+
+/* ---------------------------------------------------------------
+   Comboboxes and date pickers inside a dialog or drawer
+
+   Calendar: Bootstrap adds it to <body>. That is behind an open modal
+   <dialog> and inert, so it can be neither seen nor used. Move it into
+   the dialog and open it as a popover, above the dialog.
+
+   Escape: closes the open list or calendar first, not the whole dialog.
+   --------------------------------------------------------------- */
+
+const initDialogPickers = () => {
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.addEventListener('shown.bs.datepicker', (e) => {
+      const input = e.target
+      if (!input.nextElementSibling?.matches('[data-vc="calendar"]')) {
+        const calendar = [...document.querySelectorAll('body > [data-vc="calendar"]')].at(-1)
+        if (!calendar) return
+        calendar.popover = 'manual'
+        input.after(calendar)
+      }
+      const calendar = input.nextElementSibling
+      calendar.togglePopover(false)
+      calendar.togglePopover(true)
+
+      // No room below the field: open above it, or as low as the screen allows.
+      // The wait lets the calendar script set its own place first.
+      setTimeout(() => {
+        const over = calendar.getBoundingClientRect().bottom - window.innerHeight
+        if (over <= 0) return
+        const flip = input.offsetHeight + calendar.offsetHeight
+        const roomAbove = input.getBoundingClientRect().top > calendar.offsetHeight
+        calendar.style.top = `${parseFloat(calendar.style.top) - (roomAbove ? flip : over)}px`
+      }, 30)
+    })
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return
+
+      const combobox = [...dialog.querySelectorAll('[data-bs-toggle="combobox"]')]
+        .find((el) => el.nextElementSibling?.classList.contains('show'))
+      const calendar = dialog.querySelector('[data-vc="calendar"]:not([data-vc-calendar-hidden])')
+
+      // The calendar closes itself on Escape; the dialog only has to stay open.
+      if (combobox || calendar) e.preventDefault()
+      if (combobox) Combobox.getOrCreateInstance(combobox).hide()
+    })
   })
 }
 
@@ -180,8 +288,11 @@ const init = () => {
   initColorMode()
   initStickyHeader()
   initPricingToggle()
-  initSignupForm()
+  initComboboxSearch()
+  initIntegrations()
+  initForms()
   initDrawerAutoClose()
+  initDialogPickers()
   initTooltips()
   initPopovers()
   initToastDemo()

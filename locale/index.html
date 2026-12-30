@@ -35,12 +35,12 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
               </button>
               <div class="menu">
-                <a class="menu-item" href="#results">Coffee &amp; bakeries</a>
-                <a class="menu-item" href="#results">Restaurants</a>
-                <a class="menu-item" href="#results">Bars</a>
-                <a class="menu-item" href="#results">Shops</a>
+                <a class="menu-item" href="?category=coffee#results" data-show="coffee">Coffee &amp; bakeries</a>
+                <a class="menu-item" href="?category=restaurants#results" data-show="restaurants">Restaurants</a>
+                <a class="menu-item" href="?category=bars#results" data-show="bars">Bars</a>
+                <a class="menu-item" href="?category=shops#results" data-show="shops">Shops</a>
                 <hr class="menu-divider">
-                <a class="menu-item" href="#results">Services</a>
+                <a class="menu-item" href="?category=services#results" data-show="services">Services</a>
               </div>
             </li>
             <li class="nav-item"><a class="nav-link" href="listing.html">Example listing</a></li>
@@ -71,12 +71,12 @@
       <p class="fs-lg fg-2 mb-0">1,240 independent businesses, reviewed by people who actually live here.</p>
     </div>
 
-    <form class="search-bar" role="search" onsubmit="return false">
+    <form class="search-bar" id="placeSearch" role="search">
       <div class="form-control form-adorn">
         <div class="form-adorn-icon">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4" stroke-linecap="round"/></svg>
         </div>
-        <input type="search" class="form-ghost" placeholder="Coffee, bike repair, ramen…" aria-label="What are you looking for">
+        <input type="search" class="form-ghost" name="what" placeholder="Coffee, bike repair, ramen…" aria-label="What are you looking for">
       </div>
 
       <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-name="area" data-bs-placeholder="Any area">
@@ -106,7 +106,7 @@
       <button class="btn-solid theme-primary btn-lg" type="submit">Search</button>
     </form>
 
-    <div class="d-flex flex-wrap justify-content-center gap-3 mt-5">
+    <div id="popular" class="d-flex flex-wrap justify-content-center gap-3 mt-5">
       <span class="fs-sm fg-3 me-1">Popular:</span>
       <a class="chip" href="#results">specialty coffee</a>
       <a class="chip" href="#results">natural wine</a>
@@ -121,7 +121,7 @@
   <div class="container">
 
     <!-- Category nav that collapses overflow into a menu -->
-    <div class="nav-overflow mb-6" data-bs-toggle="nav-overflow">
+    <div class="nav-overflow mb-6" id="categories" data-bs-toggle="nav-overflow">
       <ul class="nav nav-pills">
       <li class="nav-item"><a class="nav-link active" aria-current="page" href="#results">All</a></li>
       <li class="nav-item"><a class="nav-link" href="#results">Coffee</a></li>
@@ -164,14 +164,16 @@
           <button class="btn-text btn-sm" type="button">Clear all</button>
         </div>
 
-        <div class="row g-5">
+        <p class="fg-2 mb-5" id="placesFound" role="status"></p>
 
-          <div class="md:col-6">
+        <div class="row g-5" id="places">
+
+          <div class="md:col-6" data-category="coffee" data-area="patershol">
             <article class="listing surface lift">
               <div class="listing-media">
                 <span class="badge theme-primary listing-flag">Editor's pick</span>
-                <button class="btn-icon btn-sm listing-save" type="button" aria-label="Save Mokka Bar"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                <div class="ph ph-16x9">Mokka Bar</div>
+                <button class="btn-icon btn-sm listing-save" type="button" aria-pressed="false" aria-label="Save Mokka Bar"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                <div class="ph ph-16x9"><img src="img/mokka-bar.jpg" alt="Counter with an espresso machine, grinders and hanging bulbs at Mokka Bar" width="800" height="450" loading="lazy"></div>
               </div>
               <div class="listing-body">
                 <h3 class="listing-title"><a href="listing.html">Mokka Bar</a></h3>
@@ -188,11 +190,11 @@
             </article>
           </div>
 
-          <div class="md:col-6">
+          <div class="md:col-6" data-category="restaurants" data-area="centrum">
             <article class="listing surface lift">
               <div class="listing-media">
-                <button class="btn-icon btn-sm listing-save" type="button" aria-label="Save De Vier Tafels"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                <div class="ph ph-16x9">De Vier Tafels</div>
+                <button class="btn-icon btn-sm listing-save" type="button" aria-pressed="false" aria-label="Save De Vier Tafels"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                <div class="ph ph-16x9"><img src="img/de-vier-tafels.jpg" alt="Two wooden tables along a bench with cushions at De Vier Tafels" width="800" height="450" loading="lazy"></div>
               </div>
               <div class="listing-body">
                 <h3 class="listing-title"><a href="listing.html">De Vier Tafels</a></h3>
@@ -209,12 +211,12 @@
             </article>
           </div>
 
-          <div class="md:col-6">
+          <div class="md:col-6" data-category="services" data-kind="bike repair" data-area="dampoort">
             <article class="listing surface lift">
               <div class="listing-media">
                 <span class="badge badge-subtle theme-success listing-flag">New</span>
-                <button class="btn-icon btn-sm listing-save" type="button" aria-label="Save Wielen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                <div class="ph ph-16x9">Wielen</div>
+                <button class="btn-icon btn-sm listing-save" type="button" aria-pressed="false" aria-label="Save Wielen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                <div class="ph ph-16x9"><img src="img/wielen.jpg" alt="White city bike with a leather saddle against a pale wall" width="800" height="450" loading="lazy"></div>
               </div>
               <div class="listing-body">
                 <h3 class="listing-title"><a href="listing.html">Wielen Bike Repair</a></h3>
@@ -231,11 +233,11 @@
             </article>
           </div>
 
-          <div class="md:col-6">
+          <div class="md:col-6" data-category="shops" data-kind="bookshops" data-area="centrum">
             <article class="listing surface lift">
               <div class="listing-media">
-                <button class="btn-icon btn-sm listing-save" type="button" aria-label="Save Papier"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-                <div class="ph ph-16x9">Papier</div>
+                <button class="btn-icon btn-sm listing-save" type="button" aria-pressed="false" aria-label="Save Papier"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+                <div class="ph ph-16x9"><img src="img/papier.jpg" alt="Tall wooden shelves full of books at Papier Bookshop" width="800" height="450" loading="lazy"></div>
               </div>
               <div class="listing-body">
                 <h3 class="listing-title"><a href="listing.html">Papier Bookshop</a></h3>
@@ -298,7 +300,7 @@
     <div class="row g-5">
       <div class="md:col-4">
         <article class="surface lift h-100 overflow-hidden">
-          <div class="ph ph-16x9">Coffee</div>
+          <div class="ph ph-16x9"><img src="img/guide-coffee.jpg" alt="Three hands holding cups of coffee over a table" width="800" height="450" loading="lazy"></div>
           <div class="surface-pad">
             <span class="chip mb-4">12 places</span>
             <h3 class="fs-lg fw-semibold mb-3">The specialty coffee crawl</h3>
@@ -308,7 +310,7 @@
       </div>
       <div class="md:col-4">
         <article class="surface lift h-100 overflow-hidden">
-          <div class="ph ph-16x9">Late</div>
+          <div class="ph ph-16x9"><img src="img/guide-late.jpg" alt="Bar with glowing bulbs and rows of bottles at night" width="800" height="450" loading="lazy"></div>
           <div class="surface-pad">
             <span class="chip mb-4">18 places</span>
             <h3 class="fs-lg fw-semibold mb-3">Open after midnight</h3>
@@ -318,7 +320,7 @@
       </div>
       <div class="md:col-4">
         <article class="surface lift h-100 overflow-hidden">
-          <div class="ph ph-16x9">Rain</div>
+          <div class="ph ph-16x9"><img src="img/guide-rain.jpg" alt="French press and cups on a table beside a rainy window" width="800" height="450" loading="lazy"></div>
           <div class="surface-pad">
             <span class="chip mb-4">9 places</span>
             <h3 class="fs-lg fw-semibold mb-3">Somewhere to sit out the rain</h3>

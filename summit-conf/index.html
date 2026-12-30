@@ -195,7 +195,7 @@
             <ul class="vstack gap-3 fs-sm list-unstyled mb-6">
               <li>All three days</li><li>Both tracks</li><li>Lunch and the party</li>
             </ul>
-            <button class="btn-outline theme-secondary w-100 mt-auto" type="button" data-bs-toggle="dialog" data-bs-target="#checkoutDialog">Select</button>
+            <button class="btn-outline theme-secondary w-100 mt-auto" type="button" data-ticket="community" data-bs-toggle="dialog" data-bs-target="#checkoutDialog">Select</button>
           </div>
         </div>
         <div class="md:col-4">
@@ -209,7 +209,7 @@
             <ul class="vstack gap-3 fs-sm list-unstyled mb-6">
               <li>Everything in Community</li><li>Talk recordings</li><li>Invoice on request</li><li>Free transfer to a colleague</li>
             </ul>
-            <button class="btn-solid theme-primary w-100 mt-auto" type="button" data-bs-toggle="dialog" data-bs-target="#checkoutDialog">Select</button>
+            <button class="btn-solid theme-primary w-100 mt-auto" type="button" data-ticket="standard" data-bs-toggle="dialog" data-bs-target="#checkoutDialog">Select</button>
           </div>
         </div>
         <div class="md:col-4">
@@ -220,7 +220,7 @@
             <ul class="vstack gap-3 fs-sm list-unstyled mb-6">
               <li>Everything in Standard</li><li>One Friday workshop</li><li>Capped at 25 people</li>
             </ul>
-            <button class="btn-outline theme-secondary w-100 mt-auto" type="button" data-bs-toggle="dialog" data-bs-target="#checkoutDialog">Select</button>
+            <button class="btn-outline theme-secondary w-100 mt-auto" type="button" data-ticket="workshop" data-bs-toggle="dialog" data-bs-target="#checkoutDialog">Select</button>
           </div>
         </div>
       </div>
@@ -327,13 +327,13 @@
     </div>
     <div class="md:col-6">
       <label class="form-label">Ticket type</label>
-      <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-name="ticket" data-bs-placeholder="Standard — £495">
+      <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-name="ticket" data-bs-placeholder="Choose a ticket">
         <span class="combobox-value">Standard — £495</span>
         <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
       </button>
       <div class="menu">
         <button class="menu-item" type="button" data-bs-value="community">Community — £145</button>
-        <button class="menu-item" type="button" data-bs-value="standard">Standard — £495</button>
+        <button class="menu-item selected" type="button" data-bs-value="standard" aria-selected="true">Standard — £495</button>
         <button class="menu-item" type="button" data-bs-value="workshop">Workshop — £790</button>
       </div>
     </div>
@@ -366,7 +366,7 @@
   </form>
   <div class="dialog-footer">
     <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
-    <button type="submit" form="ticketForm" class="btn-solid theme-primary" data-done-text="Booked ✓">Continue to payment</button>
+    <button type="submit" form="ticketForm" class="btn-solid theme-primary" data-done-text="Demo: nothing was sent">Continue to payment</button>
   </div>
 </dialog>
 

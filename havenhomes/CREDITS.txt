@@ -1,15 +1,36 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/hero-cottage.jpg
+  https://images.unsplash.com/photo-1766776668477-517ce17fb504
 
-hero-cottage.jpg
-  Stone Cottage. Original Minneapolis Institute
-  CC0 1.0
-  https://www.rawpixel.com/image/7654762/image-vintage-art-public-domain
+img/canal-view.jpg
+  https://images.unsplash.com/photo-1550516444-aaf819235457
+
+img/fold-barn.jpg
+  https://images.unsplash.com/photo-1783628417381-f6be9614f208
+
+img/hollins-end.jpg
+  https://images.unsplash.com/photo-1557311911-da0e562bc030
+
+img/mill-house.jpg
+  https://images.unsplash.com/photo-1688396538097-af54bb314ab6
+
+img/mill-house-garden.jpg
+  https://images.unsplash.com/photo-1510736404329-281ed6760bba
+
+img/mill-house-kitchen.jpg
+  https://images.unsplash.com/photo-1601760562234-9814eea6663a
+
+img/mill-house-large.jpg
+  https://images.unsplash.com/photo-1688396538097-af54bb314ab6
+
+img/stubbing-holme.jpg
+  https://images.unsplash.com/photo-1504363014482-e47ef8dfa815
+
+img/weavers-row.jpg
+  https://images.unsplash.com/photo-1530088789767-c32d73503c46

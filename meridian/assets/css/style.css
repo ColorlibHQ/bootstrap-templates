@@ -24,9 +24,12 @@
 .service-title { font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
 .service-title a { color: inherit; text-decoration: none; }
 .service-title a:hover { text-decoration: underline; }
+.service-link { font-size: 0.875rem; font-weight: 600; align-self: flex-start; margin-top: auto; padding-top: 1rem; }
 
 /* Doctors */
 .doctor-photo { border-radius: var(--bs-radius-6); overflow: hidden; margin-bottom: 1rem; }
+/* Initials until you add a photo: put an <img> in place of the letters. */
+.doctor-photo .ph { color: var(--bs-primary-fg); font-size: 3.5rem; }
 
 /* Booking card */
 .booking {
@@ -37,8 +40,16 @@
   padding: 1.75rem;
 }
 
+/* A link to the form, or the first wrong field, stops below the fixed header. */
+#booking { scroll-margin-top: 5rem; }
+[data-demo-form] :is(.form-control, .form-ghost, .check, .btn-check > input) { scroll-margin-top: 7rem; }
+
 /* Slot picker */
 .slots { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+[data-saturday-note]:not(:empty) { margin-top: 0.5rem; }
+.slots:has(:user-invalid) ~ .invalid-feedback { display: block; }
+.slots ~ .invalid-feedback,
+.combobox-toggle ~ .invalid-feedback { margin-top: 0.5rem; }
 
 /* Hours */
 .hours-row { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.375rem; font-size: 0.875rem; }
@@ -47,3 +58,22 @@
 /* Insurance strip */
 .insurers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 2.5rem; }
 .insurer { font-weight: 650; font-size: 1rem; color: var(--bs-fg-3); letter-spacing: -0.01em; }
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}
+
+/* A date picker inside a dialog or drawer opens as a popover (see base.js):
+   take away the centring that browsers give popovers. */
+dialog [data-vc="calendar"] {
+  inset: auto;
+  margin: 0;
+}

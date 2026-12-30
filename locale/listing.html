@@ -35,12 +35,12 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
               </button>
               <div class="menu">
-                <a class="menu-item" href="index.html#results">Coffee &amp; bakeries</a>
-                <a class="menu-item" href="index.html#results">Restaurants</a>
-                <a class="menu-item" href="index.html#results">Bars</a>
-                <a class="menu-item" href="index.html#results">Shops</a>
+                <a class="menu-item" href="index.html?category=coffee#results">Coffee &amp; bakeries</a>
+                <a class="menu-item" href="index.html?category=restaurants#results">Restaurants</a>
+                <a class="menu-item" href="index.html?category=bars#results">Bars</a>
+                <a class="menu-item" href="index.html?category=shops#results">Shops</a>
                 <hr class="menu-divider">
-                <a class="menu-item" href="index.html#results">Services</a>
+                <a class="menu-item" href="index.html?category=services#results">Services</a>
               </div>
             </li>
             <li class="nav-item"><a class="nav-link" href="listing.html">Example listing</a></li>
@@ -75,7 +75,7 @@
       </ol>
     </nav>
 
-    <div class="ph ph-16x9 detail-hero fs-2xl mb-7" style="max-height:380px">Mokka Bar</div>
+    <div class="ph ph-16x9 detail-hero mb-7" style="width:100%;max-height:380px"><img src="img/mokka-bar-large.jpg" alt="Counter with an espresso machine, grinders and hanging bulbs at Mokka Bar" width="1600" height="900"></div>
 
     <div class="row g-7">
       <div class="lg:col-8">
@@ -93,8 +93,8 @@
             </div>
           </div>
           <div class="d-flex gap-3">
-            <button class="btn-icon" type="button" aria-label="Save this place"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-            <button class="btn-icon" type="button" data-bs-toggle="tooltip" data-bs-title="Copy link" aria-label="Share"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="m10.4 4.4-4.8 2.7m0 1.8 4.8 2.7"/></svg></button>
+            <button class="btn-icon" type="button" data-save="Mokka Bar" aria-pressed="false" aria-label="Save Mokka Bar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+            <button class="btn-icon" type="button" id="copyLink" data-bs-toggle="tooltip" data-bs-title="Copy link" aria-label="Copy link"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="m10.4 4.4-4.8 2.7m0 1.8 4.8 2.7"/></svg></button>
           </div>
         </div>
 
@@ -133,12 +133,12 @@
           </div>
           <div class="tab-pane fade" id="phts" role="tabpanel" aria-labelledby="ph-tab" tabindex="0">
             <div class="row g-4" style="max-width:44rem">
-              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5">Bar</div></div>
-              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5">Roaster</div></div>
-              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5">Filter</div></div>
-              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5">Terrace</div></div>
-              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5">Beans</div></div>
-              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5">Street</div></div>
+              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5"><img src="img/mokka-espresso.jpg" alt="Portafilter and a cup of latte on a wooden board" width="500" height="500" loading="lazy"></div></div>
+              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5"><img src="img/mokka-roaster.jpg" alt="Neon sign that says Now roasting above the grinder" width="500" height="500" loading="lazy"></div></div>
+              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5"><img src="img/mokka-filter.jpg" alt="Water poured from a kettle into a filter coffee maker" width="500" height="500" loading="lazy"></div></div>
+              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5"><img src="img/mokka-terrace.jpg" alt="Wooden table with chairs and a bench on the sunny terrace" width="500" height="500" loading="lazy"></div></div>
+              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5"><img src="img/mokka-beans.jpg" alt="Roasted coffee beans" width="500" height="500" loading="lazy"></div></div>
+              <div class="col-6 md:col-4"><div class="ph ph-1x1 rounded-5"><img src="img/mokka-street.jpg" alt="Narrow cobbled street leading to the cafe" width="500" height="500" loading="lazy"></div></div>
             </div>
           </div>
         </div>
@@ -187,7 +187,7 @@
               <textarea class="form-control" id="rvText" rows="3" required></textarea>
               <div class="invalid-feedback">Tell people what it&#8217;s like.</div>
             </div>
-            <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Review posted &#10003;">Post review</button>
+            <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Demo: nothing was sent">Post review</button>
           </form>
         </div>
       </aside>
@@ -196,9 +196,9 @@
     <section class="mt-12">
       <h2 class="fs-2xl fw-bold mb-6">Nearby</h2>
       <div class="row g-5">
-        <div class="md:col-4"><article class="listing surface lift"><div class="listing-media"><div class="ph ph-16x9">Papier</div></div><div class="listing-body"><h3 class="listing-title"><a href="listing.html">Papier Bookshop</a></h3><div class="listing-meta"><span class="rating"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg>4.7</span><span aria-hidden="true">&#183;</span><span>250 m</span></div></div></article></div>
-        <div class="md:col-4"><article class="listing surface lift"><div class="listing-media"><div class="ph ph-16x9">Wielen</div></div><div class="listing-body"><h3 class="listing-title"><a href="listing.html">Wielen Bike Repair</a></h3><div class="listing-meta"><span class="rating"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg>4.9</span><span aria-hidden="true">&#183;</span><span>600 m</span></div></div></article></div>
-        <div class="md:col-4"><article class="listing surface lift"><div class="listing-media"><div class="ph ph-16x9">De Vier Tafels</div></div><div class="listing-body"><h3 class="listing-title"><a href="listing.html">De Vier Tafels</a></h3><div class="listing-meta"><span class="rating"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg>4.6</span><span aria-hidden="true">&#183;</span><span>800 m</span></div></div></article></div>
+        <div class="md:col-4"><article class="listing surface lift"><div class="listing-media"><div class="ph ph-16x9"><img src="img/papier.jpg" alt="Tall wooden shelves full of books at Papier Bookshop" width="800" height="450" loading="lazy"></div></div><div class="listing-body"><h3 class="listing-title"><a href="listing.html">Papier Bookshop</a></h3><div class="listing-meta"><span class="rating"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg>4.7</span><span aria-hidden="true">&#183;</span><span>250 m</span></div></div></article></div>
+        <div class="md:col-4"><article class="listing surface lift"><div class="listing-media"><div class="ph ph-16x9"><img src="img/wielen.jpg" alt="White city bike with a leather saddle against a pale wall" width="800" height="450" loading="lazy"></div></div><div class="listing-body"><h3 class="listing-title"><a href="listing.html">Wielen Bike Repair</a></h3><div class="listing-meta"><span class="rating"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg>4.9</span><span aria-hidden="true">&#183;</span><span>600 m</span></div></div></article></div>
+        <div class="md:col-4"><article class="listing surface lift"><div class="listing-media"><div class="ph ph-16x9"><img src="img/de-vier-tafels.jpg" alt="Two wooden tables along a bench with cushions at De Vier Tafels" width="800" height="450" loading="lazy"></div></div><div class="listing-body"><h3 class="listing-title"><a href="listing.html">De Vier Tafels</a></h3><div class="listing-meta"><span class="rating"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg>4.6</span><span aria-hidden="true">&#183;</span><span>800 m</span></div></div></article></div>
       </div>
     </section>
 

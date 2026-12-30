@@ -42,17 +42,25 @@
         <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.5 3v10"/></svg>
       </button>
 
-      <div class="form-control form-adorn search-field d-none md:d-flex">
+      <form class="form-control form-adorn search-field d-none md:d-flex" role="search" action="pipeline.html" data-site-search>
         <div class="form-adorn-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg></div>
-        <input type="search" class="form-ghost" placeholder="Search deals, companies, people…" aria-label="Search">
-      </div>
+        <input type="search" class="form-ghost" name="q" placeholder="Search deals, companies, people…" aria-label="Search">
+      </form>
 
       <div class="d-flex align-items-center gap-3 ms-auto">
         <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
   <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1m11-4-1 1M5 11l-1 1m0-8 1 1m6 6 1 1"/></svg>
   <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
 </button>
-        <button class="btn-icon" type="button" aria-label="Notifications"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.5a4 4 0 0 1 8 0c0 3 1 4 1 4H3s1-1 1-4Z"/><path d="M6.5 13a1.6 1.6 0 0 0 3 0"/></svg></button>
+        <button class="btn-icon" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.5a4 4 0 0 1 8 0c0 3 1 4 1 4H3s1-1 1-4Z"/><path d="M6.5 13a1.6 1.6 0 0 0 3 0"/></svg></button>
+        <div class="menu notes">
+          <p class="menu-header">Notifications</p>
+          <a class="menu-item" href="pipeline.html?q=Ashgrove"><span><strong>Ashgrove Schools has stalled</strong><small>17 days in Lead, 14 expected</small></span></a>
+          <a class="menu-item" href="reports.html"><span><strong>Your weekly forecast is ready</strong><small>£247k weighted, £595k open</small></span></a>
+          <a class="menu-item" href="index.html"><span><strong>Discovery call tomorrow, 10:00am</strong><small>Fenwick Partners</small></span></a>
+          <hr class="menu-divider">
+          <a class="menu-item" href="settings.html">Notification settings</a>
+        </div>
         <button class="btn-icon p-0" type="button" data-bs-toggle="menu" aria-expanded="false" aria-label="Account menu">
           <span class="avatar avatar-sm"><span class="avatar-initials">DA</span></span>
         </button>
@@ -69,9 +77,9 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Overview</h1>
-          <p class="page-sub mb-0">Your pipeline at a glance, Monday 28 July.</p>
+          <p class="page-sub mb-0">Your pipeline at a glance, this week.</p>
         </div>
-        <div class="page-actions"><button class="btn-solid theme-primary" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg> New deal</button></div>
+        <div class="page-actions"><a class="btn-solid theme-primary" href="pipeline.html#newDeal"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg> New deal</a></div>
       </div>
 
       <div class="kpi-row">
@@ -138,7 +146,7 @@
         <div class="funnel-row">
           <p class="funnel-label mb-0">Proposal<span class="fg-3"> · 3</span></p>
           <div class="funnel-track"><div class="funnel-bar" style="--w:72%"></div></div>
-          <p class="funnel-value mb-0">£124k</p>
+          <p class="funnel-value mb-0">£125k</p>
           <p class="funnel-prob mb-0 fg-3">50%</p>
         </div>
         <div class="funnel-row">
@@ -168,7 +176,7 @@
         <li class="act">
           <span class="act-icon act-call" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3.5c0-.6.4-1 1-1h1.6c.4 0 .8.3.9.7l.6 2c.1.4 0 .8-.4 1l-1 .7a8 8 0 0 0 3.4 3.4l.7-1c.2-.3.6-.5 1-.4l2 .6c.4.1.7.5.7.9V12c0 .6-.4 1-1 1A10 10 0 0 1 3 3.5Z"/></svg></span>
           <div>
-            <p class="act-head mb-1"><strong>Rae Whitcombe</strong> <span class="fg-3">· Kettle & Co</span></p>
+            <p class="act-head mb-1"><strong>Imogen Pryce</strong> <span class="fg-3">· Kettle & Co</span></p>
             <p class="act-text mb-1">Walked through the proposal. Wants the annual option costed before Thursday.</p>
             <p class="act-when mb-0">12 minutes ago</p>
           </div>
@@ -192,7 +200,7 @@
         <li class="act">
           <span class="act-icon act-note" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2.5h7L13 5.5v8H3z"/><path d="M5.5 8h5M5.5 10.5h3"/></svg></span>
           <div>
-            <p class="act-head mb-1"><strong>Josephine Marr</strong> <span class="fg-3">· Brightsea Marine</span></p>
+            <p class="act-head mb-1"><strong>Callum Strand</strong> <span class="fg-3">· Brightsea Marine</span></p>
             <p class="act-text mb-1">Budget confirmed but the decision slips to next quarter.</p>
             <p class="act-when mb-0">Yesterday</p>
           </div>
@@ -212,7 +220,7 @@
         <section class="card">
           <header class="card-head">
             <div><h2 class="card-title">Today and next</h2><p class="card-sub mb-0"><span data-task-open>0</span> still open</p></div>
-            <button class="btn-outline theme-secondary btn-sm" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg> Task</button>
+            <button class="btn-outline theme-secondary btn-sm" type="button" data-bs-toggle="dialog" data-bs-target="#newTask"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg> Task</button>
           </header>
           <div class="card-body">
             <ul class="task-list" data-tasks>
@@ -244,6 +252,44 @@
     </main>
   </div>
 </div>
+
+<dialog class="dialog dialog-scrollable" id="newTask" aria-labelledby="newTaskLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="newTaskLabel">New task</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body" id="newTaskForm" autocomplete="off" data-bs-validate novalidate>
+    <div class="row g-4">
+      <div class="col-12">
+        <label class="form-label" for="ntText">Task</label>
+        <input class="form-control" type="text" id="ntText" name="text" maxlength="80" pattern=".*\S.*" required>
+        <div class="invalid-feedback">Say what has to be done.</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="ntWhen">When</label>
+        <select class="form-control form-control-caret" id="ntWhen" name="when">
+          <option>Today</option>
+          <option>Tomorrow</option>
+          <option>This week</option>
+          <option>Next week</option>
+        </select>
+      </div>
+    </div>
+    <p class="fg-3 fs-sm mt-4 mb-0">Sample data: what you add is gone after a reload.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary" form="newTaskForm">Add task</button>
+  </div>
+</dialog>
+
+<!-- One task. The script fills it in when a task is added. -->
+<template id="taskRow">
+  <li class="task">
+    <input type="checkbox" class="check">
+    <label><span class="task-text text-break" data-f="text"></span><span class="task-when" data-f="when"></span></label>
+  </li>
+</template>
 
 <dialog class="drawer drawer-start" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
   <div class="drawer-header">

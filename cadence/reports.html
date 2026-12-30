@@ -42,17 +42,25 @@
         <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.5 3v10"/></svg>
       </button>
 
-      <div class="form-control form-adorn search-field d-none md:d-flex">
+      <form class="form-control form-adorn search-field d-none md:d-flex" role="search" action="pipeline.html" data-site-search>
         <div class="form-adorn-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg></div>
-        <input type="search" class="form-ghost" placeholder="Search deals, companies, people…" aria-label="Search">
-      </div>
+        <input type="search" class="form-ghost" name="q" placeholder="Search deals, companies, people…" aria-label="Search">
+      </form>
 
       <div class="d-flex align-items-center gap-3 ms-auto">
         <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
   <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1m11-4-1 1M5 11l-1 1m0-8 1 1m6 6 1 1"/></svg>
   <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
 </button>
-        <button class="btn-icon" type="button" aria-label="Notifications"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.5a4 4 0 0 1 8 0c0 3 1 4 1 4H3s1-1 1-4Z"/><path d="M6.5 13a1.6 1.6 0 0 0 3 0"/></svg></button>
+        <button class="btn-icon" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.5a4 4 0 0 1 8 0c0 3 1 4 1 4H3s1-1 1-4Z"/><path d="M6.5 13a1.6 1.6 0 0 0 3 0"/></svg></button>
+        <div class="menu notes">
+          <p class="menu-header">Notifications</p>
+          <a class="menu-item" href="pipeline.html?q=Ashgrove"><span><strong>Ashgrove Schools has stalled</strong><small>17 days in Lead, 14 expected</small></span></a>
+          <a class="menu-item" href="reports.html"><span><strong>Your weekly forecast is ready</strong><small>£247k weighted, £595k open</small></span></a>
+          <a class="menu-item" href="index.html"><span><strong>Discovery call tomorrow, 10:00am</strong><small>Fenwick Partners</small></span></a>
+          <hr class="menu-divider">
+          <a class="menu-item" href="settings.html">Notification settings</a>
+        </div>
         <button class="btn-icon p-0" type="button" data-bs-toggle="menu" aria-expanded="false" aria-label="Account menu">
           <span class="avatar avatar-sm"><span class="avatar-initials">DA</span></span>
         </button>
@@ -87,7 +95,7 @@
       </article>
       <article class="kpi">
         <p class="kpi-label mb-1">Deals stalled</p>
-        <p class="kpi-figure mb-1">3</p>
+        <p class="kpi-figure mb-1">4</p>
         <p class="kpi-delta mb-0 is-down"><span aria-hidden="true">▼</span> 1 <span class="fg-3">past expected stage age</span></p>
       </article>
       <article class="kpi">
@@ -156,7 +164,7 @@
         <div class="funnel-row">
           <p class="funnel-label mb-0">Proposal<span class="fg-3"> · 3</span></p>
           <div class="funnel-track"><div class="funnel-bar" style="--w:72%"></div></div>
-          <p class="funnel-value mb-0">£124k</p>
+          <p class="funnel-value mb-0">£125k</p>
           <p class="funnel-prob mb-0 fg-3">50%</p>
         </div>
         <div class="funnel-row">

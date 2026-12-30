@@ -11,6 +11,9 @@ const gbp = (n, dp = 0) => {
   return `${n < 0 ? '−' : ''}£${abs.toLocaleString('en-GB', { maximumFractionDigits: dp })}`
 }
 
+// Whole pounds, for the bridge: rounded thousands do not add up on screen.
+const gbpFull = (n) => `${n < 0 ? '−' : ''}£${Math.round(Math.abs(n)).toLocaleString('en-GB')}`
+
 const pct = (n, dp = 1) => `${n >= 0 ? '' : '−'}${Math.abs(n).toFixed(dp)}%`
 
 /* The date range, doing what it says.
@@ -107,10 +110,10 @@ const initRange = () => {
         const key = row.dataset.wf
         const out = row.querySelector('[data-v]')
         const bar = row.querySelector('.wf-bar i')
-        if (key === 'opening') { out.textContent = gbp(opening); return }
-        if (key === 'closing') { out.textContent = gbp(closing); return }
+        if (key === 'opening') { out.textContent = gbpFull(opening); return }
+        if (key === 'closing') { out.textContent = gbpFull(closing); return }
         const v = moved[key]
-        out.textContent = `${v >= 0 ? '+' : '−'}${gbp(Math.abs(v))}`
+        out.textContent = `${v >= 0 ? '+' : '−'}${gbpFull(Math.abs(v))}`
         if (bar) bar.style.setProperty('--w', `${(Math.abs(v) / peak) * 100}%`)
       })
     })
@@ -118,7 +121,7 @@ const initRange = () => {
     const reconciles = Math.round(opening + net) === Math.round(closing)
     document.querySelectorAll('[data-wf-check]').forEach((e) => {
       e.textContent = reconciles
-        ? `${gbp(opening)} + ${gbp(net)} net = ${gbp(closing)} — reconciles.`
+        ? `${gbpFull(opening)} + ${gbpFull(net)} net = ${gbpFull(closing)} — reconciles.`
         : 'These movements do not reconcile with the closing balance.'
       e.classList.toggle('is-bad', !reconciles)
     })
@@ -139,29 +142,97 @@ const initRange = () => {
   render(Number(active?.dataset.range ?? 30))
 }
 
-/* Type-to-filter over a table, matching the whole row. */
-const initFilter = () => {
-  const input = document.querySelector('[data-filter]')
-  if (!input) return
-  const table = document.querySelector(input.dataset.filter)
-  const count = document.querySelector('[data-filter-count]')
-  if (!table) return
+/* Customer search. The box in the header works on every page: on the customers
+ * page it filters the table as you type, everywhere else Enter opens that page
+ * with the same search (?q=…). The filter box above the table is the same
+ * search, so the two always show the same words.
+ *
+ * It matches the whole row. Every word has to occur, in any order.
+ */
 
+/* No capitals, accents or thousands commas: "1450" finds "£1,450". */
+const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/(\d),(?=\d{3})/g, '$1').replace(/&/g, ' and ')
+
+const initSearch = () => {
+  const form = document.querySelector('[data-site-search]')
+  const filter = document.querySelector('[data-filter]')
+  const table = filter && document.querySelector(filter.dataset.filter)
+  const note = document.querySelector('[data-find-note]')
+  if (!form || !table || !note) return
+
+  const fields = [form.elements.q, filter]
   const rows = [...table.querySelectorAll('tbody tr')]
-  input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase()
+  const count = document.querySelector('[data-filter-count]')
+  const exporter = document.querySelector('[data-export]')
+
+  const search = (typed) => {
+    fields.forEach((f) => { if (f.value !== typed) f.value = typed })
+    const words = plain(typed).split(/\s+/).filter(Boolean)
     let shown = 0
     rows.forEach((r) => {
-      const hit = !q || r.textContent.toLowerCase().includes(q)
+      const text = plain(r.textContent)
+      const hit = words.every((w) => text.includes(w))
       r.hidden = !hit
       if (hit) shown += 1
     })
     if (count) count.textContent = shown
+    if (exporter) exporter.disabled = !shown
+
+    note.hidden = !words.length
+    note.querySelector('[data-find-text]').textContent = !words.length ? '' : shown
+      ? `Found ${shown} of ${rows.length} customers for “${typed.trim()}”.`
+      : `No customer found for “${typed.trim()}”.`
+    if (!words.length && location.search) history.replaceState(null, '', location.pathname)
+  }
+
+  fields.forEach((f) => f.addEventListener('input', () => search(f.value)))
+  form.addEventListener('submit', (e) => e.preventDefault())
+  note.querySelector('[data-find-clear]').addEventListener('click', () => {
+    search('')
+    filter.focus()
+  })
+
+  search(new URLSearchParams(location.search).get('q') ?? '')
+  // After "Back" or a reload some browsers put the old words into the boxes again.
+  window.addEventListener('pageshow', () => search(filter.value))
+}
+
+/* CSV files, made in the browser. A cell that begins with = + - or @ gets an
+   apostrophe in front, because a spreadsheet would run it as a formula. */
+const csvCell = (text) => {
+  const cell = text.trim()
+  return `"${(/^[=+\-@]/.test(cell) ? `'${cell}` : cell).replaceAll('"', '""')}"`
+}
+
+const saveCsv = (name, rows) => {
+  const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n')
+  const link = document.createElement('a')
+  // The mark at the start tells Excel that the text is UTF-8.
+  link.href = URL.createObjectURL(new Blob([`\uFEFF${csv}\r\n`], { type: 'text/csv;charset=utf-8' }))
+  // sv-SE writes a date as 2026-12-31.
+  link.download = `${name}-${new Date().toLocaleDateString('sv-SE')}.csv`
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+}
+
+/* "Export CSV" on the customers page: the rows on show, so a search narrows the
+   file too. The money comes without £ and commas, ready for a sum. */
+const initExport = () => {
+  const table = document.getElementById('custTable')
+  const button = document.querySelector('[data-export]')
+  if (!table || !button) return
+
+  button.addEventListener('click', () => {
+    const rows = [...table.tBodies[0].rows].filter((r) => !r.hidden)
+      .map((r) => [...r.cells].map((c) => (c.dataset.cell === 'MRR' ? c.textContent.replace(/[£,]/g, '') : c.textContent)))
+    saveCsv('customers', [['Customer', 'Plan', 'MRR (GBP)', 'Months', 'Health', 'Status'], ...rows])
   })
 }
 
 onReady(() => {
   initBase()
   initRange()
-  initFilter()
+  initSearch()
+  initExport()
 })

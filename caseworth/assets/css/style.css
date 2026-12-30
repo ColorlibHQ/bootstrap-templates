@@ -184,3 +184,25 @@
 }
 
 .spec-row:last-child { border-bottom: 0; }
+
+/* Phone menu: .ms-auto pushes the list to the right in the desktop header.
+   Below the header's 1024px breakpoint the list sits in the drawer and starts at the left. */
+@container (width < 1024px) {
+  .drawer .navbar-nav { margin-inline-start: 0; }
+}
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}
+
+/* Wide tables scroll sideways only. Half a pixel of height too much made them
+   catch the finger, and the page did not move when a swipe began on a table. */
+.table-responsive { overflow-y: hidden; }

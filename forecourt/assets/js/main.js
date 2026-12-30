@@ -80,7 +80,96 @@ const initFinance = () => {
   apply()
 }
 
+/* "Search stock" filters the cards on this page by what they say: name, trim,
+   fuel, and the monthly figure as it stands after the finance sliders. */
+const initStockSearch = () => {
+  const form = document.getElementById('stockSearch')
+  const found = document.getElementById('stockFound')
+  const cars = [...document.querySelectorAll('#stockCars > *')]
+  if (!form || !found || !cars.length) return
+
+  const plain = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  const text = (car, selector) => plain(car.querySelector(selector).textContent)
+  const fuels = { ev: 'electric' }
+
+  const showAll = () => {
+    cars.forEach((car) => { car.hidden = false })
+    found.replaceChildren()
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const data = new FormData(form)
+    const words = plain(String(data.get('model') ?? '')).split(/\s+/).filter(Boolean)
+    const budget = Number(data.get('budget')) || Infinity
+    const fuel = String(data.get('fuel') ?? '')
+
+    let count = 0
+    for (const car of cars) {
+      const name = `${text(car, '.car-name')} ${text(car, '.car-trim')}`
+      const monthly = Number(text(car, '.car-pm').replace(/\D/g, ''))
+      const match = words.every((word) => name.includes(word))
+        && monthly <= budget
+        && text(car, '.car-cash').includes(fuels[fuel] ?? fuel)
+      car.hidden = !match
+      if (match) count += 1
+    }
+
+    if (count === cars.length) showAll()
+    else {
+      const all = Object.assign(document.createElement('button'), { type: 'button', className: 'btn-link', textContent: 'Show all' })
+      all.addEventListener('click', showAll)
+      found.replaceChildren(count ? `Showing ${count} of ${cars.length} cars on this page. ` : 'No car on this page matches. ', all)
+    }
+
+    document.getElementById('stock').scrollIntoView()
+  })
+}
+
+/* A typed date is read in the order the visitor's browser writes dates, which is
+   also what the calendar puts into the field: 30/12/2026 or 12/30/2026. */
+const readTypedDate = (text) => {
+  const numbers = (text.match(/\d+/g) ?? []).map(Number)
+  if (numbers.length !== 3) return null
+
+  const order = /^\s*\d{4}/.test(text)
+    ? ['year', 'month', 'day']
+    : new Intl.DateTimeFormat().formatToParts().map((part) => part.type)
+      .filter((type) => ['year', 'month', 'day'].includes(type))
+  const { year, month, day } = Object.fromEntries(order.map((type, i) => [type, numbers[i]]))
+
+  const date = new Date(year < 100 ? 2000 + year : year, month - 1, day)
+  return date.getMonth() === month - 1 && date.getDate() === day ? date : null
+}
+
+/* "Preferred day" for a viewing. The calendar offers no day before today, this
+   refuses one that was typed. An empty field is left to its required attribute. */
+const initViewingDay = () => {
+  const field = document.getElementById('bkDate')
+  const message = document.getElementById('bkDateMessage')
+  if (!field || !message) return
+  const pickDay = message.textContent
+
+  const check = (date) => {
+    let reason = ''
+    if (field.value.trim()) {
+      if (!date) reason = `Pick a day in the calendar, or write it like ${new Date().toLocaleDateString()}.`
+      else if (date < new Date().setHours(0, 0, 0, 0)) reason = 'This day has passed. Pick today or later.'
+    }
+    message.textContent = reason || pickDay
+    field.setCustomValidity(reason)
+    field.classList.toggle('is-invalid', Boolean(reason))
+  }
+
+  // Picking a day fires change.bs.datepicker with the date in it, typing a native change.
+  field.addEventListener('change.bs.datepicker', (e) => check(e.dates[0] && new Date(`${e.dates[0]}T00:00`)))
+  field.addEventListener('change', () => check(readTypedDate(field.value)))
+  field.form?.addEventListener('reset', () => setTimeout(check))
+}
+
 onReady(() => {
   initBase()
+  initStockSearch()
   initFinance()
+  initViewingDay()
 })

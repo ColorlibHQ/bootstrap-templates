@@ -1,15 +1,51 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/hero.jpg
+  https://images.unsplash.com/photo-1778272367526-42da6e0eca8f
 
-hero.jpg
-  Gravensteen, Ghent, Belgium
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=175771199
+img/de-vier-tafels.jpg
+  https://images.unsplash.com/photo-1569409611258-a386734494fd
+
+img/guide-coffee.jpg
+  https://images.unsplash.com/photo-1495474472287-4d71bcdd2085
+
+img/guide-late.jpg
+  https://images.unsplash.com/photo-1572116469696-31de0f17cc34
+
+img/guide-rain.jpg
+  https://images.unsplash.com/photo-1445116572660-236099ec97a0
+
+img/mokka-bar.jpg
+  https://images.unsplash.com/photo-1453614512568-c4024d13c247
+
+img/mokka-bar-large.jpg
+  https://images.unsplash.com/photo-1453614512568-c4024d13c247
+
+img/mokka-beans.jpg
+  https://images.unsplash.com/photo-1442550528053-c431ecb55509
+
+img/mokka-espresso.jpg
+  https://images.unsplash.com/photo-1497935586351-b67a49e012bf
+
+img/mokka-filter.jpg
+  https://images.unsplash.com/photo-1442512595331-e89e73853f31
+
+img/mokka-roaster.jpg
+  https://images.unsplash.com/photo-1570053814517-6e1728f0b6a9
+
+img/mokka-street.jpg
+  https://images.unsplash.com/photo-1575531961756-261c6efc147a
+
+img/mokka-terrace.jpg
+  https://images.unsplash.com/photo-1415383552502-d44cf10dfc7e
+
+img/papier.jpg
+  https://images.unsplash.com/photo-1481627834876-b7833e8f5570
+
+img/wielen.jpg
+  https://images.unsplash.com/photo-1571068316344-75bc76f77890

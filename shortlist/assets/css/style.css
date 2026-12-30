@@ -61,13 +61,14 @@
 @media (width >= 992px) { .board { grid-template-columns: 16rem minmax(0, 1fr); } }
 
 .rail {
-  position: sticky;
-  top: 5.5rem;
   padding: 1.25rem;
   border: 1px solid var(--sl-rule);
   border-radius: var(--bs-radius-5);
   background: var(--bs-bg-body);
 }
+
+/* Only beside the list: on phones a sticky rail would cover the jobs below it. */
+@media (width >= 992px) { .rail { position: sticky; top: 5.5rem; } }
 
 .rail-group + .rail-group { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--sl-rule); }
 .rail-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bs-fg-3); margin-bottom: 0.75rem; }
@@ -127,6 +128,21 @@
   font-weight: 700;
   color: var(--bs-fg-success);
 }
+
+/* Jobs kept with "Save for later" */
+.saved-jobs {
+  scroll-margin-top: 5.5rem;
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--bs-radius-4);
+  background: var(--bs-bg-2);
+}
+
+.saved-jobs .rail-label:focus { outline: none; }
+.saved-jobs li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.saved-jobs li + li { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--sl-rule); }
+.saved-jobs li > div { flex: 1 1 12rem; min-width: 0; }
 
 /* ---------------------------------------------------------------
    Categories, companies, CTA
@@ -190,3 +206,21 @@
 }
 
 .spec-row:last-child { border-bottom: 0; }
+
+/* Phone menu: .ms-auto pushes the list to the right in the desktop header.
+   Below the header's 1024px breakpoint the list sits in the drawer and starts at the left. */
+@container (width < 1024px) {
+  .drawer .navbar-nav { margin-inline-start: 0; }
+}
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}

@@ -2,6 +2,7 @@
  * Cadence — Bootstrap 6 CRM dashboard
  */
 
+import { Dialog } from 'bootstrap'
 import { initBase, onReady } from './base.js'
 
 const gbp = (n) => n.toLocaleString('en-GB', {
@@ -9,6 +10,62 @@ const gbp = (n) => n.toLocaleString('en-GB', {
 })
 
 const short = (n) => (n >= 1_000_000 ? `£${(n / 1_000_000).toFixed(2)}m` : `£${Math.round(n / 1000)}k`)
+
+/* A copy of a <template> with the given texts in its [data-f] places. */
+const fromTemplate = (id, texts) => {
+  const el = document.getElementById(id).content.firstElementChild.cloneNode(true)
+  el.querySelectorAll('[data-f]').forEach((n) => { n.textContent = texts[n.dataset.f] })
+  return el
+}
+
+/* Bootstrap ignores hide() while a dialog is still opening: then close it right after. */
+const closeDialog = (dialog) => {
+  const instance = Dialog.getOrCreateInstance(dialog)
+  instance.hide()
+  if (dialog.open && !dialog.classList.contains('hiding')) {
+    dialog.addEventListener('shown.bs.dialog', () => instance.hide(), { once: true })
+  }
+}
+
+/* The "New deal", "Task" and "Contact" dialogs. The form checks itself, hands its
+   values to the page and closes; `add` returns the element that gets the focus.
+   Nothing is stored: send the values to your server here. */
+const initAddForm = (id, add) => {
+  const dialog = document.getElementById(id)
+  const form = dialog?.querySelector('form')
+  if (!form) return
+
+  // The dialog takes a moment to close: a double click must not add the entry twice.
+  let sent = false
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    if (sent) return
+    if (!form.checkValidity()) {
+      form.querySelector(':invalid')?.focus()
+      return
+    }
+    sent = true
+    const texts = [...new FormData(form)].map(([k, v]) => [k, v.trim()])
+    const added = add(Object.fromEntries(texts))
+    dialog.addEventListener('hidden.bs.dialog', () => added.focus(), { once: true })
+    closeDialog(dialog)
+  })
+
+  // Sent or cancelled, the next one starts empty.
+  dialog.addEventListener('hidden.bs.dialog', () => {
+    form.reset()
+    sent = false
+  })
+
+  // The overview links to pipeline.html#newDeal.
+  if (location.hash === `#${id}`) {
+    history.replaceState(null, '', location.pathname + location.search)
+    // Closing the dialog gives the focus back to what had it before.
+    document.querySelector(`[data-bs-target="#${id}"]`)?.focus()
+    Dialog.getOrCreateInstance(dialog).show()
+  }
+}
 
 /* Sidebar rail. Remembered, because a collapsed sidebar that springs back open
    on every navigation is worse than one that never collapsed. */
@@ -22,11 +79,13 @@ const initRail = () => {
     btn.setAttribute('aria-pressed', String(on))
     btn.setAttribute('aria-label', on ? 'Expand sidebar' : 'Collapse sidebar')
   }
-  apply(localStorage.getItem('cadence-rail') === '1')
+  let railed = false
+  try { railed = localStorage.getItem('cadence-rail') === '1' } catch { /* storage blocked */ }
+  apply(railed)
 
   btn.addEventListener('click', () => {
     const on = !document.body.classList.contains('is-rail')
-    localStorage.setItem('cadence-rail', on ? '1' : '0')
+    try { localStorage.setItem('cadence-rail', on ? '1' : '0') } catch { /* storage blocked */ }
     apply(on)
   })
 }
@@ -158,28 +217,168 @@ const initBoard = () => {
     })
   })
 
+  initAddForm('newDeal', ({ company, contact, value, stage }) => {
+    const amount = gbp(Number(value))
+    const card = fromTemplate('dealCard', { company, amount, contact: contact || 'No contact yet' })
+    card.dataset.deal = `d${Date.now()}`
+    card.dataset.value = value
+    card.setAttribute('aria-label', `${company}, ${amount}`)
+    const [back, forward] = card.querySelectorAll('[data-move]')
+    back.setAttribute('aria-label', `Move ${company} back a stage`)
+    forward.setAttribute('aria-label', `Move ${company} forward a stage`)
+
+    board.querySelector(`[data-stage="${stage}"] [data-drop]`).prepend(card)
+    recalc()
+    clearSearch()
+    return card
+  })
+
   recalc()
 }
 
-/* Type-to-filter over a table. Matches the row's text, not one column, because
-   people search for whatever they remember. */
-const initFilter = () => {
-  const input = document.querySelector('[data-filter]')
-  if (!input) return
-  const table = document.querySelector(input.dataset.filter)
-  const count = document.querySelector('[data-filter-count]')
-  if (!table) return
+/* Search. The box in the header works on every page: on the board and in the
+ * contacts table it filters what is there as you type, everywhere else Enter
+ * opens the board with the same search (?q=…). The filter box above the contacts
+ * is the same search, so the two always show the same words.
+ *
+ * It matches the whole card or row, not one column, because people search for
+ * whatever they remember. Every word has to occur, in any order.
+ */
 
-  const rows = [...table.querySelectorAll('tbody tr')]
-  input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase()
-    let shown = 0
-    rows.forEach((r) => {
-      const hit = !q || r.textContent.toLowerCase().includes(q)
-      r.hidden = !hit
-      if (hit) shown += 1
+/* No capitals, accents or thousands commas: "21000" finds "£21,000". */
+const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/(\d),(?=\d{3})/g, '$1').replace(/&/g, ' and ')
+
+/* An owner is shown as initials; the full name is in the title. */
+const searchText = (el) => plain([el, ...el.querySelectorAll('[title]')]
+  .map((n) => n.title || n.textContent).join(' '))
+
+let clearSearch = () => {}
+
+const initSearch = () => {
+  const form = document.querySelector('[data-site-search]')
+  const note = document.querySelector('[data-find-note]')
+  if (!form || !note) return
+
+  const isBoard = Boolean(document.querySelector('[data-board]'))
+  const kind = isBoard ? 'deal' : 'contact'
+  const items = () => [...document.querySelectorAll(isBoard ? '[data-board] .deal' : '#contactTable tbody tr')]
+  const fields = [form.elements.q, document.querySelector('[data-filter]')].filter(Boolean)
+  const count = document.querySelector('[data-filter-count]')
+  const total = document.querySelector('[data-filter-total]')
+  const exporter = document.querySelector('[data-export]')
+  const toBoard = note.querySelector('[data-find-board]')
+
+  const run = (typed) => {
+    const words = plain(typed).split(/\s+/).filter(Boolean)
+    const all = items()
+    const hits = all.filter((el) => {
+      const text = words.length ? searchText(el) : ''
+      const hit = words.every((w) => text.includes(w))
+      el.hidden = !hit
+      return hit
     })
-    if (count) count.textContent = shown
+
+    if (count) count.textContent = hits.length
+    if (total) total.textContent = all.length
+    if (exporter) exporter.disabled = !hits.length
+
+    note.hidden = !words.length
+    note.querySelector('[data-find-text]').textContent = !words.length ? '' : hits.length
+      ? `Found ${hits.length} of ${all.length} ${kind}s for “${typed.trim()}”.${isBoard ? ' The figures still count every deal.' : ''}`
+      : `No ${kind} found for “${typed.trim()}”.`
+
+    if (toBoard) {
+      toBoard.hidden = hits.length > 0
+      toBoard.href = `pipeline.html?q=${encodeURIComponent(typed.trim())}`
+    }
+
+    // The board scrolls sideways, so the first hit can be outside of it.
+    if (isBoard && words.length) hits[0]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
+  const search = (typed) => {
+    fields.forEach((f) => { if (f.value !== typed) f.value = typed })
+    run(typed)
+  }
+
+  clearSearch = () => {
+    search('')
+    if (location.search) history.replaceState(null, '', location.pathname)
+  }
+
+  fields.forEach((f) => f.addEventListener('input', () => (f.value.trim() ? search(f.value) : clearSearch())))
+  form.addEventListener('submit', (e) => e.preventDefault())
+  note.querySelector('[data-find-clear]').addEventListener('click', () => {
+    clearSearch()
+    // Phones have no search box on the board: go to the first deal there.
+    const next = fields.findLast((f) => f.offsetParent) ?? items()[0]
+    next.focus()
+  })
+
+  search(new URLSearchParams(location.search).get('q') ?? '')
+  // After "Back" or a reload some browsers put the old words into the boxes again.
+  window.addEventListener('pageshow', () => search(fields.at(-1).value))
+}
+
+/* CSV files, made in the browser. A cell that begins with = + - or @ gets an
+   apostrophe in front, because a spreadsheet would run it as a formula,
+   and a phone number such as +44 as a sum. */
+const csvCell = (text) => {
+  const cell = text.trim()
+  return `"${(/^[=+\-@]/.test(cell) ? `'${cell}` : cell).replaceAll('"', '""')}"`
+}
+
+const saveCsv = (name, rows) => {
+  const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n')
+  const link = document.createElement('a')
+  // The mark at the start tells Excel that the text is UTF-8.
+  link.href = URL.createObjectURL(new Blob([`\uFEFF${csv}\r\n`], { type: 'text/csv;charset=utf-8' }))
+  // sv-SE writes a date as 2026-12-31.
+  link.download = `${name}-${new Date().toLocaleDateString('sv-SE')}.csv`
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+}
+
+/* Contacts: add one, and keep the line under the page title in step. */
+const initContacts = () => {
+  const body = document.querySelector('#contactTable tbody')
+  if (!body) return
+
+  initAddForm('newContact', (values) => {
+    const names = values.name.split(/\s+/)
+    const row = fromTemplate('contactRow', {
+      ...values,
+      phone: values.phone || '—',
+      initials: [names[0], ...names.slice(1).slice(-1)].map((n) => [...n][0]).join('').toUpperCase(),
+    })
+    const mail = row.querySelector('a')
+    mail.href = `mailto:${values.email}`
+    row.querySelector('.chip').classList.add(`chip-${values.status.toLowerCase()}`)
+
+    body.prepend(row)
+    clearSearch()
+    const companies = [...body.querySelectorAll('[data-cell="Company"]')].map((c) => plain(c.textContent))
+    document.querySelector('[data-people]').textContent = body.rows.length
+    document.querySelector('[data-companies]').textContent = new Set(companies).size
+    return mail
+  })
+
+  // The rows on show, so a search narrows the file too.
+  document.querySelector('[data-export]')?.addEventListener('click', () => {
+    const rows = [...body.rows].filter((r) => !r.hidden).map((r) => {
+      const cell = (name) => r.querySelector(`[data-cell="${name}"]`).textContent.trim()
+      return [
+        r.querySelector('strong').textContent,
+        r.querySelector('small').textContent,
+        cell('Company'),
+        cell('Email'),
+        cell('Phone').replace('—', ''),
+        cell('Status'),
+        r.querySelector('[data-cell="Owner"] [title]').title,
+      ]
+    })
+    saveCsv('contacts', [['Name', 'Job title', 'Company', 'Email', 'Phone', 'Status', 'Owner'], ...rows])
   })
 }
 
@@ -189,16 +388,40 @@ const initTasks = () => {
   const out = document.querySelector('[data-task-open]')
   if (!list || !out) return
 
-  const boxes = [...list.querySelectorAll('input[type="checkbox"]')]
-  const render = () => { out.textContent = boxes.filter((b) => !b.checked).length }
-  boxes.forEach((b) => b.addEventListener('change', render))
+  const render = () => { out.textContent = list.querySelectorAll('input:not(:checked)').length }
+  list.addEventListener('change', render)
   render()
+  // After "Back" or a reload some browsers put the old ticks into the list again,
+  // beside the wrong task if one was added before. Start afresh instead.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) list.querySelectorAll('input').forEach((box) => { box.checked = box.defaultChecked })
+    render()
+  })
+
+  initAddForm('newTask', (values) => {
+    const task = fromTemplate('taskRow', values)
+    const box = task.querySelector('input')
+    box.id = `t${list.children.length}`
+    task.querySelector('label').htmlFor = box.id
+
+    // What is due today goes below the other tasks of today, the rest to the end.
+    if (values.when === 'Today') {
+      task.querySelector('.task-when').classList.add('is-due')
+      const due = [...list.children].filter((t) => t.querySelector('.is-due')).at(-1)
+      due ? due.after(task) : list.prepend(task)
+    } else {
+      list.append(task)
+    }
+    render()
+    return box
+  })
 }
 
 onReady(() => {
   initBase()
   initRail()
+  initSearch()
   initBoard()
-  initFilter()
+  initContacts()
   initTasks()
 })

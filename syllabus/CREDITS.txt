@@ -1,19 +1,16 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/hero.jpg
+  https://images.unsplash.com/photo-1522948079727-8d129da44f11
 
-hero.jpg
-  (already present — see previous CREDITS.txt entry)
+img/lesson.jpg
+  https://images.unsplash.com/photo-1725605819239-16640757df29
 
-teacher.jpg
-  Generated gradient placeholder — no photograph, no rights attached.
+img/teacher.jpg
+  https://images.unsplash.com/photo-1654512697978-8ec4b550b0ba
 
-lesson.jpg
-  (already present — see previous CREDITS.txt entry)

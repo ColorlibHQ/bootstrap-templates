@@ -50,14 +50,24 @@ const initMega = () => {
   const isOpen = () => toggles.some((t) => t.getAttribute('aria-expanded') === 'true')
 
   toggles.forEach((t) => {
+    // Set while the pointer rests on a button whose panel it opened by arriving
+    // there. The click that follows means "this one", so it must not close it.
+    let openedByHover = false
+
     t.addEventListener('click', () => {
       const already = t.getAttribute('aria-expanded') === 'true'
-      already ? close(t.dataset.mega) : open(t.dataset.mega)
+      already && !openedByHover ? close(t.dataset.mega) : open(t.dataset.mega)
+      openedByHover = false
     })
 
     // Only follow the pointer once the bar is already open. Opening on first
     // hover is what makes mega menus fire when you were reaching for the logo.
-    t.addEventListener('mouseenter', () => { if (isOpen()) open(t.dataset.mega) })
+    t.addEventListener('mouseenter', () => {
+      if (!isOpen() || t.getAttribute('aria-expanded') === 'true') return
+      open(t.dataset.mega)
+      openedByHover = true
+    })
+    t.addEventListener('mouseleave', () => { openedByHover = false })
   })
 
   bar.addEventListener('keydown', (e) => {

@@ -69,7 +69,7 @@
       <div class="lg:col-8">
         <article class="story story-lead">
           <div class="story-media">
-            <img src="img/lead.jpg" alt="Terraced streets rising up a hillside" width="1400" height="840" loading="eager">
+            <img src="img/lead.jpg" alt="City street between tall buildings" width="1400" height="840" loading="eager">
           </div>
           <p class="kicker mb-3">Cities</p>
           <h1 class="headline fs-4xl mb-4"><a href="article.html">The town that bought its own high street</a></h1>
@@ -183,9 +183,29 @@
             </div>
           </div>
         </section>
+
+        <section class="mt-7" id="culture">
+          <div class="section-rule"><h2>Culture</h2></div>
+          <div class="row g-5">
+            <div class="md:col-6">
+              <article class="story">
+                <p class="kicker mb-1">Culture</p>
+                <h3 class="headline fs-lg mb-3"><a href="article.html">Nobody agrees what a listed building is for</a></h3>
+                <p class="byline mb-0">Marta Kowalczyk · 9 min</p>
+              </article>
+            </div>
+            <div class="md:col-6">
+              <article class="story">
+                <p class="kicker mb-1">Culture</p>
+                <h3 class="headline fs-lg mb-3"><a href="article.html">Reading rooms are quietly coming back</a></h3>
+                <p class="byline mb-0">Marta Kowalczyk · 6 min</p>
+              </article>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <aside class="lg:col-4" id="culture">
+      <aside class="lg:col-4">
         <div class="section-rule"><h2>Most read</h2></div>
         <ol class="ranked mb-7">
           <li><div><h3 class="headline fs-md mb-1"><a href="article.html">The town that bought its own high street</a></h3><p class="byline mb-0">14 min</p></div></li>
@@ -236,7 +256,7 @@
                 <input type="text" class="form-ghost" id="nlTopics" placeholder="Add…">
               </div>
             </div>
-            <div><button class="btn-solid theme-primary" type="submit" data-done-text="Subscribed ✓">Subscribe</button></div>
+            <div><button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Subscribe</button></div>
           </form>
         </div>
       </div>
@@ -254,7 +274,7 @@
 
 <dialog class="drawer drawer-top" tabindex="-1" id="searchDrawer" aria-labelledby="searchDrawerLabel">
   <div class="drawer-header">
-    <h5 class="drawer-title" id="searchDrawerLabel">Search the archive</h5>
+    <h5 class="drawer-title" id="searchDrawerLabel">Search</h5>
     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
   </div>
   <div class="drawer-body">
@@ -262,13 +282,68 @@
       <div class="form-adorn-icon">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4" stroke-linecap="round"/></svg>
       </div>
-      <input type="search" class="form-ghost" placeholder="Search 4,200 articles…" aria-label="Search articles">
+      <input type="search" class="form-ghost" id="storySearch" placeholder="Search the stories…" aria-label="Search the stories" aria-controls="storyList" autocomplete="off">
     </div>
-    <p class="kicker mb-3">Recent searches</p>
-    <div class="d-flex flex-wrap gap-3">
-      <a class="chip" href="#cities">high street</a><a class="chip" href="#making">repair</a>
-      <a class="chip" href="#cities">planning</a><a class="chip" href="#culture">heritage</a>
+    <div id="searchHints">
+      <p class="kicker mb-3">Try one of these</p>
+      <div class="d-flex flex-wrap gap-3">
+        <button class="chip" type="button">high street</button><button class="chip" type="button">repair</button>
+        <button class="chip" type="button">traffic</button><button class="chip" type="button">library</button>
+      </div>
     </div>
+    <p class="fg-3 fs-sm mb-3" id="searchCount" role="status"></p>
+    <ul class="list-unstyled mb-0" id="storyList">
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Cities</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">The town that bought its own high street</a></h3>
+        <p class="byline mb-0">Daniel Osei · 14 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Culture</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">Nobody agrees what a listed building is for</a></h3>
+        <p class="byline mb-0">Marta Kowalczyk · 9 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Making</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">The last foundry on the canal</a></h3>
+        <p class="byline mb-0">Daniel Osei · 12 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Cities</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">Six roundabouts and a theory of traffic</a></h3>
+        <p class="byline mb-0">Priya Raman · 7 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Culture</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">Reading rooms are quietly coming back</a></h3>
+        <p class="byline mb-0">Marta Kowalczyk · 6 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Cities</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">What a library is for when nobody borrows books</a></h3>
+        <p class="byline mb-0">Priya Raman · 8 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Cities</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">The economics of the third place</a></h3>
+        <p class="byline mb-0">Daniel Osei · 11 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Cities</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">Everyone wants the cycle lane, nobody wants the parking gone</a></h3>
+        <p class="byline mb-0">Priya Raman · 9 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Making</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">Repair cafés are fixing more than kettles</a></h3>
+        <p class="byline mb-0">Marta Kowalczyk · 10 min</p>
+      </li>
+      <li class="rail-item" hidden>
+        <p class="kicker mb-1">Making</p>
+        <h3 class="headline fs-md mb-1"><a href="article.html">The allotment waiting list is now eleven years</a></h3>
+        <p class="byline mb-0">Daniel Osei · 7 min</p>
+      </li>
+    </ul>
   </div>
 </dialog>
 

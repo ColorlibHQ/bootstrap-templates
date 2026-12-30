@@ -1,23 +1,76 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/basket.jpg
+  https://images.unsplash.com/photo-1467043153537-a4fba2cd39ef
 
-hero-kettle.jpg
-  Copper Kettle (1937) Edward Jewett
-  CC0 1.0
-  https://www.rawpixel.com/image/10073995/copper-kettle-1937-edward-jewett
+img/board.jpg
+  https://images.unsplash.com/photo-1743321447114-4dc03ee7afbb
 
-hero-linen.jpg
-  (already present — see previous CREDITS.txt entry)
+img/bowls.jpg
+  https://images.unsplash.com/photo-1594761077405-876e6bf97b50
 
-hero-stoneware.jpg
-  Tokyo National Museum Japanese ceramics 2018 (012)
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=89109630
+img/carafe.jpg
+  https://images.unsplash.com/photo-1589807502973-c7be2ee95d99
+
+img/hero-kettle.jpg
+  https://images.unsplash.com/photo-1782486072386-9fea71d2fe31
+
+img/hero-linen.jpg
+  https://images.unsplash.com/photo-1636482912307-289591870bb3
+
+img/hero-stoneware.jpg
+  https://images.unsplash.com/photo-1609881582722-4a8ab7cd54d8
+
+img/journal-board.jpg
+  https://images.unsplash.com/photo-1712171984530-e25a4aaa46dd
+
+img/journal-kintsugi.jpg
+  https://images.unsplash.com/photo-1622021134395-d26aab83c221
+
+img/journal-linen.jpg
+  https://images.unsplash.com/photo-1759310348218-f44a23d1a7b8
+
+img/kettle.jpg
+  https://images.unsplash.com/photo-1574775413043-51c7ba65cf94
+
+img/kettle-front.jpg
+  https://images.unsplash.com/photo-1574775413043-51c7ba65cf94
+
+img/kettle-handle.jpg
+  https://images.unsplash.com/photo-1574775509185-27185fd70c74
+
+img/kettle-handle-thumb.jpg
+  https://images.unsplash.com/photo-1574775509185-27185fd70c74
+
+img/kettle-lid.jpg
+  https://images.unsplash.com/photo-1574775413043-51c7ba65cf94
+
+img/kettle-lid-thumb.jpg
+  https://images.unsplash.com/photo-1574775413043-51c7ba65cf94
+
+img/kettle-table.jpg
+  https://images.unsplash.com/photo-1574775509185-27185fd70c74
+
+img/kettle-table-thumb.jpg
+  https://images.unsplash.com/photo-1574775509185-27185fd70c74
+
+img/room-dining.jpg
+  https://images.unsplash.com/photo-1694967336899-d6d8b08932bf
+
+img/room-kitchen.jpg
+  https://images.unsplash.com/photo-1520981825232-ece5fae45120
+
+img/room-storage.jpg
+  https://images.unsplash.com/photo-1628152371231-936cf45eb8f3
+
+img/room-textiles.jpg
+  https://images.unsplash.com/photo-1596433904500-97b901c5d274
+
+img/throw.jpg
+  https://images.unsplash.com/photo-1714919022564-9d4d4a906482
+

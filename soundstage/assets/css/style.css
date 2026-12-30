@@ -262,3 +262,12 @@
   background: rgb(255 255 255 / 12%);
   border-color: var(--bs-white);
 }
+
+/* Over the photo the light icon needs a dark ground, not the pale button colour. */
+body:not(.sub-head-page) .site-header #themeToggle { background: rgb(0 0 0 / 0.28); }
+
+/* Phone menu: .ms-auto pushes the list to the right in the desktop header.
+   Inside the drawer the links start at the left, under the word "Menu". */
+@media (width < 1024px) {
+  .drawer .navbar-nav { margin-inline-start: 0; }
+}
