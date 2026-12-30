@@ -5,19 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scrollable dialog — Bootstrap 6 Dialogs & Drawers</title>
 <meta name="description" content=".dialog-scrollable keeps the header and footer fixed while only the body scrolls, so the actions never leave the screen. A free Bootstrap 6 dialog example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Brand colour. Bootstrap 6 reads a family of --bs-primary-* tokens, so each one is derived from --brand. */
+:root {
+  --brand: oklch(56% 0.15 25);
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-fg: light-dark(color-mix(in oklab, var(--brand), black 14%), color-mix(in oklab, var(--brand), white 40%));
+  --bs-primary-focus-ring: light-dark(color-mix(in oklab, var(--brand), white 15%), color-mix(in oklab, var(--brand), white 40%));
+}
+
+/* Alpha 2 masks the close icon and cuts its focus ring off with it, so focus is shown by size and colour. */
+.btn-close:focus-visible { --bs-btn-close-color: var(--bs-primary-fg); opacity: 1; scale: 1.25; }
+
+.dialog-body:focus-visible { outline: var(--bs-focus-ring); outline-offset: -3px; }
+
+/* Bootstrap lets the dialog grow to the height of the window. 36rem keeps it readable on a tall screen. */
+.terms-dialog[open] { max-height: min(100% - var(--bs-dialog-margin) * 2, 36rem); }
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All dialogs</a>
-  <span class="fs-sm fw-semibold ms-3">Scrollable dialog</span>
+  <span class="fs-sm fw-semibold ms-2">Scrollable dialog</span>
   <span class="fs-xs fg-3 d-none md:d-inline">2 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../01-basic/index.html" aria-label="Previous">&#8249;</a>
     <a class="btn-icon btn-sm" href="../03-sizes/index.html" aria-label="Next">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -30,76 +46,42 @@
 <main class="variant-stage">
   <div class="variant-inner">
     <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Scrollable dialog</h1>
-<p class="fg-2 mb-5">Long content, fixed actions. Compare with the basic dialog, where the whole box grows.</p>
-<div class="trigger-grid mb-5">
-  <button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgScroll">Open scrollable</button>
-  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgUnscroll">Open non-scrollable</button>
-</div>
-<div class="note fs-sm">
-  <p class="mb-0">Without <code>.dialog-scrollable</code> the dialog grows and the
-  page behind it scrolls instead — which on a phone usually means the confirm
-  button is somewhere below the fold.</p>
-</div>
-<dialog class="dialog dialog-scrollable dialog-lg" id="dlgScroll" aria-labelledby="dlgScrollLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgScrollLabel">Terms of service</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <div class="filler fg-2">
-    <p>Bootstrap 6 renders dialogs and drawers as native <code>&lt;dialog&gt;</code>
-    elements. That means the browser puts them in the top layer, so they sit above
-    every stacking context on the page without a z-index arms race.</p>
-    <p>It also means focus is trapped for you, Escape closes by default, and the
-    rest of the page is inert while the dialog is open — three things that took a
-    surprising amount of JavaScript in v5.</p>
-    <p>The trade is that the markup must actually be a <code>&lt;dialog&gt;</code>.
-    A div with <code>class="dialog"</code> will style correctly and then never
-    open, which is the single most common mistake when porting from v5.</p>
-    <p>Drawers are the same element with a different class. There is no separate
-    offcanvas component any more, and no separate JavaScript for it either.</p>
-</div><div class="filler fg-2">
-    <p>Bootstrap 6 renders dialogs and drawers as native <code>&lt;dialog&gt;</code>
-    elements. That means the browser puts them in the top layer, so they sit above
-    every stacking context on the page without a z-index arms race.</p>
-    <p>It also means focus is trapped for you, Escape closes by default, and the
-    rest of the page is inert while the dialog is open — three things that took a
-    surprising amount of JavaScript in v5.</p>
-    <p>The trade is that the markup must actually be a <code>&lt;dialog&gt;</code>.
-    A div with <code>class="dialog"</code> will style correctly and then never
-    open, which is the single most common mistake when porting from v5.</p>
-    <p>Drawers are the same element with a different class. There is no separate
-    offcanvas component any more, and no separate JavaScript for it either.</p>
-</div>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Save changes</button>
-  </div>
-</dialog>
-<dialog class="dialog dialog-lg" id="dlgUnscroll" aria-labelledby="dlgUnscrollLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgUnscrollLabel">Terms of service</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <div class="filler fg-2">
-    <p>Bootstrap 6 renders dialogs and drawers as native <code>&lt;dialog&gt;</code>
-    elements. That means the browser puts them in the top layer, so they sit above
-    every stacking context on the page without a z-index arms race.</p>
-    <p>It also means focus is trapped for you, Escape closes by default, and the
-    rest of the page is inert while the dialog is open — three things that took a
-    surprising amount of JavaScript in v5.</p>
-    <p>The trade is that the markup must actually be a <code>&lt;dialog&gt;</code>.
-    A div with <code>class="dialog"</code> will style correctly and then never
-    open, which is the single most common mistake when porting from v5.</p>
-    <p>Drawers are the same element with a different class. There is no separate
-    offcanvas component any more, and no separate JavaScript for it either.</p>
-</div>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Save changes</button>
-  </div>
-</dialog>
+    <p class="fg-2 mb-6">Long content, fixed actions. Only the text in the middle moves.</p>
+    <!-- snippet:html -->
+    <button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#terms-dialog">Read the terms</button>
+
+    <dialog class="dialog dialog-lg dialog-scrollable terms-dialog" id="terms-dialog" aria-labelledby="terms-dialog-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="terms-dialog-title">Terms of service</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body" tabindex="0">
+        <h3 class="fs-md fw-semibold mb-1">Using the service</h3>
+        <p class="fg-2">You may use the service for your own business and invite colleagues to your workspace. You are responsible for what people do with the accounts you create for them, so remove access when somebody leaves.</p>
+        <h3 class="fs-md fw-semibold mb-1">Your content</h3>
+        <p class="fg-2">Files and records you add stay yours. We store and process them only to run the service, and we do not use them for advertising. You can export everything at any time in an open format.</p>
+        <h3 class="fs-md fw-semibold mb-1">Acceptable use</h3>
+        <p class="fg-2">Do not use the service to send unsolicited mail, to store material you have no right to share, or to probe it for weaknesses without asking first. We contact you before we restrict an account, except when other customers are at risk.</p>
+        <h3 class="fs-md fw-semibold mb-1">Billing</h3>
+        <p class="fg-2">Plans renew every month until you cancel. A cancellation takes effect at the end of the period you have already paid for. Prices do not change during that period.</p>
+        <h3 class="fs-md fw-semibold mb-1">Availability</h3>
+        <p class="fg-2">We aim to keep the service running at all times and announce planned maintenance at least three days ahead. If an outage lasts longer than four hours, you can ask for a credit for that day.</p>
+        <h3 class="fs-md fw-semibold mb-1">Security</h3>
+        <p class="fg-2">We encrypt data in transit and at rest, and keep backups for thirty days. Tell us promptly if you think that somebody else has access to your account.</p>
+        <h3 class="fs-md fw-semibold mb-1">Changes to these terms</h3>
+        <p class="fg-2">We send an email at least thirty days before a change takes effect. If you do not agree with it, you can cancel before that date and the old terms apply until your plan ends.</p>
+        <h3 class="fs-md fw-semibold mb-1">Ending the agreement</h3>
+        <p class="fg-2 mb-0">You can close your workspace whenever you like. We delete its content thirty days later, which leaves time to change your mind or to download a copy.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-text" type="button" data-bs-dismiss="dialog">Decline</button>
+        <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Accept</button>
+      </div>
+    </dialog>
+    <!-- /snippet:html -->
+    <div class="note fs-sm mt-7">
+      <p class="mb-0">Without <code>.dialog-scrollable</code> nothing scrolls in alpha 2. The dialog is never taller than the window, so long text runs out of the box and takes the buttons with it.</p>
+    </div>
   </div>
 </main>
 

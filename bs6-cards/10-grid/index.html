@@ -5,19 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Responsive card grid — Bootstrap 6 Cards</title>
 <meta name="description" content="Cards in an auto-filling grid that reflows without breakpoint classes &#8212; repeat(auto-fill, minmax()) doing the work. A free Bootstrap 6 card example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Brand colour. Bootstrap 6 reads a family of --bs-primary-* tokens, so each one is derived from --brand. */
+:root {
+  --brand: oklch(58% 0.16 300);
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-fg: light-dark(color-mix(in oklab, var(--brand), black 14%), color-mix(in oklab, var(--brand), white 40%));
+  --bs-primary-bg-subtle: light-dark(color-mix(in oklab, var(--brand), white 88%), color-mix(in oklab, var(--brand), black 60%));
+  --bs-primary-focus-ring: light-dark(var(--brand), color-mix(in oklab, var(--brand), white 40%));
+
+  /* Bootstrap's success and warning text is 3.6:1 on its pale badges. One step darker passes AA. */
+  --bs-success-fg: light-dark(var(--bs-green-700), var(--bs-green-400));
+  --bs-warning-fg: light-dark(var(--bs-yellow-800), var(--bs-yellow-400));
+}
+
+/* Title links keep the heading colour and show their underline on hover. */
+.card-title a { color: inherit; }
+.card-title a:not(:hover) { text-decoration: none; }
+.card-title a:focus-visible { outline: var(--bs-focus-ring); outline-offset: 2px; }
+
+/* As many columns as fit, each at least --card-min wide. min() stops overflow on very narrow screens. */
+.card-grid {
+  --card-min: 17rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
+  gap: 1.5rem;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All cards</a>
-  <span class="fs-sm fw-semibold ms-3">Responsive card grid</span>
+  <span class="fs-sm fw-semibold ms-2">Responsive card grid</span>
   <span class="fs-xs fg-3 d-none md:d-inline">10 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../09-linked/index.html" aria-label="Previous card">&#8249;</a>
     <a class="btn-icon btn-sm" href="../01-basic/index.html" aria-label="Next card">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -30,39 +56,53 @@
 <main class="variant-stage">
   <div class="variant-inner is-wide">
     <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Card grid</h1>
-<p class="fg-2 mb-5">No column classes. The grid decides how many fit and reflows as the window changes.</p>
-<div class="card-grid">
-  <div class="card"><div class="card-body">
-    <span class="badge badge-subtle theme-primary mb-4">Guide</span>
-    <h2 class="fs-lg fw-semibold mb-3">Deploying to production</h2>
-    <p class="fg-2 fs-sm mb-0">Environments, secrets and the rollback you hope never to use.</p>
-  </div></div>
-  <div class="card"><div class="card-body">
-    <span class="badge badge-subtle theme-success mb-4">Tutorial</span>
-    <h2 class="fs-lg fw-semibold mb-3">Your first integration</h2>
-    <p class="fg-2 fs-sm mb-0">Forty minutes end to end, assuming the credentials arrive on time.</p>
-  </div></div>
-  <div class="card"><div class="card-body">
-    <span class="badge badge-subtle theme-warning mb-4">Reference</span>
-    <h2 class="fs-lg fw-semibold mb-3">Rate limits</h2>
-    <p class="fg-2 fs-sm mb-0">What the headers mean and how to back off politely.</p>
-  </div></div>
-  <div class="card"><div class="card-body">
-    <span class="badge badge-subtle theme-secondary mb-4">Concept</span>
-    <h2 class="fs-lg fw-semibold mb-3">Idempotency keys</h2>
-    <p class="fg-2 fs-sm mb-0">Why retrying a payment twice should only charge once.</p>
-  </div></div>
-  <div class="card"><div class="card-body">
-    <span class="badge badge-subtle theme-danger mb-4">Troubleshooting</span>
-    <h2 class="fs-lg fw-semibold mb-3">Common 4xx responses</h2>
-    <p class="fg-2 fs-sm mb-0">Each one, what causes it, and the fix that usually works.</p>
-  </div></div>
-  <div class="card"><div class="card-body">
-    <span class="badge badge-subtle theme-primary mb-4">Guide</span>
-    <h2 class="fs-lg fw-semibold mb-3">Migrating from v1</h2>
-    <p class="fg-2 fs-sm mb-0">Breaking changes, the compatibility shim and the deprecation dates.</p>
-  </div></div>
-</div>
+    <p class="fg-2 mb-6">No column classes. The grid decides how many cards fit and reflows as the window changes.</p>
+    <!-- snippet:html -->
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-subtle theme-primary align-self-start">Guide</span>
+          <h2 class="card-title fs-lg fw-semibold"><a href="#">Deploying to production</a></h2>
+          <p class="fg-2 fs-sm">Environments, secrets and the rollback you hope never to use.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-subtle theme-success align-self-start">Tutorial</span>
+          <h2 class="card-title fs-lg fw-semibold"><a href="#">Your first integration</a></h2>
+          <p class="fg-2 fs-sm">Forty minutes end to end, assuming the credentials arrive on time.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-subtle theme-warning align-self-start">Reference</span>
+          <h2 class="card-title fs-lg fw-semibold"><a href="#">Rate limits</a></h2>
+          <p class="fg-2 fs-sm">What the headers mean and how to back off politely.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-subtle theme-secondary align-self-start">Concept</span>
+          <h2 class="card-title fs-lg fw-semibold"><a href="#">Idempotency keys</a></h2>
+          <p class="fg-2 fs-sm">Why retrying a payment twice should only charge once.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-subtle theme-danger align-self-start">Troubleshooting</span>
+          <h2 class="card-title fs-lg fw-semibold"><a href="#">Common 4xx responses</a></h2>
+          <p class="fg-2 fs-sm">Each one, what causes it, and the fix that usually works.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-subtle theme-primary align-self-start">Guide</span>
+          <h2 class="card-title fs-lg fw-semibold"><a href="#">Migrating from v1</a></h2>
+          <p class="fg-2 fs-sm">Breaking changes, the compatibility shim and the deprecation dates.</p>
+        </div>
+      </div>
+    </div>
+    <!-- /snippet:html -->
   </div>
 </main>
 

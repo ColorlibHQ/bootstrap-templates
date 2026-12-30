@@ -4,28 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bootstrap 6 Tables — 10 Free Bootstrap 6 Table Templates</title>
-<meta name="description" content="Ten free Bootstrap 6 table templates — striped, bordered, mobile-reflowing, sortable, filterable, paginated, selectable, rich cells, sticky header and a comparison matrix. No build step, no datatable library.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="Ten free Bootstrap 6 tables: striped, compact, stacked on phones, sortable, filterable, paged, selectable, with avatars, sticky and a plan comparison. No library.">
 <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#tables">Skip to the tables</a>
+<a class="visually-hidden-focusable btn-solid theme-primary m-2" href="#tables">Skip to the tables</a>
 
 <div class="pack-head">
   <div class="container">
-    <div class="d-flex flex-wrap align-items-start gap-4">
+    <div class="d-flex flex-wrap align-items-start gap-3">
       <div class="me-auto" style="max-width:44rem">
-        <span class="badge badge-subtle theme-primary mb-4">Bootstrap 6.0.0-alpha1</span>
-        <h1 class="fs-4xl fw-bold mb-4" style="letter-spacing:-.03em">Bootstrap 6 Tables</h1>
+        <span class="badge badge-subtle theme-primary mb-3">Bootstrap 6.0.0-alpha.2</span>
+        <h1 class="fs-4xl fw-bold mb-3" style="letter-spacing:-.03em">Bootstrap 6 Tables</h1>
         <p class="fs-lg fg-2 mb-0">
-          Ten table layouts covering what real admin and reporting screens need &#8212;
-          sorting, filtering, pagination, row selection and a pinned-column matrix.
-          Every one renders the same dataset, so what differs is the treatment, not
-          the content. No datatable library.
+          Ten table layouts for admin and reporting screens, with sorting, filtering,
+          paging, row selection, a pinned column and a plan comparison. Eight of them show
+          the same invoices, so you can compare the treatment and not the content.
+          No datatable library.
         </p>
       </div>
       <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -44,7 +42,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">01</p>
           <h2 class="pack-card-title">Striped ledger</h2>
-          <p class="fg-2 fs-sm mb-0">The default. Semantic markup with a caption, a proper row header per row and tabular figures so the money column lines up.</p>
+          <p class="fg-2 fs-sm mb-0">The plain one. A rounded frame from the new .table-card class, a caption, a row header on every line and amounts that line up.</p>
         </div>
       </a>
       <a class="pack-card" href="02-bordered/index.html">
@@ -52,7 +50,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">02</p>
           <h2 class="pack-card-title">Bordered &amp; compact</h2>
-          <p class="fg-2 fs-sm mb-0"><code>.table-bordered</code> with <code>.table-sm</code> and <code>.table-hover</code> &#8212; the density finance and admin screens actually want.</p>
+          <p class="fg-2 fs-sm mb-0">Twelve rows, seven columns and a totals row in a tight grid. Overdue rows take their tint from theme-danger, because .table-danger is gone in v6.</p>
         </div>
       </a>
       <a class="pack-card" href="03-stacked/index.html">
@@ -60,7 +58,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">03</p>
           <h2 class="pack-card-title">Mobile reflow</h2>
-          <p class="fg-2 fs-sm mb-0"><code>.md:table-stacked</code> is new in v6 &#8212; below the breakpoint each row becomes a labelled block instead of forcing a horizontal scroll. Narrow the window to see it.</p>
+          <p class="fg-2 fs-sm mb-0">New in v6: md:table-stacked turns each row into a labelled block below 768px, with no sideways scrolling. Narrow the window to see it.</p>
         </div>
       </a>
       <a class="pack-card" href="04-sortable/index.html">
@@ -68,7 +66,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">04</p>
           <h2 class="pack-card-title">Click-to-sort</h2>
-          <p class="fg-2 fs-sm mb-0">Header buttons that sort in place and set <code>aria-sort</code>, so screen readers announce the direction. No library.</p>
+          <p class="fg-2 fs-sm mb-0">Header buttons that sort text, dates and amounts in place and set aria-sort, so the direction is announced. Under 30 lines of script.</p>
         </div>
       </a>
       <a class="pack-card" href="05-filter/index.html">
@@ -76,7 +74,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">05</p>
           <h2 class="pack-card-title">Search &amp; filter toolbar</h2>
-          <p class="fg-2 fs-sm mb-0">A search field and a Combobox status filter above the table, with a live result count and an empty state.</p>
+          <p class="fg-2 fs-sm mb-0">A search field and a Combobox that takes several statuses, with a live count and an empty state that can be cleared.</p>
         </div>
       </a>
       <a class="pack-card" href="06-paginated/index.html">
@@ -84,7 +82,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">06</p>
           <h2 class="pack-card-title">Client-side pagination</h2>
-          <p class="fg-2 fs-sm mb-0">Three rows a page with real <code>&lt;nav&gt;</code> pagination, a live range readout and disabled end states.</p>
+          <p class="fg-2 fs-sm mb-0">Twelve rows, four to a page. The page buttons are built from the number of rows, and keyboard focus is kept at both ends.</p>
         </div>
       </a>
       <a class="pack-card" href="07-select/index.html">
@@ -92,7 +90,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">07</p>
           <h2 class="pack-card-title">Row selection &amp; bulk actions</h2>
-          <p class="fg-2 fs-sm mb-0">Checkbox column with a header that goes indeterminate on a partial selection, and a bulk-action bar that appears only when something is chosen.</p>
+          <p class="fg-2 fs-sm mb-0">Checkboxes with a partial state in the header, and a bar of actions that stays in place, so the table never jumps.</p>
         </div>
       </a>
       <a class="pack-card" href="08-rich/index.html">
@@ -100,7 +98,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">08</p>
           <h2 class="pack-card-title">Avatars, badges &amp; progress</h2>
-          <p class="fg-2 fs-sm mb-0">What a dashboard table actually holds &#8212; avatar and secondary line in one cell, status badges, and an inline progress bar.</p>
+          <p class="fg-2 fs-sm mb-0">What a dashboard table holds: an initials avatar, a second line of detail, stage badges and progress bars with their percentage.</p>
         </div>
       </a>
       <a class="pack-card" href="09-sticky/index.html">
@@ -108,7 +106,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">09</p>
           <h2 class="pack-card-title">Sticky header &amp; pinned column</h2>
-          <p class="fg-2 fs-sm mb-0">A tall, wide table that scrolls inside its own box &#8212; header stuck to the top, reference column pinned to the left.</p>
+          <p class="fg-2 fs-sm mb-0">A wide table in a box of fixed height. The header stays at the top and the reference column on the left, with CSS alone.</p>
         </div>
       </a>
       <a class="pack-card" href="10-compare/index.html">
@@ -116,58 +114,57 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">10</p>
           <h2 class="pack-card-title">Feature comparison</h2>
-          <p class="fg-2 fs-sm mb-0">A pricing matrix with a highlighted column, ticks and crosses that are announced properly, and row headers down the side.</p>
+          <p class="fg-2 fs-sm mb-0">Three plans, seven features and a button per plan, with a tinted column and hidden text behind every tick and dash.</p>
         </div>
       </a>
     </div>
 
-    <section class="mt-12" style="max-width:46rem">
-      <h2 class="fs-2xl fw-bold mb-5" style="letter-spacing:-.02em">Using these</h2>
+    <section class="mt-9" style="max-width:46rem">
+      <h2 class="fs-2xl fw-bold mb-4" style="letter-spacing:-.02em">Using these</h2>
       <div class="prose">
-        <p>Each table is a standalone page. Copy the markup out of the one you want
-        and drop it into your project. The static variants need only Bootstrap 6&#8217;s
-        CSS; sorting, filtering, pagination and row selection are a few dozen lines
-        of vanilla JavaScript in <code>assets/js/main.js</code>, which you can lift
-        wholesale or ignore.</p>
+        <p>Each table is a standalone page. Copy the markup between the
+        <code>snippet:html</code> comments, the <code>&lt;style data-snippet&gt;</code> block and,
+        for sorting, filtering, paging and selection, the
+        <code>&lt;script data-snippet&gt;</code> block. Six of the ten need no script at all.
+        Nothing in <code>assets/css</code> or <code>assets/js</code> is needed: that is the demo
+        page around the table.</p>
+        <p>Only the filter uses Bootstrap&#8217;s JavaScript, for its Combobox. The bundle is
+        ESM-only, so the script tag needs <code>type="module"</code>.</p>
 
-        <h3>What is new in v6</h3>
-        <p><code>md:table-stacked</code> is the one worth knowing about. Below the
-        breakpoint it turns each row into a labelled block, so there is no horizontal
-        scrolling on a phone.</p>
-        <p>Three things about it are easy to get wrong, and all three fail silently.
-        The bare <code>.table-stacked</code> class stacks at <em>every</em> width &#8212; the
-        breakpoint prefix is what makes it responsive. The prefixed variants are
-        <code>@container</code> queries, so the table needs a
-        <code>.table-responsive</code> ancestor to give them something to measure.
-        And the labels come from <code>data-cell="…"</code> on each cell; the hidden
-        <code>&lt;thead&gt;</code> does not supply them, so without it you get an
-        unlabelled stack.</p>
+        <h3>Coming from Bootstrap 5</h3>
+        <p><code>.table-card</code> is new and draws the rounded frame. The coloured classes such as
+        <code>.table-danger</code> and <code>.table-dark</code> are gone; put a theme class like
+        <code>theme-danger</code> on the table, a row or a cell. <code>.table-striped</code>,
+        <code>.table-bordered</code>, <code>.table-sm</code> and <code>.table-hover</code> work as
+        before.</p>
+
+        <h3>Three things about the stacked table</h3>
+        <p>All of them fail without an error. The bare <code>.table-stacked</code> class stacks at
+        <em>every</em> width, so use the breakpoint prefix. The prefixed classes are
+        <code>@container</code> queries, so the table needs a <code>.table-responsive</code>
+        ancestor for them to measure. And the labels come from <code>data-cell="…"</code> on each
+        cell; the hidden <code>&lt;thead&gt;</code> does not supply them.</p>
 
         <h3>Markup that pays off</h3>
-        <p>Use <code>&lt;th scope="row"&gt;</code> for the identifying cell in each
-        row, not <code>&lt;td&gt;</code>. It is what makes a screen reader announce
-        which record a cell belongs to, and it is what
-        <code>.md:table-stacked</code> keys off when it reflows. Keep a
-        <code>&lt;caption&gt;</code> too &#8212; it is the accessible name of the table.</p>
+        <p>Use <code>&lt;th scope="row"&gt;</code> for the cell that identifies a row. It is what
+        makes a screen reader say which record a figure belongs to. Keep a
+        <code>&lt;caption&gt;</code> too, hidden if you like, because it gives the table its name.
+        Money needs <code>font-variant-numeric: tabular-nums</code> and right alignment, or the
+        digits will not line up; that is the <code>.num</code> class in the snippets.</p>
 
-        <h3>Numbers</h3>
-        <p>Money and quantity columns need <code>font-variant-numeric: tabular-nums</code>
-        and right alignment or the digits will not line up. That is the
-        <code>.num</code> class in this pack&#8217;s stylesheet.</p>
-
-        <h3>A gotcha worth knowing</h3>
-        <p>Combobox&#8217;s <code>search</code> and <code>multiple</code> options are typed
-        booleans, so a bare attribute fails config validation. Write
-        <code>data-bs-search="true"</code>, not <code>data-bs-search</code>.</p>
+        <h3>Contrast in alpha 2</h3>
+        <p>The stock text colours on subtle green, yellow and blue badges measure between 3.1:1 and
+        3.7:1 in light mode. One rule in each example that has badges takes them above 6:1. White text on the stock
+        primary measures 3.6:1, so the examples that need a primary colour set a darker one.</p>
       </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer bg-2 py-7 mt-12">
-  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-4">
+<footer class="site-footer bg-2 py-6 mt-9">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
     <p class="fg-3 fs-xs mb-0">&copy; <span data-year>2026</span> Bootstrap 6 Tables. A free pack for uicookies.</p>
-    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha1</p>
+    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha.2</p>
   </div>
 </footer>
 

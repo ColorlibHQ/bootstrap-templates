@@ -3,21 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Click-to-sort — Bootstrap 6 Tables</title>
-<meta name="description" content="Header buttons that sort in place and set aria-sort, so screen readers announce the direction. No library. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<title>Click-to-sort table — Bootstrap 6 Tables</title>
+<meta name="description" content="A Bootstrap 6 table that sorts by any column. Real buttons, aria-sort and about 20 lines of JavaScript, no library.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this teal it is 5.5:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(50% 0.11 205);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-fg: light-dark(var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), white 40%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+.table-card .table {
+  --bs-table-cell-padding-x: 1rem;
+  --bs-table-cell-padding-y: 0.625rem;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+/* One line per row; on a narrow screen the table scrolls instead of wrapping */
+.table :is(th, td) {
+  white-space: nowrap;
+}
+
+.table thead th {
+  padding: 0;
+}
+
+/* The button fills the header cell, so the whole cell can be clicked */
+.th-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.num .th-sort {
+  justify-content: flex-end;
+}
+
+.th-sort:hover {
+  background: var(--bs-bg-2);
+}
+
+.th-sort:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: -3px;
+}
+
+.th-sort path {
+  fill: var(--bs-fg-4);
+}
+
+[aria-sort="ascending"] .up,
+[aria-sort="descending"] .down {
+  fill: var(--bs-primary-fg);
+}
+
+[aria-sort="ascending"] .down,
+[aria-sort="descending"] .up {
+  fill: transparent;
+}
+
+/* Digits of equal width, so the amounts line up */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Bootstrap's text colour on a subtle green or yellow badge is about 3.6:1. This one is 6:1 or more. */
+.table .badge-subtle {
+  color: var(--bs-theme-fg-emphasis);
+}
+
+/* Collapsed borders add a stray pixel of height, which is enough to make this scroll up and down */
+.table-responsive {
+  overflow-y: hidden;
+}
+
+/* The table scrolls sideways on a phone and can be focused, so arrow keys work too */
+.table-responsive:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: -3px;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Click-to-sort</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Click-to-sort</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">4 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../03-stacked/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../05-filter/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -29,88 +117,143 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Sortable columns</h1>
-<p class="fg-2 mb-5">Click any header. Sorting is done on the DOM rows &#8212; fine to a few hundred rows.</p>
-<div class="table-shell">
-  <div class="table-responsive">
+<h2 class="fs-2xl fw-bold mb-1">Sortable columns</h2>
+<p class="fg-2 mb-5">Select any column header to sort, and again to turn the order around.</p>
+<!-- snippet:html -->
+<div class="table-card">
+  <div class="table-responsive" tabindex="0" role="region" aria-labelledby="invoices-caption">
     <table class="table table-hover" data-sortable>
+      <caption class="visually-hidden" id="invoices-caption">Invoices. The column headers are buttons that sort the table.</caption>
       <thead>
         <tr>
-          <th scope="col"><button class="th-sort" type="button" data-sort-col="0" data-sort-type="text" aria-sort="none">Reference <svg class="caret" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 4 5 7H3z"/></svg></button></th>
-          <th scope="col"><button class="th-sort" type="button" data-sort-col="1" data-sort-type="text" aria-sort="none">Client <svg class="caret" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 4 5 7H3z"/></svg></button></th>
-          <th scope="col"><button class="th-sort" type="button" data-sort-col="2" data-sort-type="text" aria-sort="none">Status <svg class="caret" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 4 5 7H3z"/></svg></button></th>
-          <th scope="col"><button class="th-sort" type="button" data-sort-col="3" data-sort-type="text" aria-sort="none">Issued <svg class="caret" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 4 5 7H3z"/></svg></button></th>
-          <th scope="col" class="num"><button class="th-sort" type="button" data-sort-col="4" data-sort-type="num" aria-sort="none">Amount <svg class="caret" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 4 5 7H3z"/></svg></button></th>
+          <th scope="col" aria-sort="ascending">
+            <button class="th-sort" type="button" data-sort="text">
+              Reference
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><path class="up" d="M5 1 9 6H1z"/><path class="down" d="M5 13 1 8h8z"/></svg>
+            </button>
+          </th>
+          <th scope="col">
+            <button class="th-sort" type="button" data-sort="text">
+              Client
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><path class="up" d="M5 1 9 6H1z"/><path class="down" d="M5 13 1 8h8z"/></svg>
+            </button>
+          </th>
+          <th scope="col">
+            <button class="th-sort" type="button" data-sort="text">
+              Status
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><path class="up" d="M5 1 9 6H1z"/><path class="down" d="M5 13 1 8h8z"/></svg>
+            </button>
+          </th>
+          <th scope="col">
+            <button class="th-sort" type="button" data-sort="text">
+              Issued
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><path class="up" d="M5 1 9 6H1z"/><path class="down" d="M5 13 1 8h8z"/></svg>
+            </button>
+          </th>
+          <th scope="col" class="num">
+            <button class="th-sort" type="button" data-sort="number">
+              Amount
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><path class="up" d="M5 1 9 6H1z"/><path class="down" d="M5 13 1 8h8z"/></svg>
+            </button>
+          </th>
         </tr>
       </thead>
-      <tbody class="table-group-divider">
-          <tr>
-            <th scope="row" class="fw-normal">INV-2041</th>
-            <td data-cell="Client">Northwind Trading</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-02</td>
-            <td data-cell="Amount" class="num">&pound;4,820.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2042</th>
-            <td data-cell="Client">Kestrel Logistics</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-04</td>
-            <td data-cell="Amount" class="num">&pound;12,400.50</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2043</th>
-            <td data-cell="Client">Lumen Studio</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-09</td>
-            <td data-cell="Amount" class="num">&pound;1,750.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2044</th>
-            <td data-cell="Client">Fieldstone Group</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-14</td>
-            <td data-cell="Amount" class="num">&pound;8,960.25</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2045</th>
-            <td data-cell="Client">Ardent Works</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-18</td>
-            <td data-cell="Amount" class="num">&pound;2,310.75</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2046</th>
-            <td data-cell="Client">Halden & Co</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-secondary">Draft</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-21</td>
-            <td data-cell="Amount" class="num">&pound;640.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2047</th>
-            <td data-cell="Client">Pemberton Civils</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-25</td>
-            <td data-cell="Amount" class="num">&pound;19,875.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2048</th>
-            <td data-cell="Client">Sable Interiors</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-07-01</td>
-            <td data-cell="Amount" class="num">&pound;3,405.60</td>
-          </tr>
+      <tbody>
+        <tr>
+          <th scope="row">INV-2041</th>
+          <td>Northwind Trading</td>
+          <td><span class="badge badge-subtle theme-success">Paid</span></td>
+          <td>2026-06-02</td>
+          <td class="num">£4,820.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2042</th>
+          <td>Kestrel Logistics</td>
+          <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+          <td>2026-06-04</td>
+          <td class="num">£12,400.50</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2043</th>
+          <td>Lumen Studio</td>
+          <td><span class="badge badge-subtle theme-success">Paid</span></td>
+          <td>2026-06-09</td>
+          <td class="num">£1,750.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2044</th>
+          <td>Fieldstone Group</td>
+          <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+          <td>2026-06-14</td>
+          <td class="num">£8,960.25</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2045</th>
+          <td>Ardent Works</td>
+          <td><span class="badge badge-subtle theme-success">Paid</span></td>
+          <td>2026-06-18</td>
+          <td class="num">£2,310.75</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2046</th>
+          <td>Halden &amp; Co</td>
+          <td><span class="badge badge-subtle theme-secondary">Draft</span></td>
+          <td>2026-06-21</td>
+          <td class="num">£640.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2047</th>
+          <td>Pemberton Civils</td>
+          <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+          <td>2026-06-25</td>
+          <td class="num">£19,875.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2048</th>
+          <td>Sable Interiors</td>
+          <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+          <td>2026-07-01</td>
+          <td class="num">£3,405.60</td>
+        </tr>
       </tbody>
     </table>
   </div>
 </div>
-<p class="fs-sm fg-3 mt-4 mb-0">
-  Amount sorts numerically because the header carries <code>data-sort-type="num"</code>;
-  everything else sorts as text.
-</p>
+<p class="visually-hidden" role="status" data-sort-status></p>
+<!-- /snippet:html -->
+<p class="fs-sm fg-2 mt-5 mb-0">Amount is compared as a number because its button carries <code>data-sort="number"</code>. The other columns are compared as text.</p>
   </div>
 </main>
 
+<script type="module" data-snippet>
+const compare = {
+  text: new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare,
+  // Drop currency signs and thousands separators before comparing
+  number: (a, b) => Number(a.replace(/[^\d.-]/g, '')) - Number(b.replace(/[^\d.-]/g, ''))
+}
+
+document.querySelectorAll('table[data-sortable]').forEach((table) => {
+  const body = table.tBodies[0]
+  const status = document.querySelector('[data-sort-status]')
+
+  table.tHead.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-sort]')
+    if (!button) return
+
+    const header = button.closest('th')
+    const order = header.ariaSort === 'ascending' ? 'descending' : 'ascending'
+    const sign = order === 'ascending' ? 1 : -1
+    const text = (row) => row.cells[header.cellIndex].textContent.trim()
+
+    body.append(...[...body.rows].sort((a, b) => sign * compare[button.dataset.sort](text(a), text(b))))
+
+    // Only the sorted column carries aria-sort
+    table.tHead.querySelectorAll('[aria-sort]').forEach((th) => th.removeAttribute('aria-sort'))
+    header.setAttribute('aria-sort', order)
+    status.textContent = `Sorted by ${button.textContent.trim()}, ${order}`
+  })
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

@@ -5,19 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sizes &amp; fullscreen — Bootstrap 6 Dialogs & Drawers</title>
 <meta name="description" content=".dialog-sm through .dialog-xl, plus .dialog-fullscreen for the takeover pattern. A free Bootstrap 6 dialog example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Brand colour. Bootstrap 6 reads a family of --bs-primary-* tokens, so each one is derived from --brand. */
+:root {
+  --brand: oklch(56% 0.15 25);
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-fg: light-dark(color-mix(in oklab, var(--brand), black 14%), color-mix(in oklab, var(--brand), white 40%));
+  --bs-primary-focus-ring: light-dark(color-mix(in oklab, var(--brand), white 15%), color-mix(in oklab, var(--brand), white 40%));
+}
+
+/* Alpha 2 masks the close icon and cuts its focus ring off with it, so focus is shown by size and colour. */
+.btn-close:focus-visible { --bs-btn-close-color: var(--bs-primary-fg); opacity: 1; scale: 1.25; }
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All dialogs</a>
-  <span class="fs-sm fw-semibold ms-3">Sizes &amp; fullscreen</span>
+  <span class="fs-sm fw-semibold ms-2">Sizes &amp; fullscreen</span>
   <span class="fs-xs fg-3 d-none md:d-inline">3 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../02-scrollable/index.html" aria-label="Previous">&#8249;</a>
     <a class="btn-icon btn-sm" href="../04-form/index.html" aria-label="Next">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -30,91 +41,84 @@
 <main class="variant-stage">
   <div class="variant-inner is-wide">
     <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Sizes</h1>
-<p class="fg-2 mb-5">Four widths and a fullscreen takeover.</p>
-<div class="trigger-grid mb-5">
-  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgSm">Small</button>
-  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgMd">Default</button>
-  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgLg">Large</button>
-  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgXl">Extra large</button>
-  <button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgFull">Fullscreen</button>
-</div>
-<div class="note fs-sm">
-  <p class="mb-0">Fullscreen is the right call for anything that is really a page
-  in disguise — an editor, a media picker, a multi-step flow. If a visitor could
-  reasonably want to deep-link to it, it should be a route instead.</p>
-</div>
-<dialog class="dialog dialog-sm" id="dlgSm" aria-labelledby="dlgSmLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgSmLabel">Small</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <p class='fg-2 mb-0'>Good for a single confirmation.</p>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Save changes</button>
-  </div>
-</dialog>
-<dialog class="dialog" id="dlgMd" aria-labelledby="dlgMdLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgMdLabel">Default</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <p class='fg-2 mb-0'>The default width suits most content.</p>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Save changes</button>
-  </div>
-</dialog>
-<dialog class="dialog dialog-lg" id="dlgLg" aria-labelledby="dlgLgLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgLgLabel">Large</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <p class='fg-2 mb-0'>Room for a form in two columns.</p>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Save changes</button>
-  </div>
-</dialog>
-<dialog class="dialog dialog-xl" id="dlgXl" aria-labelledby="dlgXlLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgXlLabel">Extra large</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <p class='fg-2 mb-0'>For tables and side-by-side comparisons.</p>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Save changes</button>
-  </div>
-</dialog>
-<dialog class="dialog dialog-fullscreen" id="dlgFull" aria-labelledby="dlgFullLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgFullLabel">Fullscreen</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <div class="filler fg-2">
-    <p>Bootstrap 6 renders dialogs and drawers as native <code>&lt;dialog&gt;</code>
-    elements. That means the browser puts them in the top layer, so they sit above
-    every stacking context on the page without a z-index arms race.</p>
-    <p>It also means focus is trapped for you, Escape closes by default, and the
-    rest of the page is inert while the dialog is open — three things that took a
-    surprising amount of JavaScript in v5.</p>
-    <p>The trade is that the markup must actually be a <code>&lt;dialog&gt;</code>.
-    A div with <code>class="dialog"</code> will style correctly and then never
-    open, which is the single most common mistake when porting from v5.</p>
-    <p>Drawers are the same element with a different class. There is no separate
-    offcanvas component any more, and no separate JavaScript for it either.</p>
-</div>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Save changes</button>
-  </div>
-</dialog>
+    <p class="fg-2 mb-6">Four widths and a fullscreen takeover.</p>
+    <!-- snippet:html -->
+    <div class="d-flex flex-wrap gap-3">
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dialog-small">Small</button>
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dialog-default">Default</button>
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dialog-large">Large</button>
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#dialog-wide">Extra large</button>
+      <button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#dialog-full">Fullscreen</button>
+    </div>
+
+    <dialog class="dialog dialog-sm" id="dialog-small" aria-labelledby="dialog-small-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="dialog-small-title">Small</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="fg-2 mb-0">280px wide. Enough for one question and a short answer.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Done</button>
+      </div>
+    </dialog>
+
+    <dialog class="dialog" id="dialog-default" aria-labelledby="dialog-default-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="dialog-default-title">Default</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="fg-2 mb-0">500px wide, with no size class at all. It suits most messages and short forms.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Done</button>
+      </div>
+    </dialog>
+
+    <dialog class="dialog dialog-lg" id="dialog-large" aria-labelledby="dialog-large-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="dialog-large-title">Large</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="fg-2 mb-0">800px wide. Room for a form in two columns or a longer text.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Done</button>
+      </div>
+    </dialog>
+
+    <dialog class="dialog dialog-xl md-down:dialog-fullscreen" id="dialog-wide" aria-labelledby="dialog-wide-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="dialog-wide-title">Extra large</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="fg-2 mb-0">1140px wide, for tables and side-by-side comparisons. Below 768px it fills the screen, because a wide table has no use for margins on a phone.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Done</button>
+      </div>
+    </dialog>
+
+    <dialog class="dialog dialog-fullscreen" id="dialog-full" aria-labelledby="dialog-full-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="dialog-full-title">Fullscreen</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="fg-2 mb-0">Covers the whole window at every size. Use it for an editor, a media picker or a flow with several steps.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Done</button>
+      </div>
+    </dialog>
+    <!-- /snippet:html -->
+    <div class="note fs-sm mt-7">
+      <p class="mb-0">Fullscreen is the right call for anything that is really a page in disguise. If a visitor could reasonably want to link to it, make it a page instead.</p>
+    </div>
   </div>
 </main>
 

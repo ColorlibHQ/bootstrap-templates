@@ -1,6 +1,6 @@
 /*!
  * Bootstrap 6 Cards — component pack
- * Shared chrome for the pack index and each variant page, then the card bits.
+ * Chrome for the pack index and the variant pages. Each card keeps its own CSS in its page, in <style data-snippet>.
  */
 
 :root {
@@ -87,6 +87,19 @@
   border-bottom: 1px solid var(--bs-border-color);
 }
 
+.variant-bar > .fw-semibold { min-width: 0; overflow-wrap: anywhere; }
+
+@media (width < 576px) {
+  .variant-bar { gap: 0.5rem; }
+  .variant-bar > .fw-semibold { margin-inline: 0; font-size: 0.8125rem; }
+}
+
+/* On the narrowest phones the title gets a row of its own, so no word is broken */
+@media (width < 375px) {
+  .variant-bar { flex-wrap: wrap; }
+  .variant-bar > .fw-semibold { order: 1; flex-basis: 100%; padding-inline: 0.5rem; }
+}
+
 .variant-stage {
   min-height: calc(100svh - 4rem);
   display: grid;
@@ -96,77 +109,6 @@
 
 .variant-inner { width: 100%; max-width: 42rem; }
 .variant-inner.is-wide { max-width: 68rem; }
-
-/* ------------------------------------------------------------------- Cards */
-
-/* Media placeholder inside a card. Gradient rather than a bundled photo, so the
-   pack has zero image dependencies and nothing to re-license. */
-.card-media {
-  aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--brand), transparent 55%),
-    color-mix(in oklab, var(--brand), transparent 85%));
-  color: var(--bs-white);
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-
-.card-media-sq { aspect-ratio: 1; }
-
-/* Horizontal card — image beside the body rather than above it. */
-.card-row { display: grid; }
-@media (width >= 576px) { .card-row { grid-template-columns: 12rem 1fr; } }
-.card-row .card-media { aspect-ratio: auto; height: 100%; min-height: 9rem; }
-
-/* Whole-card link. The anchor covers the card via ::after, so the entire
-   surface is clickable while only the title is in the tab order. */
-.card-linked { position: relative; }
-.card-linked .stretched-title::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.card-linked:hover { border-color: color-mix(in oklab, var(--brand), transparent 45%); }
-
-/* Metric card */
-.metric-figure {
-  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.metric-delta { font-size: 0.8125rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.2rem; }
-.metric-up { color: var(--bs-fg-success); }
-.metric-down { color: var(--bs-fg-danger); }
-
-/* Sparkline drawn with a CSS gradient mask — no chart library. */
-.spark { display: flex; align-items: flex-end; gap: 2px; height: 2.5rem; }
-.spark span { flex: 1; border-radius: 2px 2px 0 0; background: color-mix(in oklab, var(--brand), transparent 65%); }
-
-/* Pricing card */
-.price-figure { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-.price-list { list-style: none; padding: 0; }
-.price-list li { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.4rem 0; }
-.price-list svg { flex-shrink: 0; margin-top: 0.15rem; color: var(--bs-fg-success); }
-.card-featured { border-color: var(--bs-primary-base); box-shadow: 0 0 0 1px var(--bs-primary-base); }
-
-/* Product card */
-.product-price { font-weight: 700; font-variant-numeric: tabular-nums; }
-.product-was { text-decoration: line-through; color: var(--bs-fg-3); font-weight: 400; }
-.stars { display: inline-flex; gap: 1px; color: var(--bs-amber-500, #f0b429); }
-.stars svg { width: 0.85rem; height: 0.85rem; }
-
-/* Card grid used by the final variant */
-.card-grid {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-}
 
 @media (prefers-reduced-motion: reduce) {
   .pack-card, .pack-card:hover { transition: none; transform: none; }

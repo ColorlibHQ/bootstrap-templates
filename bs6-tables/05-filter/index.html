@@ -3,21 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search &amp; filter toolbar — Bootstrap 6 Tables</title>
-<meta name="description" content="A search field and a Combobox status filter above the table, with a live result count and an empty state. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<title>Search and filter table — Bootstrap 6 Tables</title>
+<meta name="description" content="A Bootstrap 6 table with a search field, a multi-select status Combobox, a live count and an empty state. No library.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this teal it is 5.5:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(50% 0.11 205);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+.filter-tools {
+  display: grid;
+  gap: 0.75rem;
+  align-items: center;
+  margin-block-end: 1rem;
+}
+
+.filter-tools .form-control {
+  --bs-border-color: var(--bs-gray-500);
+}
+
+@media (width >= 768px) {
+  .filter-tools {
+    grid-template-columns: minmax(0, 1fr) 14rem auto;
+  }
+}
+
+.table-card .table {
+  --bs-table-cell-padding-x: 1rem;
+  --bs-table-cell-padding-y: 0.625rem;
+}
+
+/* Fixed columns, so they keep their width when rows come and go */
+.table {
+  min-width: 42rem;
+  table-layout: fixed;
+}
+
+.table thead th:nth-child(2) {
+  width: 28%;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+/* One line per row; on a narrow screen the table scrolls instead of wrapping */
+.table :is(th, td) {
+  white-space: nowrap;
+}
+
+/* Digits of equal width, so the amounts line up */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Bootstrap's text colour on a subtle green or yellow badge is about 3.6:1. This one is 6:1 or more. */
+.table .badge-subtle {
+  color: var(--bs-theme-fg-emphasis);
+}
+
+/* Collapsed borders add a stray pixel of height, which is enough to make this scroll up and down */
+.table-responsive {
+  overflow-y: hidden;
+}
+
+/* The table scrolls sideways on a phone and can be focused, so arrow keys work too */
+.table-responsive:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: -3px;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Search &amp; filter toolbar</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Search &amp; filter toolbar</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">5 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../04-sortable/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../06-paginated/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,106 +98,168 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner is-wide">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Filterable ledger</h1>
-<p class="fg-2 mb-5">Text search across every cell, plus a status filter. Both narrow the same row set.</p>
-<div class="table-shell" data-filterable>
-  <div class="table-head">
-    <div class="form-control form-adorn" style="flex:1 1 14rem">
-      <div class="form-adorn-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4" stroke-linecap="round"/></svg></div>
-      <input type="search" class="form-ghost" data-filter-text placeholder="Search invoices&#8230;" aria-label="Search invoices">
+  <div class="variant-inner">
+<h2 class="fs-2xl fw-bold mb-1">Filterable ledger</h2>
+<p class="fg-2 mb-5">Search looks at every cell, and the status list takes more than one choice. Both work on the same rows.</p>
+<!-- snippet:html -->
+<div data-filter-table>
+  <div class="filter-tools">
+    <label class="form-control form-adorn">
+      <span class="visually-hidden">Search invoices</span>
+      <span class="form-adorn-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4"/></svg>
+      </span>
+      <input type="search" class="form-ghost" placeholder="Search invoices…" data-filter-text>
+    </label>
+
+    <div class="form-field">
+      <label class="visually-hidden" for="filter-status" id="filter-status-label">Status</label>
+      <button class="form-control combobox-toggle" type="button" id="filter-status" aria-labelledby="filter-status-label filter-status-value" data-bs-toggle="combobox" data-bs-multiple="true" data-bs-name="status" data-bs-placeholder="Any status">
+        <span class="combobox-value" id="filter-status-value">Any status</span>
+        <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 6 4 4 4-4"/></svg>
+      </button>
+      <div class="menu min-w-100" aria-labelledby="filter-status-label">
+        <button class="menu-item" type="button" data-bs-value="paid">
+          Paid
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="pending">
+          Pending
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="overdue">
+          Overdue
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="draft">
+          Draft
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+      </div>
     </div>
-    <div style="flex:0 1 12rem">
-      <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-name="status" data-bs-placeholder="Any status">
-      <span class="combobox-value">Any status</span>
-      <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
-    </button>
-    <div class="menu">
-      <button class="menu-item" type="button" data-bs-value="">Any status</button>
-      <button class="menu-item" type="button" data-bs-value="paid">Paid</button>
-      <button class="menu-item" type="button" data-bs-value="pending">Pending</button>
-      <button class="menu-item" type="button" data-bs-value="overdue">Overdue</button>
-      <button class="menu-item" type="button" data-bs-value="draft">Draft</button>
-    </div>
-    </div>
-    <span class="fs-sm fg-3 ms-auto" data-filter-count>8 of 8</span>
+
+    <p class="fg-2 fs-sm mb-0" role="status" data-filter-count>8 of 8 invoices</p>
   </div>
-  <div class="table-responsive">
-    <table class="table table-hover">
-      <thead>
-        <tr>
-          <th scope="col">Reference</th>
-          <th scope="col">Client</th>
-          <th scope="col">Status</th>
-          <th scope="col">Issued</th>
-          <th scope="col" class="num">Amount</th>
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
+
+  <div class="table-card">
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="invoices-caption">
+      <table class="table table-hover">
+        <caption class="visually-hidden" id="invoices-caption">Invoices, June and July</caption>
+        <thead>
           <tr>
-            <th scope="row" class="fw-normal">INV-2041</th>
-            <td data-cell="Client">Northwind Trading</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-02</td>
-            <td data-cell="Amount" class="num">&pound;4,820.00</td>
+            <th scope="col">Reference</th>
+            <th scope="col">Client</th>
+            <th scope="col">Status</th>
+            <th scope="col">Issued</th>
+            <th scope="col" class="num">Amount</th>
           </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2042</th>
-            <td data-cell="Client">Kestrel Logistics</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-04</td>
-            <td data-cell="Amount" class="num">&pound;12,400.50</td>
+        </thead>
+        <tbody>
+          <tr data-status="paid">
+            <th scope="row">INV-2041</th>
+            <td>Northwind Trading</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-06-02</td>
+            <td class="num">£4,820.00</td>
           </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2043</th>
-            <td data-cell="Client">Lumen Studio</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-09</td>
-            <td data-cell="Amount" class="num">&pound;1,750.00</td>
+          <tr data-status="overdue">
+            <th scope="row">INV-2042</th>
+            <td>Kestrel Logistics</td>
+            <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+            <td>2026-06-04</td>
+            <td class="num">£12,400.50</td>
           </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2044</th>
-            <td data-cell="Client">Fieldstone Group</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-14</td>
-            <td data-cell="Amount" class="num">&pound;8,960.25</td>
+          <tr data-status="paid">
+            <th scope="row">INV-2043</th>
+            <td>Lumen Studio</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-06-09</td>
+            <td class="num">£1,750.00</td>
           </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2045</th>
-            <td data-cell="Client">Ardent Works</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-18</td>
-            <td data-cell="Amount" class="num">&pound;2,310.75</td>
+          <tr data-status="pending">
+            <th scope="row">INV-2044</th>
+            <td>Fieldstone Group</td>
+            <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+            <td>2026-06-14</td>
+            <td class="num">£8,960.25</td>
           </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2046</th>
-            <td data-cell="Client">Halden & Co</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-secondary">Draft</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-21</td>
-            <td data-cell="Amount" class="num">&pound;640.00</td>
+          <tr data-status="paid">
+            <th scope="row">INV-2045</th>
+            <td>Ardent Works</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-06-18</td>
+            <td class="num">£2,310.75</td>
           </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2047</th>
-            <td data-cell="Client">Pemberton Civils</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-25</td>
-            <td data-cell="Amount" class="num">&pound;19,875.00</td>
+          <tr data-status="draft">
+            <th scope="row">INV-2046</th>
+            <td>Halden &amp; Co</td>
+            <td><span class="badge badge-subtle theme-secondary">Draft</span></td>
+            <td>2026-06-21</td>
+            <td class="num">£640.00</td>
           </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2048</th>
-            <td data-cell="Client">Sable Interiors</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-07-01</td>
-            <td data-cell="Amount" class="num">&pound;3,405.60</td>
+          <tr data-status="overdue">
+            <th scope="row">INV-2047</th>
+            <td>Pemberton Civils</td>
+            <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+            <td>2026-06-25</td>
+            <td class="num">£19,875.00</td>
           </tr>
-      </tbody>
-    </table>
+          <tr data-status="pending">
+            <th scope="row">INV-2048</th>
+            <td>Sable Interiors</td>
+            <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+            <td>2026-07-01</td>
+            <td class="num">£3,405.60</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="p-6 text-center" data-filter-empty hidden>
+      <p class="fg-2 mb-3">No invoice matches that search.</p>
+      <button class="btn-outline theme-inverse btn-sm" type="button" data-filter-clear>Clear filters</button>
+    </div>
   </div>
-  <p class="p-5 mb-0 fg-3 text-center" data-filter-empty hidden>Nothing matches that search.</p>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+import { Combobox } from '../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js'
+
+document.querySelectorAll('[data-filter-table]').forEach((root) => {
+  const rows = [...root.querySelectorAll('tbody tr')]
+  const search = root.querySelector('[data-filter-text]')
+  const toggle = root.querySelector('[data-bs-toggle="combobox"]')
+  const status = Combobox.getOrCreateInstance(toggle)
+  const count = root.querySelector('[data-filter-count]')
+  const empty = root.querySelector('[data-filter-empty]')
+
+  const apply = () => {
+    const words = search.value.trim().toLowerCase()
+    const wanted = status.getValues()
+    let shown = 0
+
+    for (const row of rows) {
+      const match = row.textContent.toLowerCase().includes(words) && (!wanted.length || wanted.includes(row.dataset.status))
+      row.hidden = !match
+      shown += match
+    }
+
+    count.textContent = `${shown} of ${rows.length} invoices`
+    empty.hidden = shown > 0
+  }
+
+  search.addEventListener('input', apply)
+  toggle.addEventListener('change.bs.combobox', apply)
+  root.querySelector('[data-filter-clear]').addEventListener('click', () => {
+    search.value = ''
+    status.clear()
+    apply()
+    search.focus()
+  })
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

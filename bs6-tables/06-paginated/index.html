@@ -4,20 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Client-side pagination — Bootstrap 6 Tables</title>
-<meta name="description" content="Three rows a page with real &lt;nav&gt; pagination, a live range readout and disabled end states. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A Bootstrap 6 table split into pages in the browser, with numbered buttons and a live range. No library.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this teal it is 5.5:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(50% 0.11 205);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-fg: light-dark(var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), white 40%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+.table-card .table {
+  --bs-table-cell-padding-x: 1rem;
+  --bs-table-cell-padding-y: 0.625rem;
+}
+
+/* Fixed columns, so they keep their width when rows come and go */
+.table {
+  min-width: 42rem;
+  table-layout: fixed;
+}
+
+.table thead th:nth-child(2) {
+  width: 28%;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+/* One line per row; on a narrow screen the table scrolls instead of wrapping */
+.table :is(th, td) {
+  white-space: nowrap;
+}
+
+.table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-block-start: 1px solid var(--bs-border-color);
+}
+
+.pagination {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Digits of equal width, so the amounts line up */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Bootstrap's text colour on a subtle green or yellow badge is about 3.6:1. This one is 6:1 or more. */
+.table .badge-subtle {
+  color: var(--bs-theme-fg-emphasis);
+}
+
+/* Collapsed borders add a stray pixel of height, which is enough to make this scroll up and down */
+.table-responsive {
+  overflow-y: hidden;
+}
+
+/* The table scrolls sideways on a phone and can be focused, so arrow keys work too */
+.table-responsive:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: -3px;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Client-side pagination</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Client-side pagination</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">6 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../05-filter/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../07-select/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -29,90 +97,175 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Paginated ledger</h1>
-<p class="fg-2 mb-5">Deliberately three per page so the paging is visible with only eight rows.</p>
-<div class="table-shell" data-paginate="3">
-  <div class="table-responsive">
-    <table class="table">
-      <thead>
-        <tr>
-          <th scope="col">Reference</th>
-          <th scope="col">Client</th>
-          <th scope="col">Status</th>
-          <th scope="col">Issued</th>
-          <th scope="col" class="num">Amount</th>
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
+<h2 class="fs-2xl fw-bold mb-1">Paginated ledger</h2>
+<p class="fg-2 mb-5">Twelve rows, four to a page. The page size is one attribute.</p>
+<!-- snippet:html -->
+<div data-page-size="4">
+  <div class="table-card">
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="invoices-caption">
+      <table class="table">
+        <caption class="visually-hidden" id="invoices-caption">Invoices, June and July</caption>
+        <thead>
           <tr>
-            <th scope="row" class="fw-normal">INV-2041</th>
-            <td data-cell="Client">Northwind Trading</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-02</td>
-            <td data-cell="Amount" class="num">&pound;4,820.00</td>
+            <th scope="col">Reference</th>
+            <th scope="col">Client</th>
+            <th scope="col">Status</th>
+            <th scope="col">Issued</th>
+            <th scope="col" class="num">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">INV-2041</th>
+            <td>Northwind Trading</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-06-02</td>
+            <td class="num">£4,820.00</td>
           </tr>
           <tr>
-            <th scope="row" class="fw-normal">INV-2042</th>
-            <td data-cell="Client">Kestrel Logistics</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-04</td>
-            <td data-cell="Amount" class="num">&pound;12,400.50</td>
+            <th scope="row">INV-2042</th>
+            <td>Kestrel Logistics</td>
+            <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+            <td>2026-06-04</td>
+            <td class="num">£12,400.50</td>
           </tr>
           <tr>
-            <th scope="row" class="fw-normal">INV-2043</th>
-            <td data-cell="Client">Lumen Studio</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-09</td>
-            <td data-cell="Amount" class="num">&pound;1,750.00</td>
+            <th scope="row">INV-2043</th>
+            <td>Lumen Studio</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-06-09</td>
+            <td class="num">£1,750.00</td>
           </tr>
           <tr>
-            <th scope="row" class="fw-normal">INV-2044</th>
-            <td data-cell="Client">Fieldstone Group</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-14</td>
-            <td data-cell="Amount" class="num">&pound;8,960.25</td>
+            <th scope="row">INV-2044</th>
+            <td>Fieldstone Group</td>
+            <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+            <td>2026-06-14</td>
+            <td class="num">£8,960.25</td>
           </tr>
           <tr>
-            <th scope="row" class="fw-normal">INV-2045</th>
-            <td data-cell="Client">Ardent Works</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-18</td>
-            <td data-cell="Amount" class="num">&pound;2,310.75</td>
+            <th scope="row">INV-2045</th>
+            <td>Ardent Works</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-06-18</td>
+            <td class="num">£2,310.75</td>
           </tr>
           <tr>
-            <th scope="row" class="fw-normal">INV-2046</th>
-            <td data-cell="Client">Halden & Co</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-secondary">Draft</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-21</td>
-            <td data-cell="Amount" class="num">&pound;640.00</td>
+            <th scope="row">INV-2046</th>
+            <td>Halden &amp; Co</td>
+            <td><span class="badge badge-subtle theme-secondary">Draft</span></td>
+            <td>2026-06-21</td>
+            <td class="num">£640.00</td>
           </tr>
           <tr>
-            <th scope="row" class="fw-normal">INV-2047</th>
-            <td data-cell="Client">Pemberton Civils</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-25</td>
-            <td data-cell="Amount" class="num">&pound;19,875.00</td>
+            <th scope="row">INV-2047</th>
+            <td>Pemberton Civils</td>
+            <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+            <td>2026-06-25</td>
+            <td class="num">£19,875.00</td>
           </tr>
           <tr>
-            <th scope="row" class="fw-normal">INV-2048</th>
-            <td data-cell="Client">Sable Interiors</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-07-01</td>
-            <td data-cell="Amount" class="num">&pound;3,405.60</td>
+            <th scope="row">INV-2048</th>
+            <td>Sable Interiors</td>
+            <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+            <td>2026-07-01</td>
+            <td class="num">£3,405.60</td>
           </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="table-foot">
-    <span class="fs-sm fg-3" data-page-range>Showing 1&#8211;3 of 8</span>
-    <nav aria-label="Invoice pages">
-      <ul class="pagination pagination-sm mb-0" data-page-list></ul>
-    </nav>
+          <tr>
+            <th scope="row">INV-2049</th>
+            <td>Marlow Print</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-07-03</td>
+            <td class="num">£985.00</td>
+          </tr>
+          <tr>
+            <th scope="row">INV-2050</th>
+            <td>Tidewater Cafe</td>
+            <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+            <td>2026-07-08</td>
+            <td class="num">£1,240.40</td>
+          </tr>
+          <tr>
+            <th scope="row">INV-2051</th>
+            <td>Orchard Dental</td>
+            <td><span class="badge badge-subtle theme-success">Paid</span></td>
+            <td>2026-07-10</td>
+            <td class="num">£5,130.00</td>
+          </tr>
+          <tr>
+            <th scope="row">INV-2052</th>
+            <td>Copperline Electrical</td>
+            <td><span class="badge badge-subtle theme-secondary">Draft</span></td>
+            <td>2026-07-15</td>
+            <td class="num">£7,615.90</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-foot">
+      <p class="fg-2 fs-sm mb-0" role="status" data-page-range>12 invoices</p>
+      <nav aria-label="Invoice pages">
+        <ul class="pagination pagination-sm mb-0" data-page-list></ul>
+      </nav>
+    </div>
   </div>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+document.querySelectorAll('[data-page-size]').forEach((root) => {
+  const rows = [...root.querySelectorAll('tbody tr')]
+  if (!rows.length) return
+
+  const size = Number(root.dataset.pageSize)
+  const last = Math.ceil(rows.length / size)
+  const list = root.querySelector('[data-page-list]')
+  const range = root.querySelector('[data-page-range]')
+
+  const item = (page, label, name) => {
+    const li = document.createElement('li')
+    li.className = 'page-item'
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'page-link'
+    button.textContent = label
+    button.setAttribute('aria-label', name)
+    button.addEventListener('click', () => show(page()))
+    li.append(button)
+    list.append(li)
+    return button
+  }
+
+  let current = 1
+  const previous = item(() => current - 1, 'Previous', 'Previous page')
+  const numbers = Array.from({ length: last }, (_, i) => item(() => i + 1, String(i + 1), `Page ${i + 1}`))
+  const next = item(() => current + 1, 'Next', 'Next page')
+
+  function show (page) {
+    current = page
+    const first = (page - 1) * size
+    rows.forEach((row, i) => { row.hidden = i < first || i >= first + size })
+    range.textContent = `Showing ${first + 1} to ${Math.min(first + size, rows.length)} of ${rows.length}`
+
+    numbers.forEach((button, i) => {
+      button.classList.toggle('active', i + 1 === page)
+      button.removeAttribute('aria-current')
+    })
+    numbers[page - 1].setAttribute('aria-current', 'page')
+
+    for (const [button, end] of [[previous, 1], [next, last]]) {
+      // A disabled button loses focus, so hand it to the current page first
+      if (page === end && button === document.activeElement) numbers[page - 1].focus()
+      button.disabled = page === end
+      button.classList.toggle('disabled', page === end)
+    }
+  }
+
+  show(1)
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

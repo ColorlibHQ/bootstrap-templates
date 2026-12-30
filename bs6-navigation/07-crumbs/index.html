@@ -4,22 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Breadcrumbs and pagination — Bootstrap 6 Navigation</title>
-<meta name="description" content="Both changed in v6: links take .breadcrumb-link, and separators are real .breadcrumb-divider elements rather than ::before pseudo-elements. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="Bootstrap 6 breadcrumbs with the new divider element, and pagination that shortens itself on small screens. Free code, no JavaScript.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this green it is 5.8:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(48% 0.13 175);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-fg: light-dark(var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), white 40%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+/* Line the first crumb up with the content below it */
+.breadcrumb {
+  margin-inline-start: -0.75rem;
+}
+
+/* On a narrow screen keep Previous, the current page and Next */
+@media (width < 576px) {
+  .page-number {
+    display: none;
+  }
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
-  <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">Breadcrumbs and pagination</span>
+  <a class="btn-text btn-sm" href="../index.html">&#8592; All navigation</a>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Breadcrumbs and pagination</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">7 of 8</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
-    <a class="btn-icon btn-sm" href="../06-centered/index.html" aria-label="Previous form">&#8249;</a>
-    <a class="btn-icon btn-sm" href="../08-scrollspy/index.html" aria-label="Next form">&#8250;</a>
+  <div class="d-flex align-items-center gap-2 ms-auto">
+    <a class="btn-icon btn-sm" href="../06-centered/index.html" aria-label="Previous example">&#8249;</a>
+    <a class="btn-icon btn-sm" href="../08-scrollspy/index.html" aria-label="Next example">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
   <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1m11-4-1 1M5 11l-1 1m0-8 1 1m6 6 1 1"/></svg>
   <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
@@ -29,30 +49,46 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <div class="demo-frame p-5">
-  <nav aria-label="breadcrumb" class="mb-5">
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
-      <li class="breadcrumb-divider">/</li>
-      <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Workspace</a></li>
-      <li class="breadcrumb-divider">/</li>
-      <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Releases</a></li>
-      <li class="breadcrumb-divider">/</li>
-      <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active" href="#">v2.4.0</a></li>
-    </ol>
-  </nav>
-  <div class="fake-page rounded-4 mb-5"><div class="fake-line" style="width:60%"></div><div class="fake-line" style="width:45%"></div></div>
-  <nav aria-label="Pages">
-    <ul class="pagination mb-0">
-      <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-      <li class="page-item"><a class="page-link active" aria-current="page" href="#">1</a></li>
-      <li class="page-item"><a class="page-link" href="#">2</a></li>
-      <li class="page-item"><a class="page-link" href="#">3</a></li>
-      <li class="page-item"><a class="page-link" href="#">Next</a></li>
-    </ul>
-  </nav>
+<div class="demo-frame p-6">
+<!-- snippet:html -->
+<nav class="mb-4" aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+    <li class="breadcrumb-divider" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Workspace</a></li>
+    <li class="breadcrumb-divider" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><a class="breadcrumb-link active" aria-current="page" href="#">Releases</a></li>
+  </ol>
+</nav>
+
+<h2 class="fs-2xl fw-bold mb-5">Releases</h2>
+<ul class="list-group mb-5">
+  <li class="list-group-item"><a class="fw-semibold me-2" href="#">v2.4.0</a> <span class="fg-2">Saved filters, and a compact row height</span></li>
+  <li class="list-group-item"><a class="fw-semibold me-2" href="#">v2.3.2</a> <span class="fg-2">Fixes an export that left out the last row</span></li>
+  <li class="list-group-item"><a class="fw-semibold me-2" href="#">v2.3.1</a> <span class="fg-2">Keyboard focus stays in place after saving</span></li>
+  <li class="list-group-item"><a class="fw-semibold me-2" href="#">v2.3.0</a> <span class="fg-2">Boards with more than 500 cards open faster</span></li>
+</ul>
+
+<nav class="d-flex flex-wrap align-items-center justify-content-between gap-3" aria-label="Pages of releases">
+  <p class="fg-2 fs-sm mb-0">Showing 9 to 12 of 46</p>
+  <ul class="pagination mb-0">
+    <li class="page-item">
+      <a class="page-link gap-1" href="#" rel="prev"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg> Previous</a>
+    </li>
+    <li class="page-item page-number"><a class="page-link" href="#" aria-label="Page 1">1</a></li>
+    <li class="page-item page-number"><a class="page-link" href="#" aria-label="Page 2">2</a></li>
+    <li class="page-item"><a class="page-link active" href="#" aria-label="Page 3" aria-current="page">3</a></li>
+    <li class="page-item page-number"><a class="page-link" href="#" aria-label="Page 4">4</a></li>
+    <li class="page-item page-number" aria-hidden="true"><span class="page-link">…</span></li>
+    <li class="page-item page-number"><a class="page-link" href="#" aria-label="Page 12">12</a></li>
+    <li class="page-item">
+      <a class="page-link gap-1" href="#" rel="next">Next <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+    </li>
+  </ul>
+</nav>
+<!-- /snippet:html -->
 </div>
-<p class="demo-note">Because the divider is a real element you can put anything in it &#8212; a slash, a chevron SVG, or nothing at all for a spaced look.</p>
+<p class="demo-note">In v6 the link takes <code>.breadcrumb-link</code> and the separator is a real element, <code>.breadcrumb-divider</code>. Leave it empty for the chevron, or put a slash or an SVG in it.</p>
   </div>
 </main>
 

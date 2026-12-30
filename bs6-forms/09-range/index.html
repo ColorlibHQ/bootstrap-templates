@@ -4,20 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quote calculator — Bootstrap 6 Forms</title>
-<meta name="description" content="Range sliders with live value bubbles driving a running estimate — no plugin, no chart library. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A Bootstrap 6 quote calculator: three Range sliders with value bubbles, read-outs with units and a running estimate.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this blue it is 5.6:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(52% 0.15 262);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+/* A Bootstrap .card with a reading width and its own padding. */
+.form-card {
+  --bs-card-box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 22%);
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.form-card h2 {
+  letter-spacing: -0.02em;
+}
+
+/* Room for the value bubble, which sits above the track and would cover the label. */
+.form-card .form-range {
+  --bs-range-track-bg: var(--bs-bg-4);
+  --bs-range-thumb-width: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.quote-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bs-bg-1);
+  border-radius: var(--bs-radius-5);
+}
+
+/* Bootstrap makes output an inline-block, and Safari then lifts the sum off the text line. */
+.quote-total output {
+  display: inline;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">Quote calculator</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Quote calculator</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">9 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../08-chips/index.html" aria-label="Previous form">&#8249;</a>
     <a class="btn-icon btn-sm" href="../10-floating/index.html" aria-label="Next form">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,41 +70,76 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner">
-    <div class="form-shell">
-  <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Estimate your project</h1>
-  <p class="fg-2 mb-6">Rough numbers. We&#8217;ll confirm everything before anything is agreed.</p>
-  <form class="vstack gap-5" data-demo-form novalidate>
+  <div class="variant-inner" data-demo-form data-done-text="Sent ✓">
+<!-- snippet:html -->
+<div class="card form-card">
+  <h2 class="fs-2xl fw-bold mb-1">Estimate your project</h2>
+  <p class="fg-2 mb-5">Rough numbers. We’ll confirm everything before anything is agreed.</p>
+
+  <form class="vstack gap-4" action="#" method="post" data-quote data-page-rate="1.2" data-rush-weeks="6" data-rush-rate="0.25">
     <div>
-      <label class="form-label" for="s9pages">Number of pages</label>
-      <div class="form-range" data-bs-bubble>
-        <input type="range" class="form-range-input" id="s9pages" min="1" max="40" value="8"
-               data-range-out="s9pagesOut" aria-label="Number of pages">
+      <label class="form-label" for="quote-pages">Number of pages</label>
+      <div class="form-range" data-bs-bubble="true">
+        <input type="range" class="form-range-input" id="quote-pages" name="pages" min="1" max="40" value="8" data-suffix=" pages" data-suffix-one=" page">
       </div>
-      <p class="fs-xs fg-3 mb-0"><strong class="fg-1" id="s9pagesOut">8</strong> pages</p>
+      <p class="fs-sm fg-2 mb-0"><strong class="fg-1" data-readout>8 pages</strong> designed and built</p>
     </div>
+
     <div>
-      <label class="form-label" for="s9weeks">Timeline</label>
-      <div class="form-range" data-bs-bubble>
-        <input type="range" class="form-range-input" id="s9weeks" min="2" max="26" value="8"
-               data-range-out="s9weeksOut" data-range-suffix=" weeks" aria-label="Timeline in weeks">
+      <label class="form-label" for="quote-weeks">Timeline</label>
+      <div class="form-range" data-bs-bubble="true">
+        <input type="range" class="form-range-input" id="quote-weeks" name="weeks" min="2" max="26" value="8" data-suffix=" weeks">
       </div>
-      <p class="fs-xs fg-3 mb-0"><strong class="fg-1" id="s9weeksOut">8 weeks</strong> from kick-off</p>
+      <p class="fs-sm fg-2 mb-0"><strong class="fg-1" data-readout>8 weeks</strong> from kick-off</p>
     </div>
+
     <div>
-      <label class="form-label" for="s9budget">Budget</label>
-      <div class="form-range" data-bs-bubble>
-        <input type="range" class="form-range-input" id="s9budget" min="5" max="120" step="5" value="35"
-               data-range-out="s9budgetOut" data-range-prefix="£" data-range-suffix="k" aria-label="Budget">
+      <label class="form-label" for="quote-budget">Budget</label>
+      <div class="form-range" data-bs-bubble="true">
+        <input type="range" class="form-range-input" id="quote-budget" name="budget" min="5" max="120" step="5" value="35" data-prefix="£" data-suffix="k">
       </div>
-      <p class="fs-xs fg-3 mb-0">Around <strong class="fg-1" id="s9budgetOut">£35k</strong></p>
+      <p class="fs-sm fg-2 mb-0">Around <strong class="fg-1" data-readout>£35k</strong></p>
     </div>
-    <div><button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Sent &#10003;">Send for a quote</button></div>
+
+    <p class="quote-total mb-0">
+      <span>Estimate <output class="fs-lg fw-bold" for="quote-pages quote-weeks" data-total>£9.6k</output></span>
+      <span class="fs-sm fg-2" data-note>Within your budget</span>
+    </p>
+
+    <div><button class="btn-solid theme-primary btn-lg" type="submit">Send for a quote</button></div>
   </form>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+// Read-outs with units, and a running estimate. The rates are data attributes on the form.
+document.querySelectorAll('[data-quote]').forEach((form) => {
+  const { pages, weeks, budget } = form.elements
+  const total = form.querySelector('[data-total]')
+  const note = form.querySelector('[data-note]')
+
+  const update = () => {
+    form.querySelectorAll('.form-range-input').forEach((input) => {
+      const { prefix = '', suffix = '', suffixOne = suffix } = input.dataset
+      const text = `${prefix}${input.value}${input.value === '1' ? suffixOne : suffix}`
+      input.setAttribute('aria-valuetext', text)
+      input.closest('.form-range').parentElement.querySelector('[data-readout]').textContent = text
+    })
+
+    const { pageRate, rushWeeks, rushRate } = form.dataset
+    const rush = Number(weeks.value) < Number(rushWeeks)
+    const cost = pages.value * pageRate * (rush ? 1 + Number(rushRate) : 1)
+    total.textContent = `£${cost.toLocaleString('en-GB', { maximumFractionDigits: 1 })}k`
+    note.textContent = [cost > budget.value ? 'Above your budget' : 'Within your budget', rush && 'includes a short-notice rate'].filter(Boolean).join(', ')
+  }
+
+  form.addEventListener('input', update)
+  form.addEventListener('reset', () => setTimeout(update))
+  update()
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

@@ -4,22 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dropdown menus — Bootstrap 6 Navigation</title>
-<meta name="description" content="Dropdown is now Menu. No .dropdown wrapper, no .dropdown-toggle — the toggle and the .menu are siblings, positioned by Floating UI. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="Bootstrap 6 dropdown menus in a navbar: icons and descriptions, a submenu and an account menu, all on the Menu component. Free code.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this green it is 5.8:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(48% 0.13 175);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-fg: light-dark(var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), white 40%));
+  --bs-primary-bg-subtle: light-dark(color-mix(in oklab, var(--bs-primary-base), white 88%), color-mix(in oklab, var(--bs-primary-base), black 55%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+.site-nav {
+  border-block-end: 1px solid var(--bs-border-color);
+}
+
+.product-menu {
+  --bs-menu-min-width: 16rem;
+}
+
+.site-nav .nav-link[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav .nav-link svg {
+    transition: rotate 0.15s ease;
+  }
+}
+
+/* Inside the open drawer a menu pushes the links below it down instead of covering them.
+   !important is needed because Bootstrap writes the floating position as an inline style. */
+.site-nav .drawer[open] .navbar-nav {
+  --bs-nav-link-justify: space-between;
+}
+
+.site-nav .drawer[open] .nav-item {
+  flex-direction: column;
+}
+
+.site-nav .drawer[open] .menu {
+  --bs-menu-box-shadow: none;
+  --bs-menu-border-width: 0;
+  position: static !important;
+  max-width: none;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
-  <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">Dropdown menus</span>
+  <a class="btn-text btn-sm" href="../index.html">&#8592; All navigation</a>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Dropdown menus</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">2 of 8</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
-    <a class="btn-icon btn-sm" href="../01-navbar/index.html" aria-label="Previous form">&#8249;</a>
-    <a class="btn-icon btn-sm" href="../03-overflow/index.html" aria-label="Next form">&#8250;</a>
+  <div class="d-flex align-items-center gap-2 ms-auto">
+    <a class="btn-icon btn-sm" href="../01-navbar/index.html" aria-label="Previous example">&#8249;</a>
+    <a class="btn-icon btn-sm" href="../03-overflow/index.html" aria-label="Next example">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
   <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1m11-4-1 1M5 11l-1 1m0-8 1 1m6 6 1 1"/></svg>
   <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
@@ -29,41 +73,119 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <div class="demo-frame">
-  <nav class="navbar lg:navbar-expand" aria-label="Example">
-    <div class="container-fluid">
-      <a class="navbar-brand fw-semibold" href="#">Kestrel</a>
-      <ul class="nav navbar-nav ms-5 me-auto d-none lg:d-flex">
-        <li class="nav-item">
-          <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Product
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-          </button>
-          <div class="menu">
-            <a class="menu-item" href="#">Overview</a><a class="menu-item" href="#">Integrations</a>
-            <a class="menu-item" href="#">Changelog</a><hr class="menu-divider"><a class="menu-item" href="#">Roadmap</a>
-          </div>
-        </li>
-        <li class="nav-item">
-          <button class="nav-link" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">Resources
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-          </button>
-          <div class="menu">
-            <a class="menu-item" href="#">Documentation</a><a class="menu-item" href="#">API reference</a><a class="menu-item" href="#">Community</a>
-          </div>
-        </li>
-      </ul>
-      <div class="d-flex gap-3 ms-auto">
-        <button class="btn-icon" type="button" data-bs-toggle="menu" aria-expanded="false" aria-label="Account"><span class="avatar avatar-sm"><span class="avatar-initials">PN</span></span></button>
-        <div class="menu"><a class="menu-item" href="#">Profile</a><a class="menu-item" href="#">Preferences</a><hr class="menu-divider"><a class="menu-item" href="#">Sign out</a></div>
+<div class="demo-frame">
+<!-- snippet:html -->
+<nav class="navbar md:navbar-expand site-nav" aria-label="Main">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-semibold" href="#">Kestrel</a>
+
+    <!-- One list of links: a drawer on small screens, part of the bar from md up -->
+    <dialog class="drawer drawer-end" id="siteMenu" aria-labelledby="siteMenuTitle">
+      <div class="drawer-header">
+        <h2 class="drawer-title fs-lg" id="siteMenuTitle">Menu</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close menu"></button>
       </div>
+      <div class="drawer-body">
+        <ul class="nav navbar-nav">
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Product
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </button>
+            <div class="menu product-menu">
+              <a class="menu-item" href="#">
+                <svg class="menu-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="3.5" height="11" rx="1"/><rect x="6.5" y="2.5" width="3.5" height="7" rx="1"/><rect x="11" y="2.5" width="3" height="9" rx="1"/></svg>
+                <span class="menu-item-content">
+                  Boards
+                  <span class="menu-item-description">Plan the week in columns</span>
+                </span>
+              </a>
+              <a class="menu-item" href="#">
+                <svg class="menu-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5h7M5 8h7M8 12.5h6"/></svg>
+                <span class="menu-item-content">
+                  Timelines
+                  <span class="menu-item-description">See what depends on what</span>
+                </span>
+              </a>
+              <a class="menu-item" href="#">
+                <svg class="menu-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5v-4M6.5 13.5v-9M10.5 13.5v-6M14 13.5v-11"/></svg>
+                <span class="menu-item-content">
+                  Reports
+                  <span class="menu-item-description">Cycle time and workload</span>
+                </span>
+              </a>
+              <hr class="menu-divider">
+              <a class="menu-item" href="#">All features</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Resources
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="#">Documentation</a>
+              <a class="menu-item" href="#">API reference</a>
+              <div class="submenu">
+                <button class="menu-item" type="button">Community</button>
+                <div class="menu">
+                  <a class="menu-item" href="#">Forum</a>
+                  <a class="menu-item" href="#">Events</a>
+                  <a class="menu-item" href="#">Contributors</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+        </ul>
+      </div>
+    </dialog>
+
+    <div class="d-flex align-items-center gap-2 ms-auto">
+      <button class="btn-icon" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Account">
+        <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">PN</span>
+      </button>
+      <div class="menu">
+        <span class="menu-text">Signed in as <strong>Priya Nair</strong></span>
+        <hr class="menu-divider">
+        <a class="menu-item" href="#">Profile</a>
+        <a class="menu-item" href="#">Preferences</a>
+        <hr class="menu-divider">
+        <button class="menu-item" type="button">Sign out</button>
+      </div>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
     </div>
-  </nav>
-  <div class="fake-page"><div class="fake-line" style="width:70%"></div><div class="fake-line" style="width:50%"></div></div>
+  </div>
+</nav>
+<!-- /snippet:html -->
+<div class="fake-page" aria-hidden="true"><div class="fake-line" style="width:70%"></div><div class="fake-line" style="width:50%"></div><div class="fake-line" style="width:64%"></div><div class="fake-line" style="width:38%"></div><div class="fake-line" style="width:58%"></div><div class="fake-line" style="width:44%"></div></div>
 </div>
-<p class="demo-note">Direction is controlled by <code>data-bs-placement</code> rather than <code>.dropup</code> / <code>.dropend</code> wrappers. Events renamed to <code>*.bs.menu</code>, and the JS export is <code>Menu</code>, not <code>Dropdown</code>.</p>
+<p class="demo-note">Dropdown is called Menu in v6. There is no <code>.dropdown</code> wrapper: the toggle and the <code>.menu</code> sit next to each other. Direction comes from <code>data-bs-placement</code>, events end in <code>.bs.menu</code>, and <code>.submenu</code> adds a second level.</p>
   </div>
 </main>
 
+<script type="module" data-snippet>
+// Above the breakpoint the drawer is drawn as part of the bar. A closed <dialog> would still be
+// announced as a dialog there, so drop the role and the name until it is a drawer again.
+const drawer = document.getElementById('siteMenu')
+const title = drawer.getAttribute('aria-labelledby')
+
+const syncRole = () => {
+  const inline = !drawer.open && getComputedStyle(drawer).position === 'static'
+  if (inline) {
+    drawer.setAttribute('role', 'presentation')
+    drawer.removeAttribute('aria-labelledby')
+  } else {
+    drawer.removeAttribute('role')
+    drawer.setAttribute('aria-labelledby', title)
+  }
+}
+
+new ResizeObserver(syncRole).observe(drawer.parentElement)
+drawer.addEventListener('close', syncRole)
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

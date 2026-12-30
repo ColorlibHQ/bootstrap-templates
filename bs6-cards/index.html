@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bootstrap 6 Cards — 10 Free Bootstrap 6 Card Templates</title>
 <meta name="description" content="Ten free Bootstrap 6 card templates — content, media, horizontal, pricing, profile, metric with sparkline, product, article, whole-card link and a responsive auto-fill grid. No images to license, no build step.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#cards">Skip to the cards</a>
+<a class="visually-hidden-focusable btn-solid theme-primary m-2" href="#cards">Skip to the cards</a>
 
 <div class="pack-head">
   <div class="container">
-    <div class="d-flex flex-wrap align-items-start gap-4">
+    <div class="d-flex flex-wrap align-items-start gap-3">
       <div class="me-auto" style="max-width:44rem">
-        <span class="badge badge-subtle theme-primary mb-4">Bootstrap 6.0.0-alpha1</span>
-        <h1 class="fs-4xl fw-bold mb-4" style="letter-spacing:-.03em">Bootstrap 6 Cards</h1>
+        <span class="badge badge-subtle theme-primary mb-3">Bootstrap 6.0.0-alpha.2</span>
+        <h1 class="fs-4xl fw-bold mb-3" style="letter-spacing:-.03em">Bootstrap 6 Cards</h1>
         <p class="fs-lg fg-2 mb-0">
           Ten card patterns covering what projects actually reach for &#8212; content,
           media, horizontal, pricing, profile, dashboard metrics, product, article,
@@ -60,7 +58,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">03</p>
           <h2 class="pack-card-title">Horizontal card</h2>
-          <p class="fg-2 fs-sm mb-0">Media beside the body instead of above it, collapsing to stacked below the breakpoint.</p>
+          <p class="fg-2 fs-sm mb-0">Built on the new <code>.card-row</code>: image beside the text, stacked again on phones.</p>
         </div>
       </a>
       <a class="pack-card" href="04-pricing/index.html">
@@ -68,7 +66,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">04</p>
           <h2 class="pack-card-title">Pricing cards</h2>
-          <p class="fg-2 fs-sm mb-0">Three tiers with the middle one marked. The featured card is outlined rather than scaled, so nothing shifts on hover.</p>
+          <p class="fg-2 fs-sm mb-0">Three tiers with the middle one marked. The featured card is outlined rather than scaled, so nothing shifts.</p>
         </div>
       </a>
       <a class="pack-card" href="05-profile/index.html">
@@ -84,7 +82,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">06</p>
           <h2 class="pack-card-title">Metric cards</h2>
-          <p class="fg-2 fs-sm mb-0">Dashboard tiles with a figure, a direction-of-travel delta and a CSS sparkline &#8212; no chart library.</p>
+          <p class="fg-2 fs-sm mb-0">Dashboard tiles with a figure, the change since last month and a CSS sparkline &#8212; no chart library.</p>
         </div>
       </a>
       <a class="pack-card" href="07-product/index.html">
@@ -92,7 +90,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">07</p>
           <h2 class="pack-card-title">Product card</h2>
-          <p class="fg-2 fs-sm mb-0">Commerce shape &#8212; media, sale badge, rating, struck-through was-price and an add-to-basket action.</p>
+          <p class="fg-2 fs-sm mb-0">Sale, regular and sold-out states, with a star rating drawn to the decimal and a struck-through old price.</p>
         </div>
       </a>
       <a class="pack-card" href="08-article/index.html">
@@ -108,7 +106,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">09</p>
           <h2 class="pack-card-title">Clickable card</h2>
-          <p class="fg-2 fs-sm mb-0">The entire surface is clickable, but only the title is in the tab order &#8212; one link, stretched with a pseudo-element.</p>
+          <p class="fg-2 fs-sm mb-0">The whole surface follows the title link, and a second link inside the card still works.</p>
         </div>
       </a>
       <a class="pack-card" href="10-grid/index.html">
@@ -121,30 +119,36 @@
       </a>
     </div>
 
-    <section class="mt-12" style="max-width:46rem">
-      <h2 class="fs-2xl fw-bold mb-5" style="letter-spacing:-.02em">Using these</h2>
+    <section class="mt-9" style="max-width:46rem">
+      <h2 class="fs-2xl fw-bold mb-4" style="letter-spacing:-.02em">Using these</h2>
       <div class="prose">
-        <p>Each card is a standalone page. Copy the markup out of the one you want
-        and drop it in &#8212; every variant needs only Bootstrap 6&#8217;s CSS. The only
-        JavaScript in this pack is the shared colour-mode toggle.</p>
+        <p>Each card is a standalone page. Copy the markup between the
+        <code>snippet:html</code> comments and the <code>&lt;style data-snippet&gt;</code> block
+        above it. Bootstrap 6&#8217;s CSS is all they need; the only JavaScript in this
+        pack is the shared colour-mode toggle.</p>
+
+        <h3>Spacing inside a card</h3>
+        <p>In Bootstrap 6 <code>.card-body</code> is a flex column with a gap, and the margins
+        of its direct children are reset. Margin classes on them come on top of that gap, so
+        leave them out and set <code>--bs-card-body-gap</code> when a card needs more air. A badge
+        placed straight in the body needs <code>align-self-start</code>, or it stretches to the
+        full width.</p>
 
         <h3>Making a whole card clickable</h3>
-        <p>Do not wrap the card in an anchor. It swallows any button inside it and
-        gives the link an accessible name made of the entire card&#8217;s text. Put one
-        link on the title and stretch it with a pseudo-element instead &#8212; the whole
-        surface becomes clickable, the tab order stays sane, and the link is
-        announced as its title.</p>
+        <p>Do not wrap the card in an anchor. It gives the link an accessible name made of
+        the entire card&#8217;s text and cannot contain a second link. Put one link on the title
+        and add <code>.stretched-link</code>: the whole surface becomes clickable and the link
+        is announced as its title.</p>
 
         <h3>Equal heights</h3>
-        <p><code>h-100</code> on the card plus <code>d-flex flex-column</code> on the
-        body, then <code>mt-auto</code> on the action. That pins buttons to the
-        bottom so a row of cards with different amounts of copy still lines up.</p>
+        <p><code>h-100</code> on the card, then <code>mt-auto</code> on the action. That pins
+        buttons to the bottom so a row of cards with different amounts of copy still lines
+        up. The body no longer needs any flex classes for it.</p>
 
-        <h3>Media</h3>
-        <p>Give the media area a fixed <code>aspect-ratio</code> and use
-        <code>object-fit: cover</code> on real images. Without it the card resizes
-        as each image decodes, which is most of the layout shift on a typical
-        card grid.</p>
+        <h3>Images</h3>
+        <p>The image areas are placeholders with a fixed <code>aspect-ratio</code>. Give a real
+        <code>&lt;img&gt;</code> the same classes and it is cropped to the same shape, so the
+        card does not resize while the photo loads.</p>
 
         <h3>Grids</h3>
         <p>The last variant uses
@@ -157,10 +161,10 @@
   </div>
 </main>
 
-<footer class="site-footer bg-2 py-7 mt-12">
-  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-4">
+<footer class="site-footer bg-2 py-6 mt-9">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
     <p class="fg-3 fs-xs mb-0">&copy; <span data-year>2026</span> Bootstrap 6 Cards. A free pack for uicookies.</p>
-    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha1</p>
+    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha.2</p>
   </div>
 </footer>
 

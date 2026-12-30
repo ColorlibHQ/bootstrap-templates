@@ -3,21 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sticky header &amp; pinned column — Bootstrap 6 Tables</title>
-<meta name="description" content="A tall, wide table that scrolls inside its own box &#8212; header stuck to the top, reference column pinned to the left. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<title>Sticky header and pinned column — Bootstrap 6 Tables</title>
+<meta name="description" content="A wide Bootstrap 6 table that scrolls in its own box, with the header row and the first column held in place. CSS only.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Focus ring in one theme colour, at 3:1 or better on light and dark backgrounds */
+:root {
+  --bs-primary-focus-ring: color-mix(in oklab, oklch(50% 0.11 205), white 25%);
+}
+
+/* One box scrolls in both directions. Sticky cells stick to its edges. */
+.table-scroll {
+  max-height: 24rem;
+  overflow: auto;
+}
+
+/* Outside the box, because sticky cells would cover a ring drawn inside it */
+.table-scroll:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: 2px;
+}
+
+.table-scroll .table {
+  --bs-table-cell-padding-x: 1rem;
+  --bs-table-cell-padding-y: 0.625rem;
+  min-width: 70rem;
+}
+
+/* A collapsed border does not travel with a sticky cell, so draw the lines as shadows */
+.table-scroll thead th {
+  --bs-table-bg: var(--bs-bg-2);
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  border-block-end: 0;
+  box-shadow: inset 0 -1px 0 var(--bs-border-color);
+}
+
+.table-scroll tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  border-inline-end: 0;
+  box-shadow: inset -1px 0 0 var(--bs-border-color);
+}
+
+/* The corner cell sits above both */
+.table-scroll thead th:first-child {
+  z-index: 2;
+  box-shadow: inset -1px -1px 0 var(--bs-border-color);
+}
+
+/* Solid hover colour, because the pinned cell covers the others */
+.table-scroll tbody tr:hover > * {
+  --bs-table-bg: var(--bs-bg-1);
+  --bs-table-bg-state: transparent;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+/* One line per row, however narrow the box is */
+.table :is(th, td) {
+  white-space: nowrap;
+}
+
+/* Digits of equal width, so the amounts line up */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Bootstrap's text colour on a subtle green or yellow badge is about 3.6:1. This one is 6:1 or more. */
+.table .badge-subtle {
+  color: var(--bs-theme-fg-emphasis);
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Sticky header &amp; pinned column</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Sticky header &amp; pinned column</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">9 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../08-rich/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../10-compare/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,34 +99,163 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner is-wide">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Sticky header, pinned column</h1>
-<p class="fg-2 mb-5">Scroll the box in both directions &#8212; the header row and the reference column stay put.</p>
-<div class="table-shell">
-  <div class="table-scroll table-pin">
-    <table class="table table-sm table-hover mb-0" style="min-width:60rem">
-      <thead>
-        <tr>
-          <th scope="col">Reference</th>
-          <th scope="col">Client</th>
-          <th scope="col">Status</th>
-          <th scope="col">Issued</th>
-          <th scope="col">Due</th>
-          <th scope="col">Terms</th>
-          <th scope="col">Owner</th>
-          <th scope="col" class="num">Net</th>
-          <th scope="col" class="num">VAT</th>
-          <th scope="col" class="num">Gross</th>
-        </tr>
-      </thead>
-      <tbody class="table-group-divider" id="stickyBody"></tbody>
-    </table>
-  </div>
+  <div class="variant-inner">
+<h2 class="fs-2xl fw-bold mb-1">Wide ledger</h2>
+<p class="fg-2 mb-5">Scroll the box in both directions. The header row and the reference column stay put.</p>
+<!-- snippet:html -->
+<div class="table-card table-scroll" tabindex="0" role="region" aria-labelledby="wide-caption">
+  <table class="table table-hover mb-0">
+    <caption class="visually-hidden" id="wide-caption">Invoices with due dates, owners and VAT</caption>
+    <thead>
+      <tr>
+        <th scope="col">Reference</th>
+        <th scope="col">Client</th>
+        <th scope="col">Status</th>
+        <th scope="col">Issued</th>
+        <th scope="col">Due</th>
+        <th scope="col">Owner</th>
+        <th scope="col" class="num">Net</th>
+        <th scope="col" class="num">VAT</th>
+        <th scope="col" class="num">Gross</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">INV-2041</th>
+        <td>Northwind Trading</td>
+        <td><span class="badge badge-subtle theme-success">Paid</span></td>
+        <td>2026-06-02</td>
+        <td>2026-07-02</td>
+        <td>Priya Nair</td>
+        <td class="num">£4,820.00</td>
+        <td class="num">£964.00</td>
+        <td class="num">£5,784.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2042</th>
+        <td>Kestrel Logistics</td>
+        <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+        <td>2026-06-04</td>
+        <td>2026-07-04</td>
+        <td>Marcus Lind</td>
+        <td class="num">£12,400.50</td>
+        <td class="num">£2,480.10</td>
+        <td class="num">£14,880.60</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2043</th>
+        <td>Lumen Studio</td>
+        <td><span class="badge badge-subtle theme-success">Paid</span></td>
+        <td>2026-06-09</td>
+        <td>2026-07-09</td>
+        <td>Dana Reyes</td>
+        <td class="num">£1,750.00</td>
+        <td class="num">£350.00</td>
+        <td class="num">£2,100.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2044</th>
+        <td>Fieldstone Group</td>
+        <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+        <td>2026-06-14</td>
+        <td>2026-07-14</td>
+        <td>Tomas Berg</td>
+        <td class="num">£8,960.25</td>
+        <td class="num">£1,792.05</td>
+        <td class="num">£10,752.30</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2045</th>
+        <td>Ardent Works</td>
+        <td><span class="badge badge-subtle theme-success">Paid</span></td>
+        <td>2026-06-18</td>
+        <td>2026-07-18</td>
+        <td>Priya Nair</td>
+        <td class="num">£2,310.75</td>
+        <td class="num">£462.15</td>
+        <td class="num">£2,772.90</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2046</th>
+        <td>Halden &amp; Co</td>
+        <td><span class="badge badge-subtle theme-secondary">Draft</span></td>
+        <td>2026-06-21</td>
+        <td>2026-07-21</td>
+        <td>Marcus Lind</td>
+        <td class="num">£640.00</td>
+        <td class="num">£128.00</td>
+        <td class="num">£768.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2047</th>
+        <td>Pemberton Civils</td>
+        <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+        <td>2026-06-25</td>
+        <td>2026-07-25</td>
+        <td>Dana Reyes</td>
+        <td class="num">£19,875.00</td>
+        <td class="num">£3,975.00</td>
+        <td class="num">£23,850.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2048</th>
+        <td>Sable Interiors</td>
+        <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+        <td>2026-07-01</td>
+        <td>2026-07-31</td>
+        <td>Tomas Berg</td>
+        <td class="num">£3,405.60</td>
+        <td class="num">£681.12</td>
+        <td class="num">£4,086.72</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2049</th>
+        <td>Marlow Print</td>
+        <td><span class="badge badge-subtle theme-success">Paid</span></td>
+        <td>2026-07-03</td>
+        <td>2026-08-02</td>
+        <td>Priya Nair</td>
+        <td class="num">£985.00</td>
+        <td class="num">£197.00</td>
+        <td class="num">£1,182.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2050</th>
+        <td>Tidewater Cafe</td>
+        <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+        <td>2026-07-08</td>
+        <td>2026-08-07</td>
+        <td>Marcus Lind</td>
+        <td class="num">£1,240.40</td>
+        <td class="num">£248.08</td>
+        <td class="num">£1,488.48</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2051</th>
+        <td>Orchard Dental</td>
+        <td><span class="badge badge-subtle theme-success">Paid</span></td>
+        <td>2026-07-10</td>
+        <td>2026-08-09</td>
+        <td>Dana Reyes</td>
+        <td class="num">£5,130.00</td>
+        <td class="num">£1,026.00</td>
+        <td class="num">£6,156.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2052</th>
+        <td>Copperline Electrical</td>
+        <td><span class="badge badge-subtle theme-secondary">Draft</span></td>
+        <td>2026-07-15</td>
+        <td>2026-08-14</td>
+        <td>Tomas Berg</td>
+        <td class="num">£7,615.90</td>
+        <td class="num">£1,523.18</td>
+        <td class="num">£9,139.08</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
-<p class="fs-sm fg-3 mt-4 mb-0">
-  Rows are generated by the page script purely to make the box tall enough to
-  scroll &#8212; the sticky behaviour itself is pure CSS.
-</p>
+<!-- /snippet:html -->
   </div>
 </main>
 

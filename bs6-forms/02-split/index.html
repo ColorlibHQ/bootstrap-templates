@@ -4,20 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Split brand panel — Bootstrap 6 Forms</title>
-<meta name="description" content="A gradient brand panel beside the fields — the pattern most SaaS sign-up flows land on. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A Bootstrap 6 sign-up card with a gradient brand panel beside the form: name, work email and a Combobox for team size.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this blue it is 5.6:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(52% 0.15 262);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+/* Two panels in one Bootstrap .card: stacked on a phone, side by side from 768px.
+   No overflow: hidden here, because it would cut off the open Combobox menu. */
+.split-form {
+  --split-radius: var(--bs-card-inner-border-radius);
+  display: grid;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.split-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--bs-white);
+  background: linear-gradient(150deg, var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), black 32%));
+  border-radius: var(--split-radius) var(--split-radius) 0 0;
+}
+
+.split-brand h2 {
+  color: inherit;
+  letter-spacing: -0.03em;
+}
+
+.split-brand ul {
+  padding-inline-start: 1.25rem;
+  list-style-type: "✓  ";
+}
+
+.split-brand li + li {
+  margin-top: 0.375rem;
+}
+
+.split-eyebrow {
+  letter-spacing: 0.16em;
+}
+
+.split-body {
+  /* Field outlines that reach 3:1 in light and dark; Bootstrap's default grey is 1.6:1 on white. */
+  --bs-border-color: var(--bs-gray-500);
+  --bs-danger-border: var(--bs-red-500);
+  --bs-danger-focus-ring: color-mix(in oklab, var(--bs-red-500), white 20%);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+@media (width >= 768px) {
+  .split-form {
+    grid-template-columns: 0.85fr 1fr;
+  }
+
+  .split-brand {
+    border-radius: var(--split-radius) 0 0 var(--split-radius);
+  }
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">Split brand panel</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Split brand panel</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">2 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../01-stacked/index.html" aria-label="Previous form">&#8249;</a>
     <a class="btn-icon btn-sm" href="../03-stepper/index.html" aria-label="Next form">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,54 +91,72 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner is-wide">
-    <div class="split-form">
+  <div class="variant-inner is-wide" data-demo-form data-done-text="Workspace created ✓">
+<!-- snippet:html -->
+<div class="card split-form">
   <div class="split-brand">
     <div>
-      <p class="fs-xs mb-5" style="letter-spacing:.16em;text-transform:uppercase;opacity:.8">Start free</p>
-      <h1 class="fs-3xl fw-bold mb-4" style="letter-spacing:-.03em">Fourteen days, no card</h1>
-      <p class="mb-0" style="opacity:.85">Full access to everything. If it isn&#8217;t for you, do nothing and it simply stops.</p>
+      <p class="split-eyebrow fs-xs text-uppercase mb-4">Start free</p>
+      <h2 class="fs-3xl fw-bold mb-3">Fourteen days, no card</h2>
+      <p class="mb-0">Full access to everything. If it isn’t for you, do nothing and it simply stops.</p>
     </div>
-    <ul class="vstack gap-3 fs-sm list-unstyled mb-0" style="opacity:.9">
-      <li>&#10003; Unlimited projects</li>
-      <li>&#10003; Cancel from settings</li>
-      <li>&#10003; No sales call</li>
+    <ul class="fs-sm mb-0">
+      <li>Unlimited projects</li>
+      <li>Cancel from settings</li>
+      <li>No sales call</li>
     </ul>
   </div>
-  <div class="split-body">
-    <form class="vstack gap-5" data-demo-form data-bs-validate novalidate>
-      <div class="form-field">
-        <label class="form-label" for="s2name">Full name</label>
-        <input type="text" class="form-control" id="s2name" required>
-        <div class="invalid-feedback">Required.</div>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="s2email">Work email</label>
-        <div class="form-control form-adorn">
-          <div class="form-adorn-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 4.5L14 4"/></svg></div>
-          <input type="email" class="form-ghost" id="s2email" required>
-        </div>
-      </div>
-      <div>
-        <label class="form-label">Team size</label>
-        <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-name="teamsize" data-bs-placeholder="Choose one…">
-      <span class="combobox-value">Choose one…</span>
-      <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
-    </button>
-    <div class="menu">
-      <button class="menu-item" type="button" data-bs-value="1">Just me</button>
-      <button class="menu-item" type="button" data-bs-value="2">2–10</button>
-      <button class="menu-item" type="button" data-bs-value="3">11–50</button>
-      <button class="menu-item" type="button" data-bs-value="4">50+</button>
+
+  <form class="split-body vstack gap-4" action="#" method="post" data-bs-validate novalidate>
+    <div class="form-field">
+      <label class="form-label" for="signup-name">Full name</label>
+      <input type="text" class="form-control" id="signup-name" name="name" autocomplete="name" aria-describedby="signup-name-error" required>
+      <div class="invalid-feedback" id="signup-name-error">Enter your name.</div>
     </div>
+
+    <div class="form-field">
+      <label class="form-label" for="signup-email">Work email</label>
+      <div class="form-control form-adorn">
+        <div class="form-adorn-icon">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 4.5L14 4"/></svg>
+        </div>
+        <input type="email" class="form-ghost" id="signup-email" name="email" autocomplete="email" aria-describedby="signup-email-error" required>
       </div>
-      <div><button class="btn-solid theme-primary w-100 btn-lg" type="submit" data-done-text="Workspace created &#10003;">Create workspace</button></div>
-    </form>
-  </div>
+      <div class="invalid-feedback" id="signup-email-error">Enter an address like name@example.com.</div>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="signup-team" id="signup-team-label">Team size</label>
+      <button class="form-control combobox-toggle" type="button" id="signup-team" aria-labelledby="signup-team-label signup-team-value" data-bs-toggle="combobox" data-bs-name="team_size" data-bs-placeholder="Choose one…">
+        <span class="combobox-value" id="signup-team-value">Choose one…</span>
+        <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 6 4 4 4-4"/></svg>
+      </button>
+      <div class="menu min-w-100" aria-labelledby="signup-team-label">
+        <button class="menu-item" type="button" data-bs-value="1">Just me</button>
+        <button class="menu-item" type="button" data-bs-value="2-10">2–10</button>
+        <button class="menu-item" type="button" data-bs-value="11-50">11–50</button>
+        <button class="menu-item" type="button" data-bs-value="51+">More than 50</button>
+      </div>
+    </div>
+
+    <div><button class="btn-solid theme-primary w-100 btn-lg" type="submit">Create workspace</button></div>
+  </form>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+// Bootstrap 6 shows .invalid-feedback through :user-invalid, so there are no classes to toggle.
+// All that is left is to stop an incomplete form and take the visitor to the first problem.
+document.querySelectorAll('form[data-bs-validate]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    if (form.checkValidity()) return
+    event.preventDefault()
+    form.querySelector('input:invalid, select:invalid, textarea:invalid').focus()
+  })
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

@@ -4,20 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Striped ledger — Bootstrap 6 Tables</title>
-<meta name="description" content="The default. Semantic markup with a caption, a proper row header per row and tabular figures so the money column lines up. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A striped Bootstrap 6 table with rounded corners, a caption, row headers and amounts that line up. HTML and CSS only.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Focus ring in one theme colour, at 3:1 or better on light and dark backgrounds */
+:root {
+  --bs-primary-focus-ring: color-mix(in oklab, oklch(50% 0.11 205), white 25%);
+}
+
+.table-card .table {
+  --bs-table-cell-padding-x: 1rem;
+  --bs-table-cell-padding-y: 0.625rem;
+}
+
+.table caption {
+  padding: 0.75rem 1rem;
+  border-block-start: 1px solid var(--bs-border-color);
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+/* One line per row; on a narrow screen the table scrolls instead of wrapping */
+.table :is(th, td) {
+  white-space: nowrap;
+}
+
+/* Digits of equal width, so the amounts line up */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Bootstrap's text colour on a subtle green or yellow badge is about 3.6:1. This one is 6:1 or more. */
+.table .badge-subtle {
+  color: var(--bs-theme-fg-emphasis);
+}
+
+/* Collapsed borders add a stray pixel of height, which is enough to make this scroll up and down */
+.table-responsive {
+  overflow-y: hidden;
+}
+
+/* The table scrolls sideways on a phone and can be focused, so arrow keys work too */
+.table-responsive:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: -3px;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Striped ledger</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Striped ledger</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">1 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../10-compare/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../02-bordered/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -29,12 +74,13 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Invoices</h1>
-<p class="fg-2 mb-5">A plain striped table. Everything else in this pack builds on this markup.</p>
-<div class="table-shell">
-  <div class="table-responsive">
+<h2 class="fs-2xl fw-bold mb-1">Invoices</h2>
+<p class="fg-2 mb-5">A plain striped table. The other ledgers in this pack build on this markup.</p>
+<!-- snippet:html -->
+<div class="table-card">
+  <div class="table-responsive" tabindex="0" role="region" aria-labelledby="invoices-caption">
     <table class="table table-striped">
-      <caption class="fs-sm fg-3 px-4">Outstanding and settled invoices, June&#8211;July 2026</caption>
+      <caption class="fs-sm" id="invoices-caption">Outstanding and settled invoices, June and July</caption>
       <thead>
         <tr>
           <th scope="col">Reference</th>
@@ -44,67 +90,68 @@
           <th scope="col" class="num">Amount</th>
         </tr>
       </thead>
-      <tbody class="table-group-divider">
-          <tr>
-            <th scope="row" class="fw-normal">INV-2041</th>
-            <td data-cell="Client">Northwind Trading</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-02</td>
-            <td data-cell="Amount" class="num">&pound;4,820.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2042</th>
-            <td data-cell="Client">Kestrel Logistics</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-04</td>
-            <td data-cell="Amount" class="num">&pound;12,400.50</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2043</th>
-            <td data-cell="Client">Lumen Studio</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-09</td>
-            <td data-cell="Amount" class="num">&pound;1,750.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2044</th>
-            <td data-cell="Client">Fieldstone Group</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-14</td>
-            <td data-cell="Amount" class="num">&pound;8,960.25</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2045</th>
-            <td data-cell="Client">Ardent Works</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-18</td>
-            <td data-cell="Amount" class="num">&pound;2,310.75</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2046</th>
-            <td data-cell="Client">Halden & Co</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-secondary">Draft</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-21</td>
-            <td data-cell="Amount" class="num">&pound;640.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2047</th>
-            <td data-cell="Client">Pemberton Civils</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-25</td>
-            <td data-cell="Amount" class="num">&pound;19,875.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2048</th>
-            <td data-cell="Client">Sable Interiors</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-07-01</td>
-            <td data-cell="Amount" class="num">&pound;3,405.60</td>
-          </tr>
+      <tbody>
+        <tr>
+          <th scope="row">INV-2041</th>
+          <td>Northwind Trading</td>
+          <td><span class="badge badge-subtle theme-success">Paid</span></td>
+          <td>2026-06-02</td>
+          <td class="num">£4,820.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2042</th>
+          <td>Kestrel Logistics</td>
+          <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+          <td>2026-06-04</td>
+          <td class="num">£12,400.50</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2043</th>
+          <td>Lumen Studio</td>
+          <td><span class="badge badge-subtle theme-success">Paid</span></td>
+          <td>2026-06-09</td>
+          <td class="num">£1,750.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2044</th>
+          <td>Fieldstone Group</td>
+          <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+          <td>2026-06-14</td>
+          <td class="num">£8,960.25</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2045</th>
+          <td>Ardent Works</td>
+          <td><span class="badge badge-subtle theme-success">Paid</span></td>
+          <td>2026-06-18</td>
+          <td class="num">£2,310.75</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2046</th>
+          <td>Halden &amp; Co</td>
+          <td><span class="badge badge-subtle theme-secondary">Draft</span></td>
+          <td>2026-06-21</td>
+          <td class="num">£640.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2047</th>
+          <td>Pemberton Civils</td>
+          <td><span class="badge badge-subtle theme-danger">Overdue</span></td>
+          <td>2026-06-25</td>
+          <td class="num">£19,875.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2048</th>
+          <td>Sable Interiors</td>
+          <td><span class="badge badge-subtle theme-warning">Pending</span></td>
+          <td>2026-07-01</td>
+          <td class="num">£3,405.60</td>
+        </tr>
       </tbody>
     </table>
   </div>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 

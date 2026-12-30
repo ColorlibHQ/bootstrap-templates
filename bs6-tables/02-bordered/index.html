@@ -3,21 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bordered &amp; compact — Bootstrap 6 Tables</title>
-<meta name="description" content=".table-bordered with .table-sm and .table-hover &#8212; the density finance and admin screens actually want. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<title>Bordered and compact table — Bootstrap 6 Tables</title>
+<meta name="description" content="A dense, ruled Bootstrap 6 table with a totals row and tinted overdue rows. HTML and CSS only.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Focus ring in one theme colour, at 3:1 or better on light and dark backgrounds */
+:root {
+  --bs-primary-focus-ring: color-mix(in oklab, oklch(50% 0.11 205), white 25%);
+}
+
+.table {
+  font-size: var(--bs-font-size-sm);
+}
+
+.table-sm > :not(caption) > * > * {
+  --bs-table-cell-padding-x: 0.5rem;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table :is(thead, tfoot) :is(th, td) {
+  --bs-table-bg: var(--bs-bg-2);
+  font-weight: 600;
+}
+
+/* Overdue rows: theme-danger sets the colours, this darkens the text a step */
+.table .theme-danger {
+  --bs-theme-fg: var(--bs-danger-fg-emphasis);
+}
+
+/* One line per row; on a narrow screen the table scrolls instead of wrapping */
+.table :is(th, td) {
+  white-space: nowrap;
+}
+
+/* Digits of equal width, so the amounts line up */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Collapsed borders add a stray pixel of height, which is enough to make this scroll up and down */
+.table-responsive {
+  overflow-y: hidden;
+}
+
+/* The table scrolls sideways on a phone and can be focused, so arrow keys work too */
+.table-responsive:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: 2px;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Bordered &amp; compact</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Bordered &amp; compact</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">2 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../01-basic/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../03-stacked/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -29,79 +77,144 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Compact ledger</h1>
-<p class="fg-2 mb-5">Ruled and dense. Hover highlighting makes long rows readable across.</p>
-<div class="table-responsive">
-  <table class="table table-bordered table-sm table-hover">
+<h2 class="fs-2xl fw-bold mb-1">Compact ledger</h2>
+<p class="fg-2 mb-5">Ruled and dense, with a totals row. Hover highlighting makes long rows readable across.</p>
+<!-- snippet:html -->
+<div class="table-responsive" tabindex="0" role="region" aria-labelledby="ledger-caption">
+  <table class="table table-bordered table-sm table-hover caption-top mb-0">
+    <caption class="pt-0" id="ledger-caption">Sales ledger, amounts in pounds</caption>
     <thead>
       <tr>
-          <th scope="col">Reference</th>
-          <th scope="col">Client</th>
-          <th scope="col">Status</th>
-          <th scope="col">Issued</th>
-          <th scope="col" class="num">Amount</th>
+        <th scope="col">Reference</th>
+        <th scope="col">Client</th>
+        <th scope="col">Issued</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="num">Net</th>
+        <th scope="col" class="num">VAT 20%</th>
+        <th scope="col" class="num">Gross</th>
       </tr>
     </thead>
     <tbody>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2041</th>
-            <td data-cell="Client">Northwind Trading</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-02</td>
-            <td data-cell="Amount" class="num">&pound;4,820.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2042</th>
-            <td data-cell="Client">Kestrel Logistics</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-04</td>
-            <td data-cell="Amount" class="num">&pound;12,400.50</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2043</th>
-            <td data-cell="Client">Lumen Studio</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-09</td>
-            <td data-cell="Amount" class="num">&pound;1,750.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2044</th>
-            <td data-cell="Client">Fieldstone Group</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-14</td>
-            <td data-cell="Amount" class="num">&pound;8,960.25</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2045</th>
-            <td data-cell="Client">Ardent Works</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-success">Paid</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-18</td>
-            <td data-cell="Amount" class="num">&pound;2,310.75</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2046</th>
-            <td data-cell="Client">Halden & Co</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-secondary">Draft</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-21</td>
-            <td data-cell="Amount" class="num">&pound;640.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2047</th>
-            <td data-cell="Client">Pemberton Civils</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-danger">Overdue</span></td>
-            <td data-cell="Issued" class="fg-3">2026-06-25</td>
-            <td data-cell="Amount" class="num">&pound;19,875.00</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fw-normal">INV-2048</th>
-            <td data-cell="Client">Sable Interiors</td>
-            <td data-cell="Status"><span class="badge badge-subtle theme-warning">Pending</span></td>
-            <td data-cell="Issued" class="fg-3">2026-07-01</td>
-            <td data-cell="Amount" class="num">&pound;3,405.60</td>
-          </tr>
+      <tr>
+        <th scope="row">INV-2041</th>
+        <td>Northwind Trading</td>
+        <td>2026-06-02</td>
+        <td>Paid</td>
+        <td class="num">4,820.00</td>
+        <td class="num">964.00</td>
+        <td class="num">5,784.00</td>
+      </tr>
+      <tr class="theme-danger">
+        <th scope="row">INV-2042</th>
+        <td>Kestrel Logistics</td>
+        <td>2026-06-04</td>
+        <td>Overdue</td>
+        <td class="num">12,400.50</td>
+        <td class="num">2,480.10</td>
+        <td class="num">14,880.60</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2043</th>
+        <td>Lumen Studio</td>
+        <td>2026-06-09</td>
+        <td>Paid</td>
+        <td class="num">1,750.00</td>
+        <td class="num">350.00</td>
+        <td class="num">2,100.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2044</th>
+        <td>Fieldstone Group</td>
+        <td>2026-06-14</td>
+        <td>Pending</td>
+        <td class="num">8,960.25</td>
+        <td class="num">1,792.05</td>
+        <td class="num">10,752.30</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2045</th>
+        <td>Ardent Works</td>
+        <td>2026-06-18</td>
+        <td>Paid</td>
+        <td class="num">2,310.75</td>
+        <td class="num">462.15</td>
+        <td class="num">2,772.90</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2046</th>
+        <td>Halden &amp; Co</td>
+        <td>2026-06-21</td>
+        <td>Draft</td>
+        <td class="num">640.00</td>
+        <td class="num">128.00</td>
+        <td class="num">768.00</td>
+      </tr>
+      <tr class="theme-danger">
+        <th scope="row">INV-2047</th>
+        <td>Pemberton Civils</td>
+        <td>2026-06-25</td>
+        <td>Overdue</td>
+        <td class="num">19,875.00</td>
+        <td class="num">3,975.00</td>
+        <td class="num">23,850.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2048</th>
+        <td>Sable Interiors</td>
+        <td>2026-07-01</td>
+        <td>Pending</td>
+        <td class="num">3,405.60</td>
+        <td class="num">681.12</td>
+        <td class="num">4,086.72</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2049</th>
+        <td>Marlow Print</td>
+        <td>2026-07-03</td>
+        <td>Paid</td>
+        <td class="num">985.00</td>
+        <td class="num">197.00</td>
+        <td class="num">1,182.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2050</th>
+        <td>Tidewater Cafe</td>
+        <td>2026-07-08</td>
+        <td>Pending</td>
+        <td class="num">1,240.40</td>
+        <td class="num">248.08</td>
+        <td class="num">1,488.48</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2051</th>
+        <td>Orchard Dental</td>
+        <td>2026-07-10</td>
+        <td>Paid</td>
+        <td class="num">5,130.00</td>
+        <td class="num">1,026.00</td>
+        <td class="num">6,156.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV-2052</th>
+        <td>Copperline Electrical</td>
+        <td>2026-07-15</td>
+        <td>Draft</td>
+        <td class="num">7,615.90</td>
+        <td class="num">1,523.18</td>
+        <td class="num">9,139.08</td>
+      </tr>
     </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="4">Total, 12 invoices</th>
+        <td class="num">69,133.40</td>
+        <td class="num">13,826.68</td>
+        <td class="num">82,960.08</td>
+      </tr>
+    </tfoot>
   </table>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
