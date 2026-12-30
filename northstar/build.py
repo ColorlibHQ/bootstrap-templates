@@ -27,8 +27,15 @@ PLANS = [
     ("Starter", 19, 1840, 0.048),
     ("Team", 79, 612, 0.031),
     ("Business", 249, 188, 0.019),
-    ("Enterprise", 0, 34, 0.006),
+    ("Enterprise", 0, 98, 0.006),
 ]
+
+# Enterprise has no list price, so its monthly revenue is given here.
+CUSTOM_MRR = 166416
+
+
+def plan_mrr(price, seats):
+    return price * seats if price else CUSTOM_MRR
 
 CUSTOMERS = [
     ("Northwind Logistics", "Business", 249, 14, "Healthy", 92),
@@ -123,12 +130,18 @@ def shell(current, title, subtitle, body, *, ranger=True):
     </nav>
 
     <div class="d-flex align-items-center gap-3 ms-auto">
-      <div class="form-control form-adorn search-field d-none md:d-flex">
+      <form class="form-control form-adorn search-field d-none md:d-flex" role="search" action="customers.html" data-site-search>
         <div class="form-adorn-icon">{ICON['search']}</div>
-        <input type="search" class="form-ghost" placeholder="Search customers…" aria-label="Search">
-      </div>
+        <input type="search" class="form-ghost" name="q" placeholder="Search customers…" aria-label="Search">
+      </form>
       {TOGGLE}
-      <button class="btn-icon" type="button" aria-label="Notifications">{ICON['bell']}</button>
+      <button class="btn-icon" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications">{ICON['bell']}</button>
+      <div class="menu notes">
+        <p class="menu-header">Notifications</p>
+        <a class="menu-item" href="customers.html?q=Brightsea"><span><strong>Brightsea Marine is at risk</strong><small>Health score 41, Team plan</small></span></a>
+        <a class="menu-item" href="revenue.html"><span><strong>Starter churn is the highest</strong><small>4.8% a month, Team is at 3.1%</small></span></a>
+        <a class="menu-item" href="cohorts.html"><span><strong>July is off to a strong start</strong><small>88% still paying after one month</small></span></a>
+      </div>
       <button class="btn-icon p-0" type="button" data-bs-toggle="menu" aria-expanded="false" aria-label="Account menu">
         <span class="avatar avatar-sm"><span class="avatar-initials">RW</span></span>
       </button>
@@ -253,8 +266,8 @@ def page_index():
             <div class="bars">
 {chr(10).join(f'''              <div class="bar-row">
                 <p class="bar-k mb-0">{name}<span class="fg-3"> · {seats:,} accounts</span></p>
-                <div class="bar-track"><div class="bar-fill" style="--w:{round(price * seats / max(p[1] * p[2] for p in PLANS) * 100) if price else 42}%"></div></div>
-                <p class="bar-v mb-0 tabular">{'£' + format(price * seats, ',') if price else 'Custom'}</p>
+                <div class="bar-track"><div class="bar-fill" style="--w:{round(plan_mrr(price, seats) / max(plan_mrr(p[1], p[2]) for p in PLANS) * 100)}%"></div></div>
+                <p class="bar-v mb-0 tabular">£{plan_mrr(price, seats):,}</p>
                 <p class="bar-x mb-0 fg-3">{churn * 100:.1f}%</p>
               </div>''' for name, price, seats, churn in PLANS)}
             </div>
@@ -301,7 +314,7 @@ def page_revenue():
                 <th scope="row">{name}</th>
                 <td data-cell="Price" class="tabular">{'£' + str(price) + '/mo' if price else 'Custom'}</td>
                 <td data-cell="Accounts" class="tabular">{seats:,}</td>
-                <td data-cell="MRR" class="tabular">{'£' + format(price * seats, ',') if price else '£48,600'}</td>
+                <td data-cell="MRR" class="tabular">£{plan_mrr(price, seats):,}</td>
                 <td data-cell="Monthly churn"><span class="chip chip-{'warn' if churn > 0.04 else 'ok'}">{churn * 100:.1f}%</span></td>
               </tr>''' for name, price, seats, churn in PLANS)}
             </tbody>
@@ -396,8 +409,12 @@ def page_customers():
             <div class="form-adorn-icon">{ICON['search']}</div>
             <input type="search" class="form-ghost" placeholder="Filter customers…" aria-label="Filter customers" data-filter="#custTable">
           </div>
-          <button class="btn-outline theme-secondary btn-sm" type="button">Export CSV</button>
+          <button class="btn-outline theme-secondary btn-sm" type="button" data-export>Export CSV</button>
         </header>
+        <div class="find-note" data-find-note hidden>
+          <span data-find-text role="status"></span>
+          <button class="btn-outline theme-secondary btn-sm" type="button" data-find-clear>Clear search</button>
+        </div>
         <div class="table-responsive">
           <table class="table lg:table-stacked align-middle" id="custTable">
             <thead><tr><th scope="col">Customer</th><th scope="col">Plan</th><th scope="col">MRR</th><th scope="col">Months</th><th scope="col">Health</th><th scope="col">Status</th></tr></thead>
@@ -421,7 +438,7 @@ def page_settings():
         <section class="card">
           <header class="card-head"><div><h2 class="card-title">Workspace</h2><p class="card-sub mb-0">Applies to everyone on the account</p></div></header>
           <div class="card-body">
-            <form data-demo-form novalidate>
+            <form data-demo-form="keep" data-bs-validate novalidate>
               <div class="row g-4">
                 <div class="md:col-6">
                   <label class="form-label" for="wName">Workspace name</label>
@@ -440,7 +457,7 @@ def page_settings():
                   </select>
                 </div>
                 <div class="col-12">
-                  <button class="btn-solid theme-primary" type="submit" data-done-text="Saved ✓">Save workspace</button>
+                  <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was saved">Save workspace</button>
                 </div>
               </div>
             </form>

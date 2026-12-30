@@ -224,9 +224,9 @@ def page_index():
     </div>
     <div class="container-fluid px-5 lg:px-6">
       <div class="mosaic">
-        <div class="ph"><img src="img/gal-1.jpg" alt="Rowan and Jae on a hillside" width="900" height="900" loading="lazy"></div>
+        <div class="ph"><img src="img/gal-1.jpg" alt="Table laid with candles and flowers" width="900" height="900" loading="lazy"></div>
         <div class="ph"><img src="img/gal-2.jpg" alt="The barn" width="600" height="600" loading="lazy"></div>
-        <div class="ph"><img src="img/gal-3.jpg" alt="Biscuit the dog" width="600" height="600" loading="lazy"></div>
+        <div class="ph"><img src="img/gal-3.jpg" alt="The garden at the edge of the wood" width="600" height="600" loading="lazy"></div>
         <div class="ph"><img src="img/gal-4.jpg" alt="Wild flowers" width="600" height="600" loading="lazy"></div>
         <div class="ph"><img src="img/gal-5.jpg" alt="The valley" width="600" height="600" loading="lazy"></div>
       </div>
@@ -319,7 +319,7 @@ def page_index():
                 <input type="text" class="form-control" id="rSong" placeholder="Optional, but we will play it">
               </div>
 
-              <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Thank you ✓">Send RSVP</button>
+              <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Send RSVP</button>
             </form>
           </div>
         </div>

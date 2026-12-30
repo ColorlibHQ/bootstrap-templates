@@ -397,7 +397,7 @@ def page_contact():
   </section>
 
   <div class="wrap contact-grid">
-    <form class="contact-form" data-demo-form novalidate>
+    <form class="contact-form" data-demo-form data-bs-validate novalidate>
       <div class="row g-4">
         <div class="md:col-6">
           <label class="form-label" for="cName">Your name</label>
@@ -430,7 +430,7 @@ def page_contact():
           <div class="invalid-feedback">A paragraph is plenty.</div>
         </div>
         <div class="col-12">
-          <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Thank you — we'll be in touch ✓">Send enquiry</button>
+          <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Send enquiry</button>
           <p class="fs-xs fg-3 mt-4 mb-0">Frontend-only demo form — nothing is sent anywhere.</p>
         </div>
       </div>

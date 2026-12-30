@@ -22,7 +22,7 @@ THREADS = [
     ("Show: I rebuilt our design tokens as plain custom properties", "Wes Tremayne", "WT", "Show &amp; tell", 96, 21, 2, ""),
     ("The case against utility classes, five years on", "Marit Halvorsen", "MH", "Discussion", 312, 187, 46, "hot"),
     ("Anyone else seeing Safari 17 ignore `content-visibility`?", "Dilan Aksoy", "DA", "Bugs", 41, 12, 1, ""),
-    ("Monthly thread: what are you shipping in August?", "Rae Whitcombe", "RW", "Meta", 58, 96, 18, "pinned"),
+    ("Monthly thread: what are you shipping this month?", "Rae Whitcombe", "RW", "Meta", 58, 96, 18, "pinned"),
     ("How do you test focus order without losing your mind?", "Josephine Marr", "JM", "Accessibility", 204, 63, 30, ""),
     ("A 2KB alternative to the date picker you are about to install", "Ivan Kazlouski", "IK", "Show &amp; tell", 176, 44, 11, ""),
     ("Container queries finally clicked for me and here is what did it", "Priya Raman", "PR", "CSS", 267, 71, 62, ""),
@@ -295,7 +295,7 @@ def page_thread():
         </div>
       </article>
 
-      <h2 class="replies-title">{len(REPLIES)} replies</h2>
+      <h2 class="replies-title">Showing {len(REPLIES)} of 34 replies</h2>
       <ul class="reply-list">
 {reply_blocks()}
       </ul>
@@ -307,7 +307,7 @@ def page_thread():
           <textarea class="form-control mb-4" id="replyBody" rows="4" placeholder="Be the person you needed when you were stuck." required></textarea>
           <div class="invalid-feedback mb-3">A reply needs some text in it.</div>
           <div class="d-flex flex-wrap gap-3 align-items-center">
-            <button class="btn-solid theme-primary" type="submit" data-done-text="Posted ✓">Post reply</button>
+            <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Post reply</button>
             <p class="fs-xs fg-3 mb-0">Markdown works. Be kind; rule one applies.</p>
           </div>
         </form>

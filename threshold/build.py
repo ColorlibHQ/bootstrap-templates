@@ -147,16 +147,17 @@ def signup(where, *, big=False):
     data-signup, and the script keeps their value in step, so a half-typed
     address is never lost when one scrolls out of view and the other takes over."""
     size = " btn-lg" if big else ""
-    return f"""<form class="signup" data-signup data-demo-form novalidate>
+    return f"""<form class="signup" data-signup data-demo-form data-bs-validate novalidate>
         <label class="visually-hidden" for="email-{where}">Work email</label>
         <input class="form-control{' form-control-lg' if big else ''}" type="email" id="email-{where}" name="email"
                placeholder="you@company.com" autocomplete="email" required data-signup-input>
-        <button class="btn-solid theme-primary{size}" type="submit" data-done-text="Check your inbox ✓">Get early access</button>
+        <button class="btn-solid theme-primary{size}" type="submit" data-done-text="Demo: nothing was sent">Get early access</button>
         <div class="invalid-feedback">A work email, so we can tell you when your calendar is supported.</div>
       </form>"""
 
 
-def chrome():
+def chrome(home=""):
+    """The section links only exist on the home page; other pages pass home="index.html"."""
     return f"""
 <a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#main">Skip to main content</a>
 
@@ -164,13 +165,13 @@ def chrome():
   <div class="wrap head-in">
     <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true">◤</span>{TITLE}</a>
     <nav class="head-nav d-none md:d-flex" aria-label="Main">
-      <a class="head-link" href="#how">How it works</a>
-      <a class="head-link" href="#compare">Compare</a>
-      <a class="head-link" href="#faq">Questions</a>
+      <a class="head-link" href="{home}#how">How it works</a>
+      <a class="head-link" href="{home}#compare">Compare</a>
+      <a class="head-link" href="{home}#faq">Questions</a>
     </nav>
     <div class="d-flex align-items-center gap-3 ms-auto">
       {TOGGLE}
-      <a class="btn-outline theme-secondary btn-sm" href="#get">Get early access</a>
+      <a class="btn-outline theme-secondary btn-sm" href="{home}#get">Get early access</a>
     </div>
   </div>
 </header>
@@ -341,14 +342,14 @@ def page_thanks():
     <h1 class="hero-title mb-4">You are on the list.</h1>
     <p class="hero-lede mb-6">
       Position <strong>1,401</strong>. We let in about eighty people a week, so
-      that is roughly a fortnight. You will get one email when it is your turn
+      that is roughly four months. You will get one email when it is your turn
       and nothing before it.
     </p>
 
     <div class="thanks-grid">
       <div class="thanks-card">
         <h2 class="feat-name mb-3">Move up the list</h2>
-        <p class="fg-2 fs-sm mb-4">Anyone who joins through your link puts you five places forward. Ten of them and you are in this week.</p>
+        <p class="fg-2 fs-sm mb-4">Anyone who joins through your link puts you a hundred places forward. Ten of them cut the wait to about five weeks.</p>
         <div class="copy-row">
           <input class="form-control" type="text" value="threshold.example/r/9K4D2" readonly aria-label="Your referral link" id="refLink">
           <button class="btn-solid theme-primary" type="button" data-copy="#refLink" data-done-text="Copied ✓">Copy</button>
@@ -372,7 +373,7 @@ def page_thanks():
     (ROOT / "thanks.html").write_text(
         HEAD.format(title=f"You are on the list — {TITLE} Bootstrap 6 Landing Page Template",
                     desc="A thank-you page with queue position, a referral link with copy-to-clipboard, and something useful to do while waiting.")
-        + chrome() + body + FOOTER, encoding="utf-8")
+        + chrome("index.html") + body + FOOTER, encoding="utf-8")
 
 
 page_index()

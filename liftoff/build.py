@@ -67,7 +67,7 @@ def notify(id_prefix, start=False):
           <input type="email" class="form-control" id="{id_prefix}Email" placeholder="you@example.com" required>
           <div class="invalid-feedback">A valid email, please.</div>
         </div>
-        <button class="btn-solid theme-primary" type="submit" data-done-text="You&#8217;re on the list &#10003;">Notify me</button>
+        <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Notify me</button>
       </form>"""
 
 
