@@ -335,11 +335,11 @@ def write_index():
       </a>""")
 
     html = HEAD.format(
-        title=f"{PACK_TITLE} — 10 Free Bootstrap 6 Form Templates",
-        desc="Ten free Bootstrap 6 form templates — contact, sign-up, booking, multi-step, OTP verification, chips, range and floating labels. No build step.",
+        title=f"{PACK_TITLE} — 8 Free Bootstrap 6 Navigation Templates",
+        desc="Eight free Bootstrap 6 navigation examples: navbar with drawer, dropdown menus, nav overflow, tabs, sidebar rail, masthead, breadcrumbs and ScrollSpy. No build step.",
         p="")
     html += f"""
-<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#forms">Skip to the forms</a>
+<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#forms">Skip to the examples</a>
 
 <div class="pack-head">
   <div class="container">
@@ -348,9 +348,9 @@ def write_index():
         <span class="badge badge-subtle theme-primary mb-4">Bootstrap 6.0.0-alpha1</span>
         <h1 class="fs-4xl fw-bold mb-4" style="letter-spacing:-.03em">{PACK_TITLE}</h1>
         <p class="fs-lg fg-2 mb-0">
-          Ten form layouts covering the shapes real projects need &#8212; contact,
-          sign-up, booking, multi-step, verification and filtering. Between them they
-          use every form component Bootstrap 6 added over v5.
+          Eight navigation patterns, from a site navbar to a table of contents that
+          follows the reader. Between them they use the pieces Bootstrap 6 added or
+          rebuilt: Drawer, Menu, Nav overflow and the new breadcrumb markup.
         </p>
       </div>
       {TOGGLE}

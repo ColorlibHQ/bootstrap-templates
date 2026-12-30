@@ -317,11 +317,11 @@ def write_index():
       </a>""")
 
     html = HEAD.format(
-        title=f"{PACK_TITLE} — 10 Free Bootstrap 6 Form Templates",
-        desc="Ten free Bootstrap 6 form templates — contact, sign-up, booking, multi-step, OTP verification, chips, range and floating labels. No build step.",
+        title=f"{PACK_TITLE} — 8 Free Bootstrap 6 Auth Templates",
+        desc="Eight free Bootstrap 6 authentication screens: sign in, registration, forgot and reset password, two-factor code, magic link, SSO and a lock screen. No build step.",
         p="")
     html += f"""
-<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#forms">Skip to the forms</a>
+<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#forms">Skip to the screens</a>
 
 <div class="pack-head">
   <div class="container">
@@ -330,9 +330,10 @@ def write_index():
         <span class="badge badge-subtle theme-primary mb-4">Bootstrap 6.0.0-alpha1</span>
         <h1 class="fs-4xl fw-bold mb-4" style="letter-spacing:-.03em">{PACK_TITLE}</h1>
         <p class="fs-lg fg-2 mb-0">
-          Ten form layouts covering the shapes real projects need &#8212; contact,
-          sign-up, booking, multi-step, verification and filtering. Between them they
-          use every form component Bootstrap 6 added over v5.
+          Eight screens covering the whole way in: sign in, register, reset a
+          forgotten password, confirm a code, use a magic link or SSO, and unlock an
+          idle session. They put the Strength meter, OTP input, Combobox and Avatar
+          that Bootstrap 6 adds to everyday use.
         </p>
       </div>
       {TOGGLE}
