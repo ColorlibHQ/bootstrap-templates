@@ -1,0 +1,82 @@
+TRANSPORTATION: CREDITS
+
+Bootstrap 6.0.0-alpha.2
+  https://getbootstrap.com/  MIT licence
+  assets/vendor/bootstrap6/
+
+Icons
+  Tabler Icons 3.63, https://tabler.io/icons  MIT licence
+  Copyright (c) Pawel Kuna
+
+Font
+  Source Sans 3, https://fonts.google.com/specimen/Source+Sans+3
+  SIL Open Font License 1.1, see assets/fonts/OFL-source-sans-3.txt
+
+Lettering in the logos (as outlines)
+  Archivo Black, Montserrat, Playfair Display, Oswald
+  SIL Open Font License 1.1, https://fonts.google.com/
+
+World map in the globe and in the tab "Trackable"
+  Natural Earth, https://www.naturalearthdata.com/  public domain
+
+Made for this template
+  img/logo.svg, img/favicon.svg, the client logos in img/logos/ (invented firms),
+  the four drawings of the tabs, the town map, the report covers, the containers,
+  the sound in media/ and the PDFs in downloads/
+
+PHOTOS
+Cropped, some toned, some cut out and put together. Brand marks and number
+plates are painted out. Files with a number at the end (-600) are the same
+pictures in a smaller size.
+
+Unsplash License, https://unsplash.com/license
+
+  hero-people         https://images.unsplash.com/photo-1580894732444-8ecded7900cd
+  career              https://images.unsplash.com/photo-1600880292203-757bb62b4baf
+  trucking, media/road
+                      https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62
+  moving-racks        https://images.unsplash.com/photo-1616401784845-180882ba9ba8
+  shipping            https://images.unsplash.com/photo-1494412519320-aa613dfb7738
+  team-webb           https://images.unsplash.com/photo-1730382853924-bbebb3cb16a1
+  team-soto           https://images.unsplash.com/photo-1531427186611-ecfd6d936c79
+  team-parker         https://images.unsplash.com/photo-1726860766357-404384acb9f5
+  team-jimenez        https://images.unsplash.com/photo-1545167622-3a6ac756afa4
+  team-rice           https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91
+  team-black          https://images.unsplash.com/photo-1589386417686-0d34b5903d23
+
+pxhere, CC0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+
+  hero-trucks         https://pxhere.com/en/photo/592606 (trucks)
+                      https://pxhere.com/en/photo/1072796 (forklift)
+  redtruck            https://pxhere.com/en/photo/810516
+  globe               https://pxhere.com/en/photo/1150893 (plane)
+                      https://pxhere.com/en/photo/1158189 (van)
+                      https://pxhere.com/en/photo/810516 (truck)
+                      https://pxhere.com/en/photo/771887 (ship)
+  topbar, blog-plane  https://pxhere.com/en/photo/1150893
+  round-road          https://pxhere.com/en/photo/1586095
+  round-storage, logistics-forklift
+                      https://pxhere.com/en/photo/1072796
+  round-sea, blog-bow https://pxhere.com/en/photo/537021
+  service-road        https://pxhere.com/en/photo/760249
+  service-sea, marine https://pxhere.com/en/photo/498542
+  counter             https://pxhere.com/en/photo/1147225
+  overview-wide       https://pxhere.com/en/photo/243
+  overview-sea, blog-red-ship
+                      https://pxhere.com/en/photo/1092735
+  overview-road, blog-red-truck
+                      https://pxhere.com/en/photo/1344020
+  logistics           https://pxhere.com/en/photo/948616
+  moving-floor        https://pxhere.com/en/photo/1072793
+  our-people          https://pxhere.com/en/photo/625568
+  blog-harbour        https://pxhere.com/en/photo/1084159
+  blog-road-train, media/road
+                      https://pxhere.com/en/photo/1051306
+
+Burst by Shopify, https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved
+
+  courier             https://www.shopify.com/stock-photos/photos/package-arrived
+
+Wikimedia Commons, public domain
+
+  service-air, air    https://commons.wikimedia.org/wiki/File:Vliegtuig_op_de_tarmac_van_Schiphol,_foto_1.jpg

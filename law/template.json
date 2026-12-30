@@ -1,0 +1,68 @@
+{
+  "slug": "law",
+  "title": "Law — Free Law Firm Website Template",
+  "excerpt": "A one-page template for a law firm: black cover photo, overlapping pictures, a slider with eight practice areas, attorney profiles with full bios and a contact form.",
+  "summary": "Law is a one-page Bootstrap 6 template for a law firm or a single attorney. It opens with a dark photo and a thin white headline. Below it stand a short introduction beside two overlapping pictures, three notes with icons, a call for a free consultation and an accordion with four answers. A strip of seven pictures leads to a slider with eight practice areas, each with a photo, an icon and three short paragraphs. Three attorney cards on a slate background open full bios. Two client quotes, six more notes and a contact form complete the page. The menu follows the section you are reading and becomes a drawer on phones. No jQuery and no build step.",
+  "features": [
+    "Black cover photo with a header that turns white when you scroll",
+    "Slider with eight practice areas, each with its own link",
+    "Picture strip that shows three, two or one picture at a time",
+    "Three attorney cards that open full bios with direct phone and email",
+    "Accordion built on native details elements",
+    "Contact form with clear error messages, ready to connect to a server",
+    "Sliders with arrows, dots, keyboard and swipe; nothing moves by itself",
+    "Twelve line icons drawn for this template as inline SVG",
+    "Montserrat variable font, self-hosted",
+    "Pictures in AVIF with JPG as a fallback"
+  ],
+  "pages": {
+    "count": 1,
+    "list": [
+      "index.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Law — Free Law Firm Website Template",
+  "yoastDesc": "Law is a free one-page Bootstrap 6 template for law firms: dark cover photo, practice area slider, attorney bios and a contact form. No jQuery.",
+  "intro": "Law is a free one-page <strong>Bootstrap 6</strong> website template for law firms and attorneys. It opens with a dark photo and a thin white headline, followed by overlapping pictures, a slider with eight practice areas, attorney profiles on slate and a contact form.",
+  "note": "This is the new version of the template that was built on Bootstrap 4. The look, the menu and the order of the sections are the same; the text is easier to read, every picture in the strip leads to its practice area, and each attorney has a full bio. The sample text describes a small firm in San Francisco.",
+  "bestFor": [
+    "Law firms with a few attorneys and several practice areas",
+    "Attorneys who work alone and need one clear page",
+    "Tax advisers, notaries and other offices that sell advice"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "1 page with 13 parts, from the cover to the footer",
+    "Light design with dark photo sections",
+    "Montserrat, self-hosted; nothing loaded from other servers",
+    "The form checks its fields and then needs a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. All texts are in <code>index.html</code> with a comment above each section, and the colours are variables at the top of <code>assets/css/style.css</code>.",
+  "faq": [
+    [
+      "Can I use Law for commercial or client projects?",
+      "Yes. Law is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Law moved from Bootstrap 4 with jQuery to Bootstrap 6 with plain JavaScript. The cover, the overlapping pictures, the colours and the order of the sections stayed. New are three more practice areas, full bios for the attorneys and real sample texts. Sites made with the old files keep working."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Law carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "index.html#section-practicing-areas",
+      "The practice area slider of Law with a photo, a blue icon and text"
+    ],
+    [
+      "index.html#section-attorneys",
+      "Three attorney cards of Law on a slate background"
+    ]
+  ]
+}

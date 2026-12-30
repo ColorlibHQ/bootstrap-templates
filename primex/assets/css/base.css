@@ -1,0 +1,55 @@
+/*!
+ * Primex: brand tokens for Bootstrap 6
+ *
+ * Bootstrap 6 puts its own CSS in cascade layers. This file and style.css are
+ * not in a layer, so they win. Write margin-top or padding-inline instead of the
+ * short forms on elements that also carry Bootstrap utility classes.
+ */
+
+/* ---------------------------------------------------------------
+   Brand retheming
+
+   `.theme-primary` maps --bs-theme-* from the WHOLE --bs-primary-* family, so
+   setting --bs-primary-base alone retints your own CSS and leaves every
+   Bootstrap button, badge and pill stock blue. Stock values derive from a
+   --bs-blue-* scale with the hue inlined at every step, so there is no single
+   upstream variable to swap either.
+
+   This block rebuilds the family from one --brand token. A template only needs:
+
+       :root { --brand: oklch(50% 0.14 32); }
+
+   in its own stylesheet — everything below follows.
+   --------------------------------------------------------------- */
+
+:root {
+  --brand: var(--bs-blue-500);
+
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-contrast: #202020;
+  --bs-primary-fg: light-dark(
+    color-mix(in oklab, var(--brand), black 14%),
+    color-mix(in oklab, var(--brand), white 34%));
+  --bs-primary-fg-emphasis: light-dark(
+    color-mix(in oklab, var(--brand), black 38%),
+    color-mix(in oklab, var(--brand), white 62%));
+  --bs-primary-bg-subtle: light-dark(
+    color-mix(in oklab, var(--brand), white 88%),
+    color-mix(in oklab, var(--brand), black 64%));
+  --bs-primary-bg-muted: light-dark(
+    color-mix(in oklab, var(--brand), white 72%),
+    color-mix(in oklab, var(--brand), black 46%));
+  --bs-primary-border: light-dark(
+    color-mix(in oklab, var(--brand), white 56%),
+    color-mix(in oklab, var(--brand), black 28%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--brand), transparent 70%);
+}
+
+/* ---------------------------------------------------------------
+   Anchors stop below the fixed navigation bar
+   --------------------------------------------------------------- */
+
+:where(section[id], article[id], div[id], main[id]) {
+  scroll-margin-top: 5.5rem;
+}

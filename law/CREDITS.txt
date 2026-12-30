@@ -1,0 +1,31 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/hero, hero-phone                          https://unsplash.com/photos/3I0X0owZS7M
+  img/suit, consultation, card-financial        https://unsplash.com/photos/oBT4lJvNMQg
+  img/flag, flag-wide, card-civil, area-civil   https://unsplash.com/photos/flBdUlge8E8
+  img/columns                                   https://unsplash.com/photos/H2b1a5WNSW0
+  img/cuffs                                     https://unsplash.com/photos/DnJioJ8nhxI
+  img/card-criminal, area-criminal              https://unsplash.com/photos/belYRkovD2Y
+  img/area-financial                            https://unsplash.com/photos/X2soeHdvkLY
+  img/area-cyber                                https://unsplash.com/photos/69WuAv3mfTQ
+  img/card-property                             https://unsplash.com/photos/T9_spWfCdEQ
+  img/area-estate                               https://unsplash.com/photos/Wfjc6Wyjohs
+  img/card-family, area-family                  https://unsplash.com/photos/BEreLJ7a-tM
+  img/card-state, area-state                    https://unsplash.com/photos/_NChq9Wlyds
+  img/card-immigration, area-immigration        https://unsplash.com/photos/3ot5ppgOhew
+  img/richard-wilson                            https://unsplash.com/photos/GfuvYM8LPPQ
+  img/steve-white                               https://unsplash.com/photos/_kwpH8O-dNo
+  img/ryan-david                                https://unsplash.com/photos/QWS5ingwMh0
+  img/john-smith                                https://unsplash.com/photos/BtCk6obtxyc
+  Pictures were cropped and some were made a little darker. The people shown
+  have nothing to do with the fictional firm.
+
+ICONS
+  The line icons were drawn for this template.
+  Facebook, X and LinkedIn: Bootstrap Icons, https://icons.getbootstrap.com
+  (MIT licence, text in assets/LICENSE-bootstrap-icons.txt)
+
+FONT (SIL Open Font License 1.1, text in assets/fonts/OFL-montserrat.txt)
+  Montserrat, variable, upright and italic, Latin characters
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com

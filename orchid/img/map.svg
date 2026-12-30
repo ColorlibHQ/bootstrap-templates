@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430">
+  <path fill="#ebe8f4" d="M0 0h840v430H0z"/>
+  <path fill="#b9cdee" d="M118 0c-22 90 34 140 26 214-8 78-46 120-30 216h112c-14-88 26-140 30-214 4-70-44-130-28-216z"/>
+  <g fill="#dbd5ee"><path d="M330 98h108v80H330zM474 98h118v80H474zM628 98h176v80H628zM330 238h108v82H330zM474 238h118v82H474zM628 238h176v82H628z"/></g>
+  <path fill="#cfe3cf" d="M262 238h32v82h-32zM628 356h176v74H628z"/>
+  <g stroke="#fff" stroke-linecap="round" fill="none" stroke-width="20"><path d="M0 78h840M312 208h528M0 340h840"/><path d="M312-10v450M456-10v450M610-10v450"/></g>
+  <g stroke="#fff" stroke-linecap="round" fill="none" stroke-width="5"><path d="M822 0v430M384 88v110M384 218v110M534 88v110M534 218v110"/></g>
+  <g font-family="Roboto, Helvetica, Arial, sans-serif" fill="#55535f" font-size="15"><text x="480" y="83">Pearl Street</text><text x="480" y="213">Louis Street</text><text x="480" y="345">Fulton Street</text></g>
+  <g font-family="Roboto, Helvetica, Arial, sans-serif" fill="#55535f" font-size="15"><text transform="translate(317 66) rotate(-90)">Monroe</text><text transform="translate(461 66) rotate(-90)">Ottawa</text><text transform="translate(615 62) rotate(-90)">Ionia</text></g>
+  <text font-family="Roboto, Helvetica, Arial, sans-serif" fill="#55535f" font-size="16" font-style="italic" transform="translate(186 268) rotate(-78)">Grand River</text>
+  <path fill="#6145d6" d="M384 206c-22-30-34-44-34-62a34 34 0 0 1 68 0c0 18-12 32-34 62z"/><circle cx="384" cy="144" r="13" fill="#fff"/>
+  <rect x="428" y="118" width="86" height="34" rx="17" fill="#fff"/><text x="471" y="141" text-anchor="middle" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#212121">Orchid</text>
+  <text font-family="Roboto, Helvetica, Arial, sans-serif" fill="#55535f" font-size="13" x="820" y="418" text-anchor="end">Sketch, not to scale</text>
+</svg>

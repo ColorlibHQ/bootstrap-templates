@@ -1,0 +1,33 @@
+/*!
+ * Metallix: Bootstrap 6 (6.0.0-alpha.2) in the colours of this template.
+ *
+ * This file is not inside a @layer on purpose. Bootstrap puts all of its own CSS
+ * in cascade layers, so everything here and in style.css wins over it. For that
+ * reason use longhands (margin-top, not margin) on elements with utility classes.
+ */
+
+:root {
+  --brand: #f9c535;
+
+  /* Bootstrap's "primary" family, built from --brand. Text on it is dark. */
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-contrast: #26272d;
+  --bs-primary-fg: #6f5200;
+  --bs-primary-fg-emphasis: #4d3900;
+  --bs-primary-bg-subtle: color-mix(in oklab, var(--brand), white 84%);
+  --bs-primary-bg-muted: color-mix(in oklab, var(--brand), white 66%);
+  --bs-primary-border: color-mix(in oklab, var(--brand), black 14%);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--brand), transparent 40%);
+
+  /* Squared corners everywhere */
+  --bs-radius-1: 0;
+  --bs-radius-2: 0;
+  --bs-radius-3: 0;
+  --bs-radius-4: 0;
+  --bs-radius-5: 0;
+  --bs-radius-6: 0;
+  --bs-radius-7: 0;
+  --bs-radius-8: 0;
+  --bs-radius-9: 0;
+}

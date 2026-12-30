@@ -1,0 +1,85 @@
+{
+  "slug": "metalindustry",
+  "title": "Metallix — Free Steel Fabrication Website Template",
+  "excerpt": "Website template for steel fabricators and metal workshops: boxed layout in dark grey and yellow, slider, tabs, client strip, six service pages and a working site search.",
+  "summary": "Metallix is an eleven-page website template for steel fabricators, metal workshops and other industrial firms. White and slate blocks sit in a boxed column on a dark grey ground, with yellow as the accent. The start page has a slider with a yellow box, four photo tiles, a strip of reasons, four products with line icons, company tabs, client quotes and client logos. There is a page for each of six services, one for smaller work, a page about the company and its board, and a contact page with a form and a drawn map. The search field finds pages and sections without a server. The template uses Bootstrap 6 and plain JavaScript, and all fonts, icons and photos are included.",
+  "features": [
+    "Eleven pages plus a 404 page",
+    "Site search that works without a server",
+    "Slider with dots, pause button, keyboard and swipe",
+    "Company tabs that can be linked to directly",
+    "Client quotes and a strip of client logos",
+    "Services menu on hover, click and keyboard",
+    "Slide-in menu with search on phones",
+    "Contact form with error messages, ready to connect",
+    "AVIF photos with JPG fallback",
+    "Self-hosted Open Sans and SVG icons"
+  ],
+  "pages": {
+    "count": 11,
+    "list": [
+      "index.html",
+      "about.html",
+      "service.html",
+      "tanks.html",
+      "stacks.html",
+      "duct.html",
+      "pipe.html",
+      "angle.html",
+      "beam.html",
+      "single-service.html",
+      "contact.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Metallix — Free Steel Fabrication Website Template",
+  "yoastDesc": "Metallix is a free steel fabrication website template on Bootstrap 6: 11 pages with tanks, pipes, ducting and beams, slider and search. No jQuery.",
+  "intro": "Metallix is a free <strong>Bootstrap 6</strong> website template for a steel fabrication or industrial metal company. White and slate blocks sit in a boxed column on dark grey, with yellow as the accent. It has separate pages for tanks, stacks, ducting, pipes, steel angles and steel beams.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The look and the page names are the same; the text is larger, the sample content is real copy for a fabricator, and the search field now finds pages and sections without a server.",
+  "bestFor": [
+    "Steel fabricators and metalwork shops",
+    "Manufacturers of tanks, ducting, pipes and structural steel",
+    "Industrial suppliers that need a page per product line"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "11 pages plus a 404 page: home, about, services, six product pages, single service, contact",
+    "Light boxes on a dark grey ground",
+    "Open Sans, self-hosted; nothing loaded from other servers",
+    "The contact form checks its fields and then needs a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. The yellow is <code>--brand</code> in <code>assets/css/base.css</code>, the greys are at the top of <code>assets/css/style.css</code>. To add a product page, copy <code>single-service.html</code>, add it to the menu in every file and add a line to <code>assets/js/search-index.js</code> so that the search finds it.",
+  "faq": [
+    [
+      "Can I use Metallix for commercial or client projects?",
+      "Yes. Metallix is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Metallix moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The boxed layout, the colours and the page names stayed. The slider has a pause button, phones get a slide-in menu, the search works and the sample name is Metallix everywhere. Sites made with the old files keep working."
+    ],
+    [
+      "Which industries does Metallix suit?",
+      "The demo is a steel fabrication company with pages for tanks, stacks, ducting, pipes, steel angles and steel beams. It fits metalwork shops, fabricators and industrial suppliers that want one page per product line."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Metallix carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "service.html",
+      "The services page of Metallix with six cards"
+    ],
+    [
+      "tanks.html",
+      "The page about tanks in Metallix with the list of services"
+    ]
+  ],
+  "categories": [
+    "bootstrap-6"
+  ]
+}

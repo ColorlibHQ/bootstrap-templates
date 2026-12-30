@@ -1,0 +1,77 @@
+{
+  "slug": "sweep",
+  "title": "Sweep — Free Web Design Agency Website Template",
+  "excerpt": "A free Bootstrap 6 template for design and web studios: a one-page start page of folded, colored paper sheets, plus three project pages and three blog articles.",
+  "summary": "Sweep is a free website template for design studios, web studios and small creative teams. The start page is one long page made of colored paper sheets with folded corners, which take turns on the left and on the right. They hold services, portfolio, skills, team, clients, blog and contact, below a photo slider with a red logo block. Projects and articles open in a window on the start page and are also whole pages with their own address. The template is built on Bootstrap 6 alpha with plain JavaScript modules, without jQuery and without a build step. Lato, icons and pictures are part of the package, so no page loads anything from another server. The slider waits for the visitor and works with buttons, keyboard and swipe.",
+  "features": [
+    "One-page start page with eight parts, three project pages, three articles and an error page",
+    "Folded paper sheets drawn in CSS alone, each section with its own color",
+    "Photo slider with buttons, keyboard and swipe, without automatic start",
+    "Portfolio row with ten works that open in a window and have their own page",
+    "Menu that marks the current section in the color of that section",
+    "Team of four with social links, twelve client marks and four skill rings",
+    "Blog list with nine posts, five at a time, with tags",
+    "Contact and comment forms with their own error messages",
+    "Drawer menu on phones, targets of at least 44 px",
+    "Self-hosted Lato, AVIF pictures with JPG as fallback, no jQuery"
+  ],
+  "pages": {
+    "count": 7,
+    "list": [
+      "index.html",
+      "portfolio1.html",
+      "portfolio2.html",
+      "portfolio3.html",
+      "blog-single1.html",
+      "blog-single2.html",
+      "blog-single3.html"
+    ]
+  },
+  "jquery": false,
+  "intro": "Sweep is a free <strong>Bootstrap 6</strong> template for a web design agency or studio. Its start page is a stack of colored paper sheets with folded corners, from red services and green portfolio to yellow clients and dark blog.",
+  "bestFor": [
+    "Design and web studios that want one long start page",
+    "Freelancers and small creative teams with a portfolio",
+    "Agencies that also write a blog"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "7 pages plus a 404 page: start page, three projects, three articles",
+    "Light design only",
+    "Lato, self-hosted; nothing loaded from other servers",
+    "Forms check their fields and then need a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. The color of each section and of its folded corner is a variable at the top of <code>assets/css/style.css</code>. Slides, services, projects and posts are blocks of HTML that you copy or delete; the README lists where.",
+  "faq": [
+    [
+      "Can I use Sweep for commercial or client projects?",
+      "Yes. Sweep is free for personal and commercial use, including client work. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Sweep moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The colours, the order of the sections and the file names stayed. New are the photos, the sample text, a drawer menu for phones, clear form errors, and projects and articles that open in a window on the start page and also as pages of their own. Sites made with the old files keep working."
+    ],
+    [
+      "Can I change the order of the colored sections?",
+      "Yes. Each sheet is one section of HTML. Its class <code>fold-right</code> or <code>fold-left</code> decides which corner is folded, so swap the two classes when you move or remove a section."
+    ],
+    [
+      "Do the forms send messages?",
+      "Not yet. They check the fields and show a demo text. The README explains how to connect your own server or a form service."
+    ]
+  ],
+  "shots": [
+    [
+      "index.html#portfolio-wrapper",
+      "Sweep portfolio section on a green paper sheet with a folded corner and five works in a row"
+    ],
+    [
+      "portfolio1.html",
+      "Sweep project page in green with a large picture of a clothes shop on screen and tablet"
+    ]
+  ],
+  "yoastTitle": "Sweep — Free Web Design Agency Website Template",
+  "yoastDesc": "Sweep is a free Bootstrap 6 web design agency template: folded paper sections, portfolio, team, clients, blog and contact. 7 pages, no jQuery.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The folded sheets, their colours and order, the skill rings and the file names are the same; the text is larger, the pictures are new, and the slider waits for the visitor."
+}

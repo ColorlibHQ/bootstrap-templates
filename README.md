@@ -1,7 +1,7 @@
 # Bootstrap Templates
 
 Free, self-contained website templates built on the **Bootstrap 6 alpha**:
-39 full site templates and 6 component packs, all MIT licensed.
+51 full site templates and 6 component packs, all MIT licensed.
 
 Every template is a plain folder of HTML, CSS and ES modules. No build step, no
 bundler, no npm install to look at one. Open `index.html` and it works.
@@ -9,10 +9,9 @@ bundler, no npm install to look at one. Open `index.html` and it works.
 > [!IMPORTANT]
 > **Bootstrap 6 is in alpha.** 6.0.0-alpha.1 shipped on 8 October 2026
 > (`npm i bootstrap@6.0.0-alpha.1`), and the Bootstrap team expects more
-> breaking changes before beta. Interstate, Perennial, Raster, Redline and Verso
-> are built on 6.0.0-alpha.2, all others on 6.0.0-alpha.1. Each template bundles
-> the exact build it was tested against, so nothing changes under you when
-> upstream moves.
+> breaking changes before beta. Templates marked ² are built on 6.0.0-alpha.2,
+> all others on 6.0.0-alpha.1. Each template bundles the exact build it was
+> tested against, so nothing changes under you when upstream moves.
 >
 > Bootstrap 6 supports **Chrome and Edge 130+, Firefox 132+ and Safari 18+**,
 > with no polyfills for older browsers.
@@ -31,26 +30,34 @@ bundler, no npm install to look at one. Open `index.html` and it works.
 | [`drafthouse`](drafthouse/) | Architecture & Interior Design | 2 | [preview](https://uicookies.com/demo/#drafthouse) |
 | [`fixwell`](fixwell/) | Handyman & Home Services | 1 | [preview](https://uicookies.com/demo/#fixwell) |
 | [`forecourt`](forecourt/) | Car Dealership | 2 | [preview](https://uicookies.com/demo/#forecourt) |
+| [`format`](format/) ² | Creative Agency Portfolio | 6 | [preview](https://uicookies.com/demo/#format) |
 | [`havenhomes`](havenhomes/) | Real Estate | 2 | [preview](https://uicookies.com/demo/#havenhomes) |
 | [`helm`](helm/) | Admin Dashboard | 8 | [preview](https://uicookies.com/demo/#helm) |
-| [`interstate`](interstate/) | Trucking & Freight | 19 | [preview](https://uicookies.com/demo/#interstate) |
+| [`initial`](initial/) ² | Creative Studio | 5 | [preview](https://uicookies.com/demo/#initial) |
+| [`interstate`](interstate/) ² | Trucking & Freight | 19 | [preview](https://uicookies.com/demo/#interstate) |
 | [`ironworks`](ironworks/) | Gym & Fitness | 1 | [preview](https://uicookies.com/demo/#ironworks) |
 | [`keystone`](keystone/) | Corporate & Business | 3 | [preview](https://uicookies.com/demo/#keystone) |
 | [`lantern`](lantern/) | Hotel & Resort | 2 | [preview](https://uicookies.com/demo/#lantern) |
+| [`law`](law/) ² | Law Firm | 1 | [preview](https://uicookies.com/demo/#law) |
 | [`ledgerline`](ledgerline/) | Fintech & SaaS | 2 | [preview](https://uicookies.com/demo/#ledgerline) |
 | [`liftoff`](liftoff/) | Coming Soon | 3 | [preview](https://uicookies.com/demo/#liftoff) |
 | [`locale`](locale/) | Directory | 2 | [preview](https://uicookies.com/demo/#locale) |
 | [`longhand`](longhand/) | Personal Website & CV | 2 | [preview](https://uicookies.com/demo/#longhand) |
 | [`marigold`](marigold/) | Wedding | 2 | [preview](https://uicookies.com/demo/#marigold) |
 | [`meridian`](meridian/) | Medical & Clinic | 2 | [preview](https://uicookies.com/demo/#meridian) |
+| [`metalindustry`](metalindustry/) ² | Steel Fabrication | 11 | [preview](https://uicookies.com/demo/#metalindustry) |
+| [`myprofile`](myprofile/) ² | Resume & CV | 1 | [preview](https://uicookies.com/demo/#myprofile) |
 | [`northgate`](northgate/) | School | 2 | [preview](https://uicookies.com/demo/#northgate) |
 | [`northmark`](northmark/) | Creative & Brand Agency | 2 | [preview](https://uicookies.com/demo/#northmark) |
 | [`northstar`](northstar/) | SaaS Analytics Dashboard | 5 | [preview](https://uicookies.com/demo/#northstar) |
 | [`openhands`](openhands/) | Charity & NGO | 2 | [preview](https://uicookies.com/demo/#openhands) |
-| [`perennial`](perennial/) | Marketing Agency | 10 | [preview](https://uicookies.com/demo/#perennial) |
+| [`orchid`](orchid/) ² | One-Page Agency Portfolio | 4 | [preview](https://uicookies.com/demo/#orchid) |
+| [`perennial`](perennial/) ² | Marketing Agency | 10 | [preview](https://uicookies.com/demo/#perennial) |
+| [`pixels`](pixels/) ² | Creative Agency Portfolio | 4 | [preview](https://uicookies.com/demo/#pixels) |
 | [`pressroom`](pressroom/) | Blog & Magazine | 2 | [preview](https://uicookies.com/demo/#pressroom) |
-| [`raster`](raster/) | Graphic Design Studio | 7 | [preview](https://uicookies.com/demo/#raster) |
-| [`redline`](redline/) | Web Design Agency | 8 | [preview](https://uicookies.com/demo/#redline) |
+| [`primex`](primex/) ² | Business | 14 | [preview](https://uicookies.com/demo/#primex) |
+| [`raster`](raster/) ² | Graphic Design Studio | 7 | [preview](https://uicookies.com/demo/#raster) |
+| [`redline`](redline/) ² | Web Design Agency | 8 | [preview](https://uicookies.com/demo/#redline) |
 | [`roundtable`](roundtable/) | Forum & Community | 3 | [preview](https://uicookies.com/demo/#roundtable) |
 | [`shortlist`](shortlist/) | Job Board | 2 | [preview](https://uicookies.com/demo/#shortlist) |
 | [`silverhalide`](silverhalide/) | Photography | 1 | [preview](https://uicookies.com/demo/#silverhalide) |
@@ -58,10 +65,14 @@ bundler, no npm install to look at one. Open `index.html` and it works.
 | [`stonebridge`](stonebridge/) | Church | 2 | [preview](https://uicookies.com/demo/#stonebridge) |
 | [`stratos`](stratos/) | SaaS | 7 | [preview](https://uicookies.com/demo/#stratos) |
 | [`summit-conf`](summit-conf/) | Conference & Event | 1 | [preview](https://uicookies.com/demo/#summit-conf) |
+| [`sweep`](sweep/) ² | Web Design Agency | 7 | [preview](https://uicookies.com/demo/#sweep) |
 | [`syllabus`](syllabus/) | Online Course & E-Learning | 2 | [preview](https://uicookies.com/demo/#syllabus) |
 | [`tavola`](tavola/) | Restaurant | 2 | [preview](https://uicookies.com/demo/#tavola) |
 | [`threshold`](threshold/) | Landing Page | 2 | [preview](https://uicookies.com/demo/#threshold) |
-| [`verso`](verso/) | Consulting | 14 | [preview](https://uicookies.com/demo/#verso) |
+| [`transportation`](transportation/) ² | Logistics & Trucking | 20 | [preview](https://uicookies.com/demo/#transportation) |
+| [`unlock`](unlock/) ² | Multipurpose | 7 | [preview](https://uicookies.com/demo/#unlock) |
+| [`unship`](unship/) ² | Logistics & Transport | 9 | [preview](https://uicookies.com/demo/#unship) |
+| [`verso`](verso/) ² | Consulting | 14 | [preview](https://uicookies.com/demo/#verso) |
 
 ## Component packs
 
@@ -180,9 +191,10 @@ external JS dependencies beyond the bundled framework.
 
 [MIT](LICENSE) — use them commercially, no attribution required.
 
-Placeholder photography is CC0 / public domain (sourced via Openverse; see each
-template's `CREDITS.txt`), or a generated gradient where no suitable public
-domain image exists. Replace it with your own before you ship.
+The placeholder photographs are not covered by the MIT licence. Most are CC0 or
+public domain, some come from Unsplash or Burst under those sites' own free
+licences. Each template's `CREDITS.txt` names every source and licence. Replace
+the photographs with your own before you ship.
 
 ---
 

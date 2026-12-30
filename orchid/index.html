@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orchid | Design studio in Grand Rapids</title>
+    <meta name="description" content="Orchid is a design studio in Grand Rapids, Michigan. Three people draw logos, build websites and plan marketing for shops, farms and small firms.">
+    <meta name="theme-color" content="#6145d6">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Orchid Blog" href="feed.xml">
+    <link rel="preload" href="assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body id="page-top">
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <!-- Navigation bar -->
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="#page-top"><img src="img/logo.svg" width="140" height="72" alt="Orchid design studio, home"></a>
+        <nav aria-label="Main">
+          <ul class="main-nav">
+            <li><a href="#page-top" aria-current="true"><span>Home</span></a></li>
+            <li><a href="#services"><span>Services</span></a></li>
+            <li><a href="#work"><span>Works</span></a></li>
+            <li><a href="#about"><span>About</span></a></li>
+            <li><a href="#blog"><span>Blog</span></a></li>
+            <li><a href="#contact"><span>Contact</span></a></li>
+          </ul>
+        </nav>
+        <button type="button" class="nav-open" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open the menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Slider -->
+      <div class="hero on-dark">
+        <div id="x-corp-carousel" class="carousel carousel-fade" role="region" aria-roledescription="carousel" aria-label="Introduction">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <picture class="hero-photo">
+                <source type="image/avif" srcset="img/hero-1-1100.avif 1100w, img/hero-1.avif 2400w" sizes="100vw">
+                <img src="img/hero-1.jpg" srcset="img/hero-1-1100.jpg 1100w, img/hero-1.jpg 2400w" sizes="100vw" width="2400" height="1100" alt="" fetchpriority="high">
+              </picture>
+              <div class="container">
+                <div class="hero-text">
+                  <h1>Creative Ideas &amp; Solutions</h1>
+                  <p>Orchid is a small design studio in Grand Rapids. We draw logos, build websites and help people find both.</p>
+                  <a class="btn-solid theme-primary btn-white" href="#services">Get Started</a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item hero-night">
+              <picture class="hero-photo">
+                <source type="image/avif" srcset="img/hero-2-1100.avif 1100w, img/hero-2.avif 2400w" sizes="100vw">
+                <img src="img/hero-2.jpg" srcset="img/hero-2-1100.jpg 1100w, img/hero-2.jpg 2400w" sizes="100vw" width="2400" height="1100" alt="" fetchpriority="low" decoding="async">
+              </picture>
+              <div class="container">
+                <div class="hero-text">
+                  <h2>Clean &amp; Fresh Design</h2>
+                  <p>We leave out what nobody needs. What stays is easy to read, quick to load and simple to keep up to date.</p>
+                  <button type="button" class="btn-solid theme-primary btn-white" data-bs-toggle="dialog" data-bs-target="#feedModal">Work With Us Today</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-bar">
+            <button type="button" class="arrow prev" data-bs-target="#x-corp-carousel" data-bs-slide="prev" aria-label="Previous slide"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></svg></button>
+            <div class="carousel-indicators dots">
+              <button type="button" data-bs-target="#x-corp-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1 of 2"></button>
+              <button type="button" data-bs-target="#x-corp-carousel" data-bs-slide-to="1" aria-label="Slide 2 of 2"></button>
+            </div>
+            <button type="button" class="arrow next" data-bs-target="#x-corp-carousel" data-bs-slide="next" aria-label="Next slide"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <section class="section" id="services">
+        <div class="container">
+          <h2 class="section-title">What We Do</h2>
+          <div class="service-list">
+            <article class="service">
+              <svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8a18 18 0 0 0-11 32c2.500 2 4 4.500 4 8h14c0-3.500 1.500-6 4-8A18 18 0 0 0 32 8z"/><path d="M26 53h12M28 58h8M29 48V36l-4-8 7 4 7-4-4 8v12"/></svg>
+              <div>
+                <h3>Logo &amp; Graphic Design</h3>
+                <p>A logo has to work on a van door and on a phone. We draw it in one color first, test it small, and only then talk about violet or green.</p>
+                <button type="button" class="btn-outline theme-primary" data-bs-toggle="dialog" data-bs-target="#service-logo">Read More<span class="visually-hidden"> about Logo &amp; Graphic Design</span></button>
+              </div>
+            </article>
+            <article class="service">
+              <svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="2"/><path d="M6 21h52M12 15.500h.01M18 15.500h.01M24 15.500h.01"/></svg>
+              <div>
+                <h3>Web Design &amp; Development</h3>
+                <p>We design and build in the same room, so the finished site looks like the drawing. You can change every text and picture yourself.</p>
+                <button type="button" class="btn-outline theme-primary" data-bs-toggle="dialog" data-bs-target="#service-web">Read More<span class="visually-hidden"> about Web Design &amp; Development</span></button>
+              </div>
+            </article>
+            <article class="service">
+              <svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-14 32 32)"><path d="M8 27v11h8l26 12V15L16 27z"/><path d="M16 27v11M19 39.500 23 53h7l-3.500-10M48 26c4 3 4 10 0 13M53 20c7 6 7 19 0 25"/></g></svg>
+              <div>
+                <h3>Online Marketing</h3>
+                <p>One newsletter people read is worth more than ten they delete. We plan the year, write the texts and tell you what each month brought.</p>
+                <button type="button" class="btn-outline theme-primary" data-bs-toggle="dialog" data-bs-target="#service-marketing">Read More<span class="visually-hidden"> about Online Marketing</span></button>
+              </div>
+            </article>
+            <article class="service">
+              <svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="45" width="6" height="11"/><rect x="18" y="37" width="6" height="19"/><rect x="29" y="28" width="6" height="28"/><rect x="40" y="18" width="6" height="38"/><rect x="51" y="8" width="6" height="48"/></svg>
+              <div>
+                <h3>Search Engine Optimisation</h3>
+                <p>We look up what your customers type into the search field, then put clear answers on your pages. No tricks, and no promise of first place.</p>
+                <button type="button" class="btn-outline theme-primary" data-bs-toggle="dialog" data-bs-target="#service-seo">Read More<span class="visually-hidden"> about Search Engine Optimisation</span></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Working process -->
+      <section class="section section-grey" id="process">
+        <div class="container">
+          <h2 class="section-title">Our Working Process</h2>
+          <svg width="0" height="0" class="position-absolute" aria-hidden="true"><linearGradient id="lineColor" gradientUnits="userSpaceOnUse" x1="8" y1="10" x2="54" y2="56"><stop offset="0" stop-color="#2770d1"/><stop offset="1" stop-color="#6b3fd0"/></linearGradient></svg>
+          <ol class="process">
+            <li>
+              <span class="process-circle"><svg class="process-icon" viewBox="0 0 64 64" stroke="url(#lineColor)" aria-hidden="true"><path d="M13 28h34v8c0 9-6 14-17 14s-17-5-17-14z"/><path d="M47 31h4a5.500 5.500 0 0 1 0 11h-5M8 56h46M23 21c-3-3 3-5 0-9M30 21c-3-3 3-5 0-9M37 21c-3-3 3-5 0-9"/></svg></span>
+              <h3>Meet</h3>
+              <p>One hour, good coffee, and you do most of the talking.</p>
+            </li>
+            <li>
+              <span class="process-circle"><svg class="process-icon" viewBox="0 0 64 64" stroke="url(#lineColor)" aria-hidden="true"><circle cx="38" cy="25" r="17"/><circle cx="38" cy="25" r="11.500"/><path d="m25.500 36.500-15 14.500a4 4 0 0 0 5.700 5.700l14.800-15M31.500 25a6.500 6.500 0 0 1 6.500-6.500"/></svg></span>
+              <h3>Research</h3>
+              <p>We read, count and ask your customers.</p>
+            </li>
+            <li>
+              <span class="process-circle"><svg class="process-icon" viewBox="0 0 64 64" stroke="url(#lineColor)" aria-hidden="true"><g transform="translate(-5 1) scale(.9)" stroke-width="2.200"><path d="M32 8a18 18 0 0 0-11 32c2.500 2 4 4.500 4 8h14c0-3.500 1.500-6 4-8A18 18 0 0 0 32 8z"/><path d="M26 53h12M28 58h8M29 48V36l-4-8 7 4 7-4-4 8v12"/></g><g transform="translate(33 28) scale(.5)" stroke-width="4"><path d="M32 8a18 18 0 0 0-11 32c2.500 2 4 4.500 4 8h14c0-3.500 1.500-6 4-8A18 18 0 0 0 32 8z"/><path d="M26 53h12M28 58h8M29 48V36l-4-8 7 4 7-4-4 8v12"/></g></svg></span>
+              <h3>Cultivate Ideas</h3>
+              <p>Three directions on paper. One of them grows.</p>
+            </li>
+            <li>
+              <span class="process-circle"><svg class="process-icon" viewBox="0 0 64 64" stroke="url(#lineColor)" aria-hidden="true"><rect x="14" y="7" width="37" height="50" rx="2"/><path d="m21 20 3 3 5-6M35 21h9M21 33l3 3 5-6M35 34h9M21 46l3 3 5-6M35 47h9"/></svg></span>
+              <h3>Solve Problems</h3>
+              <p>We build it, test it and hand over the keys.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Work with filter -->
+      <section class="section" id="work">
+        <div class="container">
+          <h2 class="section-title">A Selection of Our Work</h2>
+          <div class="filter" id="filter" role="group" aria-label="Show projects">
+            <button type="button" data-filter="all" aria-pressed="true"><span>All</span></button>
+            <button type="button" data-filter="design" aria-pressed="false"><span>Design</span></button>
+            <button type="button" data-filter="development" aria-pressed="false"><span>Development</span></button>
+            <button type="button" data-filter="marketing" aria-pressed="false"><span>Marketing</span></button>
+            <button type="button" data-filter="branding" aria-pressed="false"><span>Branding</span></button>
+          </div>
+          <p class="visually-hidden" id="filterStatus" role="status"></p>
+          <ul class="work-grid" id="grid">
+            <li data-group="design development">
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal1">
+                <picture>
+                  <source type="image/avif" srcset="img/work-walks-640.avif 640w, img/work-walks.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-walks.jpg" srcset="img/work-walks-640.jpg 640w, img/work-walks.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Person with a phone on a park bench, trees behind" loading="lazy" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Design / Development</span> <strong>Riverside Walks</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="marketing branding">
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal2">
+                <picture>
+                  <source type="image/avif" srcset="img/work-tree-640.avif 640w, img/work-tree.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-tree.jpg" srcset="img/work-tree-640.jpg 640w, img/work-tree.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Old red truck under fresh snow at the edge of a forest" loading="lazy" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Marketing / Branding</span> <strong>Winter at Pine Ridge</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="design development">
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal3">
+                <picture>
+                  <source type="image/avif" srcset="img/work-watch-640.avif 640w, img/work-watch.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-watch.jpg" srcset="img/work-watch-640.jpg 640w, img/work-watch.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Wristwatch with a marble dial and black strap on wood" loading="lazy" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Design / Development</span> <strong>Harrow Watch Repair</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="marketing branding">
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal4">
+                <picture>
+                  <source type="image/avif" srcset="img/work-opening-640.avif 640w, img/work-opening.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-opening.jpg" srcset="img/work-opening-640.jpg 640w, img/work-opening.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Crowded shopping street at sunset between tall buildings" loading="lazy" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Marketing / Branding</span> <strong>Late Opening Week</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="marketing design">
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal5">
+                <picture>
+                  <source type="image/avif" srcset="img/work-riding-640.avif 640w, img/work-riding.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-riding.jpg" srcset="img/work-riding-640.jpg 640w, img/work-riding.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Head of a gray horse with a bridle under a pale sky" loading="lazy" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Marketing / Design</span> <strong>Greyfield Riding School</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="development branding">
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal6">
+                <picture>
+                  <source type="image/avif" srcset="img/work-terrace-640.avif 640w, img/work-terrace.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-terrace.jpg" srcset="img/work-terrace-640.jpg 640w, img/work-terrace.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Rows of town houses on a hill in warm evening light" loading="lazy" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Development / Branding</span> <strong>Terrace Homes</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="design development" data-extra>
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal7">
+                <picture>
+                  <source type="image/avif" srcset="img/work-cafe-640.avif 640w, img/work-cafe.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-cafe.jpg" srcset="img/work-cafe-640.jpg 640w, img/work-cafe.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Café counter with grinders below bare light bulbs" fetchpriority="low" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Design / Development</span> <strong>Filament Café</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="branding design" data-extra>
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal8">
+                <picture>
+                  <source type="image/avif" srcset="img/work-stationery-640.avif 640w, img/work-stationery.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-stationery.jpg" srcset="img/work-stationery-640.jpg 640w, img/work-stationery.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Blank white card on a brown envelope beside a pink flower" fetchpriority="low" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Branding / Design</span> <strong>Paper &amp; Petal</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+            <li data-group="marketing branding" data-extra>
+              <button type="button" class="tile" data-bs-toggle="dialog" data-bs-target="#portfolioModal9">
+                <picture>
+                  <source type="image/avif" srcset="img/work-paint-640.avif 640w, img/work-paint.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/work-paint.jpg" srcset="img/work-paint-640.jpg 640w, img/work-paint.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="900" alt="Open color fan with rows of paint shades" fetchpriority="low" decoding="async">
+                </picture>
+                <span class="tile-text"><span>Marketing / Branding</span> <strong>Dunmore Colour Day</strong></span>
+                <span class="tile-open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/></svg></span>
+              </button>
+            </li>
+          </ul>
+          <p class="more"><button type="button" class="btn-outline theme-primary btn-large" id="moreWorks" hidden>More Works</button></p>
+        </div>
+      </section>
+
+      <!-- About and team -->
+      <section class="section section-grey about" id="about">
+        <div class="container">
+          <h2 class="section-title">We Make Beautiful Websites</h2>
+          <p class="about-text">Orchid opened in 2015 above a bakery on Louis Street. We are still three people, and we still take on only as much work as three people can do well. You talk to the person who draws your logo and to the person who writes your code. Nobody in between takes notes, because nobody is in between.</p>
+          <div class="star-divider" aria-hidden="true"><span class="stars"></span></div>
+          <h2 class="section-title team-title">Meet The Team</h2>
+          <ul class="team on-dark">
+            <li class="tile person">
+              <picture>
+                <source type="image/avif" srcset="img/team-ortiz.avif">
+                <img src="img/team-ortiz.jpg" width="720" height="876" alt="Kenneth Ortiz in a dark patterned shirt" loading="lazy" decoding="async">
+              </picture>
+              <div class="person-links">
+                <a href="https://x.com/" aria-label="Kenneth Ortiz on Twitter"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+                <a href="https://github.com/" aria-label="Kenneth Ortiz on GitHub"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+              </div>
+              <div class="tile-text">
+                <h3>Kenneth Ortiz</h3>
+                <p>Director</p>
+              </div>
+            </li>
+            <li class="tile person">
+              <picture>
+                <source type="image/avif" srcset="img/team-silva.avif">
+                <img src="img/team-silva.jpg" width="720" height="876" alt="Renata Silva in a striped jacket, smiling" loading="lazy" decoding="async">
+              </picture>
+              <div class="person-links">
+                <a href="https://x.com/" aria-label="Renata Silva on Twitter"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+                <a href="https://github.com/" aria-label="Renata Silva on GitHub"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+              </div>
+              <div class="tile-text">
+                <h3>Renata Silva</h3>
+                <p>Designer</p>
+              </div>
+            </li>
+            <li class="tile person">
+              <picture>
+                <source type="image/avif" srcset="img/team-phan.avif">
+                <img src="img/team-phan.jpg" width="720" height="876" alt="Daniel Phan in a light denim shirt" loading="lazy" decoding="async">
+              </picture>
+              <div class="person-links">
+                <a href="https://x.com/" aria-label="Daniel Phan on Twitter"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+                <a href="https://github.com/" aria-label="Daniel Phan on GitHub"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+              </div>
+              <div class="tile-text">
+                <h3>Daniel Phan</h3>
+                <p>Developer</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Counters -->
+      <section class="counters" id="countUp" aria-label="Orchid in numbers">
+        <picture>
+          <source type="image/avif" srcset="img/counter-900.avif 900w, img/counter.avif 1800w" sizes="100vw">
+          <img src="img/counter.jpg" srcset="img/counter-900.jpg 900w, img/counter.jpg 1800w" sizes="100vw" width="1800" height="900" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="container">
+          <dl>
+            <div>
+              <dt>Happy clients served</dt>
+              <dd><span data-count>236</span>+</dd>
+            </div>
+            <div>
+              <dt>Cups of coffee</dt>
+              <dd><span data-count>10,650</span>+</dd>
+            </div>
+            <div>
+              <dt>Work hours</dt>
+              <dd><span data-count>31,260</span>+</dd>
+            </div>
+            <div>
+              <dt>Projects done</dt>
+              <dd><span data-count>386</span>+</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Client quotes -->
+      <section class="section testimonials" id="testimonials">
+        <div class="container">
+          <h2 class="section-title">What Our Clients Say About Us</h2>
+          <div id="testimonial-carousel" class="carousel carousel-fade" role="region" aria-roledescription="carousel" aria-label="Client quotes">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <figure>
+                  <img src="img/client-1.jpg" width="240" height="240" alt="" loading="lazy">
+                  <blockquote>
+                    <p>Orchid asked more questions in one hour than our last agency did in a year. The new site answers the phone for us, and we cut hair in peace.</p>
+                  </blockquote>
+                  <figcaption>Maren Holt, Isla Hair Studio</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-item">
+                <figure>
+                  <img src="img/client-2.jpg" width="240" height="240" alt="" loading="lazy">
+                  <blockquote>
+                    <p>We wanted a logo. We got a logo, a shorter menu and the advice to stop paying for ads that nobody clicked. The advice was free.</p>
+                  </blockquote>
+                  <figcaption>Lena Castillo, Hearth &amp; Rye Bakers</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-item">
+                <figure>
+                  <img src="img/client-3.jpg" width="240" height="240" alt="" loading="lazy">
+                  <blockquote>
+                    <p>Every date they gave us was kept, and when one was in danger they called first. In our trade that is rarer than a dry spring.</p>
+                  </blockquote>
+                  <figcaption>Tobias Lund, Saltmarsh Boat Yard</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="slider-bar">
+              <button type="button" class="arrow prev" data-bs-target="#testimonial-carousel" data-bs-slide="prev" aria-label="Previous quote"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></svg></button>
+              <div class="carousel-indicators dots">
+                <button type="button" data-bs-target="#testimonial-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Quote 1 of 3"></button>
+                <button type="button" data-bs-target="#testimonial-carousel" data-bs-slide-to="1" aria-label="Quote 2 of 3"></button>
+                <button type="button" data-bs-target="#testimonial-carousel" data-bs-slide-to="2" aria-label="Quote 3 of 3"></button>
+              </div>
+              <button type="button" class="arrow next" data-bs-target="#testimonial-carousel" data-bs-slide="next" aria-label="Next quote"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client logos -->
+      <section class="section section-grey" id="clients">
+        <div class="container">
+          <h2 class="section-title">We Are Trusted By</h2>
+          <ul class="clients">
+            <li><img src="img/logos/bruin.svg" width="190" height="150" alt="Bruin Data" loading="lazy"></li>
+            <li><img src="img/logos/isla.svg" width="190" height="150" alt="Isla Hair Studio" loading="lazy"></li>
+            <li><img src="img/logos/duck.svg" width="190" height="150" alt="Paper Duck Print Shop" loading="lazy"></li>
+            <li><img src="img/logos/oxbow.svg" width="190" height="150" alt="Oxbow Strength" loading="lazy"></li>
+            <li><img src="img/logos/saltmarsh.svg" width="190" height="150" alt="Saltmarsh Boat Yard" loading="lazy"></li>
+            <li><img src="img/logos/rye.svg" width="190" height="150" alt="Hearth &amp; Rye Bakers" loading="lazy"></li>
+            <li><img src="img/logos/northgate.svg" width="190" height="150" alt="Lone Peak" loading="lazy"></li>
+            <li><img src="img/logos/harbor.svg" width="190" height="150" alt="Vantage Photographers" loading="lazy"></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section class="section" id="blog">
+        <div class="container">
+          <h2 class="section-title">Blog Posts</h2>
+          <div class="card-list">
+            <article class="post-card">
+              <div class="post-card-head">
+                <time datetime="2026-02-23">February 23, 2026</time>
+                <h3><a href="blog.html#post-lights">How We Lit a Small Street Festival With One Poster</a></h3>
+              </div>
+              <div class="post-card-photo">
+                <picture>
+                  <source type="image/avif" srcset="img/blog-lights-640.avif 640w, img/blog-lights.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/blog-lights.jpg" srcset="img/blog-lights-640.jpg 640w, img/blog-lights.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="740" alt="Strings of light bulbs against an evening sky" loading="lazy" decoding="async">
+                </picture>
+                <div class="post-card-foot">
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/></svg><span class="visually-hidden">Comments: </span>14</span>
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg><span class="visually-hidden">Likes: </span>52</span>
+                  <span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg></span>
+                </div>
+              </div>
+            </article>
+            <article class="post-card">
+              <div class="post-card-head">
+                <time datetime="2026-01-23">January 23, 2026</time>
+                <h3><a href="blog.html#post-road">Faster Pages: Where the Seconds Go</a></h3>
+              </div>
+              <div class="post-card-photo">
+                <picture>
+                  <source type="image/avif" srcset="img/blog-road-640.avif 640w, img/blog-road.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/blog-road.jpg" srcset="img/blog-road-640.jpg 640w, img/blog-road.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="740" alt="Red light trails on a country road at night" loading="lazy" decoding="async">
+                </picture>
+                <div class="post-card-foot">
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/></svg><span class="visually-hidden">Comments: </span>9</span>
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg><span class="visually-hidden">Likes: </span>38</span>
+                  <span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg></span>
+                </div>
+              </div>
+            </article>
+            <article class="post-card">
+              <div class="post-card-head">
+                <time datetime="2026-04-23">April 23, 2026</time>
+                <h3><a href="blog.html#post-knobs">Turn One Knob at a Time: How to Test a Page</a></h3>
+              </div>
+              <div class="post-card-photo">
+                <picture>
+                  <source type="image/avif" srcset="img/blog-knobs-640.avif 640w, img/blog-knobs.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/blog-knobs.jpg" srcset="img/blog-knobs-640.jpg 640w, img/blog-knobs.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="740" alt="Rows of knobs on a sound mixing desk" loading="lazy" decoding="async">
+                </picture>
+                <div class="post-card-foot">
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/></svg><span class="visually-hidden">Comments: </span>11</span>
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg><span class="visually-hidden">Likes: </span>30</span>
+                  <span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg></span>
+                </div>
+              </div>
+            </article>
+            <article class="post-card">
+              <div class="post-card-head">
+                <time datetime="2026-05-23">May 23, 2026</time>
+                <h3><a href="blog.html#post-gears">The Parts of a Website Nobody Sees</a></h3>
+              </div>
+              <div class="post-card-photo">
+                <picture>
+                  <source type="image/avif" srcset="img/blog-gears-640.avif 640w, img/blog-gears.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/blog-gears.jpg" srcset="img/blog-gears-640.jpg 640w, img/blog-gears.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="740" alt="Metal gears of different sizes in an old machine" loading="lazy" decoding="async">
+                </picture>
+                <div class="post-card-foot">
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/></svg><span class="visually-hidden">Comments: </span>6</span>
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg><span class="visually-hidden">Likes: </span>27</span>
+                  <span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg></span>
+                </div>
+              </div>
+            </article>
+            <article class="post-card">
+              <div class="post-card-head">
+                <time datetime="2026-06-23">June 23, 2026</time>
+                <h3><a href="blog.html#post-bus">Back-to-School Campaigns Start in June</a></h3>
+              </div>
+              <div class="post-card-photo">
+                <picture>
+                  <source type="image/avif" srcset="img/blog-bus-640.avif 640w, img/blog-bus.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/blog-bus.jpg" srcset="img/blog-bus-640.jpg 640w, img/blog-bus.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="740" alt="Rear of a yellow school bus" loading="lazy" decoding="async">
+                </picture>
+                <div class="post-card-foot">
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/></svg><span class="visually-hidden">Comments: </span>8</span>
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg><span class="visually-hidden">Likes: </span>41</span>
+                  <span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg></span>
+                </div>
+              </div>
+            </article>
+            <article class="post-card">
+              <div class="post-card-head">
+                <time datetime="2026-08-23">August 23, 2026</time>
+                <h3><a href="blog.html#post-ride">A Photo Day on the Road: Planning Around Bad Weather</a></h3>
+              </div>
+              <div class="post-card-photo">
+                <picture>
+                  <source type="image/avif" srcset="img/blog-ride-640.avif 640w, img/blog-ride.avif 1200w" sizes="(width < 768px) 100vw, 400px">
+                  <img src="img/blog-ride.jpg" srcset="img/blog-ride-640.jpg 640w, img/blog-ride.jpg 1200w" sizes="(width < 768px) 100vw, 400px" width="1200" height="740" alt="Motorcyclist on an empty road under dark clouds" loading="lazy" decoding="async">
+                </picture>
+                <div class="post-card-foot">
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/></svg><span class="visually-hidden">Comments: </span>17</span>
+                  <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg><span class="visually-hidden">Likes: </span>64</span>
+                  <span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg></span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="more"><a class="btn-outline theme-primary btn-large" href="blog.html">More Blog Posts</a></p>
+        </div>
+      </section>
+
+      <!-- Call to action -->
+      <section class="section call-to-action" id="price">
+        <div class="container">
+          <h2>Tell us what you need, and get a price in two days.</h2>
+          <p>If somebody else can do it better, we will say so.</p>
+          <button type="button" class="btn-outline theme-primary btn-large" data-ask="A price for my project">Ask for a Price</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with contact details -->
+    <footer class="site-footer on-dark" id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-logo"><img src="img/logo-white.svg" width="140" height="72" alt="Orchid design studio"></div>
+          <div>
+            <h2>Social</h2>
+            <ul>
+              <li><a href="https://x.com/">Twitter</a></li>
+              <li><a href="https://www.facebook.com/">Facebook</a></li>
+              <li><a href="https://dribbble.com/">Dribbble</a></li>
+              <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Location</h2>
+            <address>58 Louis St. NW, Ste. 520<br>Grand Rapids, MI 49503</address>
+            <button type="button" class="pill" data-bs-toggle="dialog" data-bs-target="#cssMapModal">View on the map</button>
+          </div>
+          <div class="footer-contact">
+            <h2>Get in Touch</h2>
+            <a href="tel:+16165550142">+1 (616) 555-0142</a>
+            <a href="mailto:info@orchid.example.com">info@orchid.example.com</a>
+            <button type="button" class="pill" data-bs-toggle="dialog" data-bs-target="#feedModal">Send us your feedback</button>
+          </div>
+        </div>
+        <div class="copyright">
+          <span class="stars" aria-hidden="true"></span>
+          <p>&copy; <span data-year>2026</span> Orchid. Design by <a href="https://uicookies.com/">uiCookies</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <a class="to-top" id="toTop" href="#page-top" aria-label="Back to the top"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/></svg></a>
+
+    <!-- Map -->
+    <dialog class="dialog" tabindex="-1" id="cssMapModal" aria-labelledby="cssMapModalLabel">
+      <div class="dialog-header">
+        <h2 id="cssMapModalLabel">Our Location</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <img class="map" src="img/map.svg" width="840" height="430" alt="Street sketch: Orchid is on Louis Street, between Monroe Avenue and Ottawa Avenue, one block east of the Grand River" fetchpriority="low" decoding="async">
+        <div class="map-text">
+          <p>58 Louis St. NW, Ste. 520, fifth floor. Ring at the green door.</p>
+          <a class="btn-outline theme-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Louis+St+NW+Grand+Rapids+MI+49503">Open Google Maps</a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Message form -->
+    <dialog class="dialog" tabindex="-1" id="feedModal" aria-labelledby="feedModalLabel">
+      <div class="dialog-header">
+        <h2 id="feedModalLabel">Send us your feedback</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <form class="fields fields-two" id="contactForm" data-demo-form data-bs-validate novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input class="form-control" type="text" id="name" name="name" autocomplete="name" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
+            <div class="invalid-feedback">Please enter an address such as name@example.com.</div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <small>(optional)</small></label>
+            <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="subject">Subject <small>(optional)</small></label>
+            <input class="form-control" type="text" id="subject" name="subject">
+          </div>
+          <div class="field wide">
+            <label for="message">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+            <div class="invalid-feedback">Please write a few words.</div>
+          </div>
+          <div class="wide">
+            <button type="submit" class="btn-solid theme-primary">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Services in detail -->
+    <dialog class="dialog service-dialog" tabindex="-1" id="service-logo" aria-labelledby="service-logoLabel">
+      <div class="dialog-header">
+        <h2 id="service-logoLabel">Logo &amp; Graphic Design</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <p>You get a mark that still looks right when somebody photocopies it.</p>
+        <ul>
+          <li>Three sketches after one talk of about an hour</li>
+          <li>The chosen logo in color, in black and in white</li>
+          <li>Files for print, web and sign makers</li>
+          <li>A two-page sheet with colors, typeface and spacing</li>
+        </ul>
+        <p class="service-price">From $950, ready in 2 to 3 weeks.</p>
+        <button type="button" class="btn-solid theme-primary" data-ask="Logo & Graphic Design">Ask About This</button>
+      </div>
+    </dialog>
+    <dialog class="dialog service-dialog" tabindex="-1" id="service-web" aria-labelledby="service-webLabel">
+      <div class="dialog-header">
+        <h2 id="service-webLabel">Web Design &amp; Development</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <p>You get a website that your own team can look after.</p>
+        <ul>
+          <li>A plan of all pages before the first drawing</li>
+          <li>Design for phone and desktop at the same time</li>
+          <li>Texts and pictures you can change without us</li>
+          <li>A morning of training and three months of small fixes</li>
+        </ul>
+        <p class="service-price">From $3,200, ready in 5 to 7 weeks.</p>
+        <button type="button" class="btn-solid theme-primary" data-ask="Web Design & Development">Ask About This</button>
+      </div>
+    </dialog>
+    <dialog class="dialog service-dialog" tabindex="-1" id="service-marketing" aria-labelledby="service-marketingLabel">
+      <div class="dialog-header">
+        <h2 id="service-marketingLabel">Online Marketing</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <p>You get a steady plan instead of a busy week in December.</p>
+        <ul>
+          <li>A calendar for twelve months</li>
+          <li>Two newsletters and four posts each month</li>
+          <li>Ads only when they pay for themselves</li>
+          <li>One page of results, in plain words</li>
+        </ul>
+        <p class="service-price">$480 a month, and you can stop at the end of any month.</p>
+        <button type="button" class="btn-solid theme-primary" data-ask="Online Marketing">Ask About This</button>
+      </div>
+    </dialog>
+    <dialog class="dialog service-dialog" tabindex="-1" id="service-seo" aria-labelledby="service-seoLabel">
+      <div class="dialog-header">
+        <h2 id="service-seoLabel">Search Engine Optimisation</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <p>You get a list of repairs in the order in which they help.</p>
+        <ul>
+          <li>The searches that bring customers to you, and those that do not</li>
+          <li>Titles and texts for your ten most important pages</li>
+          <li>Slow pages found and explained</li>
+          <li>A second look after three months</li>
+        </ul>
+        <p class="service-price">First report $380, ready in 8 working days.</p>
+        <button type="button" class="btn-solid theme-primary" data-ask="Search Engine Optimisation">Ask About This</button>
+      </div>
+    </dialog>
+
+    <!-- Projects in detail -->
+    <dialog class="dialog" tabindex="-1" id="portfolioModal1" aria-labelledby="portfolioModal1Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal1Label">Riverside Walks</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-walks-640.avif 640w, img/work-walks.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-walks.jpg" srcset="img/work-walks-640.jpg 640w, img/work-walks.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Person with a phone on a park bench, trees behind" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>Eleven walks along the river, each with its length, its benches and its last bus. The page loads on a bad connection, because that is where people open it.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Riverside Parks Trust</dd>
+              <dt>Service:</dt>
+              <dd>Design, Development</dd>
+            </dl>
+            <blockquote>
+              <p>People used to call us and ask where the path begins. Now they are already on it.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal2" aria-labelledby="portfolioModal2Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal2Label">Winter at Pine Ridge</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-tree-640.avif 640w, img/work-tree.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-tree.jpg" srcset="img/work-tree-640.jpg 640w, img/work-tree.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Old red truck under fresh snow at the edge of a forest" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>The farm sells trees for five weeks a year. We photographed its old red truck in the snow and put it on the posters, the price tags and one letter to last year’s buyers.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Pine Ridge Tree Farm</dd>
+              <dt>Service:</dt>
+              <dd>Marketing, Branding</dd>
+            </dl>
+            <blockquote>
+              <p>By the second weekend we had to print more tags.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal3" aria-labelledby="portfolioModal3Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal3Label">Harrow Watch Repair</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-watch-640.avif 640w, img/work-watch.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-watch.jpg" srcset="img/work-watch-640.jpg 640w, img/work-watch.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Wristwatch with a marble dial and black strap on wood" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>A website with one job: send a photo of your watch and get a price the next day. The form has four fields, and the answer comes from the workbench.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Harrow Watch Repair</dd>
+              <dt>Service:</dt>
+              <dd>Design, Development</dd>
+            </dl>
+            <blockquote>
+              <p>I quote before my first coffee and repair for the rest of the day.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal4" aria-labelledby="portfolioModal4Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal4Label">Late Opening Week</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-opening-640.avif 640w, img/work-opening.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-opening.jpg" srcset="img/work-opening-640.jpg 640w, img/work-opening.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Crowded shopping street at sunset between tall buildings" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>Thirty-one shops stayed open until ten for a week. We drew one lantern for all the windows and a map that fits into a coat pocket.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Old Town Traders</dd>
+              <dt>Service:</dt>
+              <dd>Marketing, Branding</dd>
+            </dl>
+            <blockquote>
+              <p>It looked like one idea, not like thirty-one shops arguing.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal5" aria-labelledby="portfolioModal5Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal5Label">Greyfield Riding School</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-riding-640.avif 640w, img/work-riding.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-riding.jpg" srcset="img/work-riding-640.jpg 640w, img/work-riding.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Head of a gray horse with a bridle under a pale sky" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>New course cards, a clear price list and a letter to parents. The gray mare Juno is on every page, because the children ask for her first.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Greyfield Riding School</dd>
+              <dt>Service:</dt>
+              <dd>Marketing, Design</dd>
+            </dl>
+            <blockquote>
+              <p>The beginners’ course was full before the holidays started.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal6" aria-labelledby="portfolioModal6Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal6Label">Terrace Homes</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-terrace-640.avif 640w, img/work-terrace.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-terrace.jpg" srcset="img/work-terrace-640.jpg 640w, img/work-terrace.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Rows of town houses on a hill in warm evening light" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>A name, a sign and a website for an office that rents out old row houses. Each house has a page with real room sizes, the heating bill and the noise of the street.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Terrace Homes</dd>
+              <dt>Service:</dt>
+              <dd>Development, Branding</dd>
+            </dl>
+            <blockquote>
+              <p>Fewer visits, but almost every visitor signs.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal7" aria-labelledby="portfolioModal7Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal7Label">Filament Café</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-cafe-640.avif 640w, img/work-cafe.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-cafe.jpg" srcset="img/work-cafe-640.jpg 640w, img/work-cafe.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Café counter with grinders below bare light bulbs" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>The menu changes daily, so the website is the menu. The barista types it into a phone before opening, and the screen above the counter follows.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Filament Café</dd>
+              <dt>Service:</dt>
+              <dd>Design, Development</dd>
+            </dl>
+            <blockquote>
+              <p>Nobody has asked me about the soup since March.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal8" aria-labelledby="portfolioModal8Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal8Label">Paper &amp; Petal</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-stationery-640.avif 640w, img/work-stationery.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-stationery.jpg" srcset="img/work-stationery-640.jpg 640w, img/work-stationery.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Blank white card on a brown envelope beside a pink flower" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>A flower shop that also writes your card. We designed the cards, the envelopes and a stamp, all in one green ink to keep printing cheap.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Paper &amp; Petal</dd>
+              <dt>Service:</dt>
+              <dd>Branding, Design</dd>
+            </dl>
+            <blockquote>
+              <p>Customers keep the card longer than the flowers.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" tabindex="-1" id="portfolioModal9" aria-labelledby="portfolioModal9Label">
+      <div class="dialog-header">
+        <h2 id="portfolioModal9Label">Dunmore Colour Day</h2>
+        <button type="button" class="close-button" data-bs-dismiss="dialog" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <div class="work-details">
+          <picture>
+            <source type="image/avif" srcset="img/work-paint-640.avif 640w, img/work-paint.avif 1200w" sizes="(width < 768px) 100vw, 420px">
+            <img src="img/work-paint.jpg" srcset="img/work-paint-640.jpg 640w, img/work-paint.jpg 1200w" sizes="(width < 768px) 100vw, 420px" width="1200" height="900" alt="Open color fan with rows of paint shades" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <p>One Saturday a year Dunmore mixes any color you bring, from a leaf to a bus ticket. We made the invitation: a color fan with 48 empty fields.</p>
+            <dl>
+              <dt>Client:</dt>
+              <dd>Dunmore Paints</dd>
+              <dt>Service:</dt>
+              <dd>Marketing, Branding</dd>
+            </dl>
+            <blockquote>
+              <p>People came with shells, socks and one tomato.</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Menu for phones -->
+    <dialog class="drawer drawer-end on-dark" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+      <div class="drawer-header">
+        <h2 id="navDrawerLabel">Menu</h2>
+        <button type="button" class="close-button" data-bs-dismiss="drawer" aria-label="Close the menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+      </div>
+      <div class="drawer-body">
+        <nav aria-label="Main, small screens">
+          <ul class="drawer-nav">
+            <li><a href="#page-top">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Works</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </dialog>
+  </body>
+</html>

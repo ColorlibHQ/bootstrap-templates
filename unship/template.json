@@ -1,0 +1,81 @@
+{
+  "slug": "unship",
+  "title": "Unship — Free Logistics & Transport Website Template",
+  "excerpt": "A free 8 page Bootstrap 6 template for freight, shipping and moving companies, with sliders, services, fleet, prices, blog, offices and quote forms.",
+  "summary": "Unship is a free 8 page website template for freight forwarders, shipping firms, trucking and moving companies. A port photo opens the start page, followed by a blue services block with a slider, capabilities beside a stack of containers, the fleet, client quotes and a price table. Further pages cover the firm and its crew, six services with their own addresses, a blog with search and archive, eight offices, and all text styles. The template is built on Bootstrap 6 alpha with plain JavaScript modules, without jQuery and without a build step. Montserrat, Roboto and all pictures are part of the package, so no page loads anything from another server. The forms check their fields and are ready to be connected to your own server.",
+  "features": [
+    "8 pages plus a legal page and an error page, all with the same menu and footer",
+    "Start page with a photo slider, services, capabilities, fleet, client quotes and prices",
+    "Sliders with visible buttons, keyboard and swipe, without automatic start",
+    "Six services on one page, each with its own address, and three sample PDFs",
+    "Quote form in a dialog and a feedback form, both with their own error messages",
+    "Blog with search, categories, months, tags and page numbers, plus eight full posts",
+    "Search over all pages from the menu bar",
+    "Language menu that shows titles, menus and forms in French, Spanish or Bengali",
+    "Menus on wide screens and a drawer menu on phones",
+    "Self-hosted Montserrat and Roboto, AVIF pictures with JPG as fallback, no jQuery"
+  ],
+  "pages": {
+    "count": 9,
+    "list": [
+      "index.html",
+      "about.html",
+      "service.html",
+      "service-single.html",
+      "blog.html",
+      "blog-single.html",
+      "contact.html",
+      "typography.html",
+      "legal.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Unship — Free Logistics & Transport Website Template",
+  "yoastDesc": "Unship is a free Bootstrap 6 template for freight, shipping and moving companies: services, fleet, prices, blog, offices and quote forms. No jQuery.",
+  "intro": "Unship is a free <strong>Bootstrap 6</strong> template for companies that move cargo by sea, air or road. A port photo opens the start page, and below it follow a blue services block with a slider, the fleet, client quotes and a price table.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The look, the pages and the file names are the same as before; the text is larger, the sample content is real copy for a freight company, and the sliders, the search and the language menu run without jQuery.",
+  "bestFor": [
+    "Freight forwarders and shipping companies",
+    "Trucking, courier and moving firms",
+    "Warehouses and port services with several offices"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "8 pages plus legal and 404: home, about, services, single service, blog, single post, contact, typography",
+    "Light design",
+    "Montserrat and Roboto, self-hosted; nothing loaded from other servers",
+    "Forms check their fields and then need a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. Colours are variables at the top of <code>assets/css/style.css</code>, and each slide, service and post is one block of HTML with a comment above its section; the README lists where.",
+  "faq": [
+    [
+      "Can I use Unship for commercial or client projects?",
+      "Yes. Unship is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Unship moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The layout, the colours and the page names stayed. Text is larger, the photos are new and sharper, each of the six services has its own text, and the blog search works without a server. The two versions share no code, so move your texts into the new pages to upgrade."
+    ],
+    [
+      "Do the quote and contact forms send messages?",
+      "Not until you connect them. All forms check their fields and show clear error messages, but they send nothing by themselves. Give the form your own address as its action, or put your request into the script; the README shows both ways."
+    ]
+  ],
+  "shots": [
+    [
+      "about.html",
+      "The About page of Unship with the story of the firm and its crew"
+    ],
+    [
+      "service-single.html",
+      "The air transportation page of Unship with the list of services and downloads"
+    ]
+  ],
+  "categories": [
+    "bootstrap-6",
+    "transport-logistics",
+    "business-services"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "initial",
+  "title": "Initial — Free Creative Studio Website Template",
+  "excerpt": "A template for a small studio or agency: dark photo cover with a green button, portraits, green icon cards, a second photo band, prices and a contact form.",
+  "summary": "Initial is a Bootstrap 6 template for a small studio or agency. The start page opens with a dark, full-height photo, a white headline and a green button. Below it stand three portraits in a row that scrolls sideways, an introduction, six cards with green icons, a second photo band, four project steps and three clients. About shows the team and the services, Services explains the work in pictures and lists prices, and Contact has a form with clear error messages. A legal page and a 404 page are included. The rows can be moved with arrows, dots, the keyboard, a finger or the mouse, and nothing starts by itself. The sample text describes a web studio in London and is easy to change. No jQuery and no build step.",
+  "features": [
+    "Dark photo cover and a second photo band, each with its own crop for phones",
+    "Rows of portraits, cards and pictures that scroll sideways, with arrows, dots, keyboard, swipe and mouse",
+    "Nothing moves by itself, and smooth scrolling is off when the visitor prefers reduced motion",
+    "Six cards with green icons on the start, About and Services pages",
+    "Contact form with error messages, ready to connect to a server",
+    "Menu that becomes a drawer below 1024 px",
+    "Inline SVG icons in one style, no icon font",
+    "Work Sans variable font, self-hosted",
+    "Pictures in AVIF with JPG as a fallback",
+    "Plain JavaScript modules, no jQuery"
+  ],
+  "pages": {
+    "count": 5,
+    "list": [
+      "index.html",
+      "about.html",
+      "services.html",
+      "contact.html",
+      "legal.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Initial — Free Creative Studio Website Template",
+  "yoastDesc": "Initial is a free Bootstrap 6 template for a small agency: photo cover, portraits, green icon cards, prices and a contact form. No jQuery.",
+  "intro": "Initial is a free <strong>Bootstrap 6</strong> website template for a small studio or agency, with home, about, services and contact pages. It opens with a dark photo and a green button, followed by portraits, cards with green icons and a second photo band.",
+  "note": "This is the new version of the template that was built on Bootstrap 4. The dark photo cover with the green button, the portraits, the icon cards and the page names stayed; the text is larger and easier to read, the photos are sharp, the phone layout is new and every link leads to a real page.",
+  "bestFor": [
+    "Small web, design and marketing studios",
+    "Freelancers and teams who want to show faces, services and prices",
+    "Local service businesses that need a simple site with a few pages"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "5 pages plus a 404 page: home, about, services, contact, legal",
+    "Light design with two dark photo sections and a slate footer",
+    "Work Sans, self-hosted; nothing loaded from other servers",
+    "The form checks its fields and then needs a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. The green, the text colours and the dark layer over the photos are variables at the top of <code>assets/css/style.css</code>.",
+  "faq": [
+    [
+      "What changed in the new version?",
+      "Initial moved from the old Bootstrap with jQuery to Bootstrap 6 with plain JavaScript. The dark photo cover, the green button, the portraits, the icon cards and the page names stayed. New are sharper photos, real sample text, arrows for the sideways rows and a page for legal texts."
+    ],
+    [
+      "Does the contact form send emails?",
+      "Not by itself. It checks the fields and shows clear error messages. To receive messages, connect it to a form service or your own backend; the place is marked in <code>assets/js/base.js</code>."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Initial carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "about.html#team",
+      "The team section of Initial with three portrait cards"
+    ],
+    [
+      "services.html#prices",
+      "The prices section of Initial with six green icons"
+    ]
+  ]
+}

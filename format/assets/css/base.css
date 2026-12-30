@@ -1,0 +1,24 @@
+/*!
+ * Bootstrap 6 template kit: the shared base, cut down to what Format uses.
+ * For Bootstrap 6.0.0-alpha.2
+ *
+ * This file is NOT inside @layer. Bootstrap 6 wraps all of its own CSS in
+ * cascade layers, so plain CSS like this wins over it. Avoid the short forms
+ * `margin` and `padding` on elements that also carry Bootstrap utilities.
+ */
+
+/* Rebuilds Bootstrap's primary colours from --brand and --on-brand.
+   Set both in style.css; buttons, check boxes and focus rings follow. */
+:root {
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-contrast: var(--on-brand);
+  --bs-primary-fg: color-mix(in oklab, var(--brand), black 40%);
+  --bs-primary-fg-emphasis: color-mix(in oklab, var(--brand), black 55%);
+  --bs-primary-bg-subtle: color-mix(in oklab, var(--brand), white 88%);
+  --bs-primary-bg-muted: color-mix(in oklab, var(--brand), white 72%);
+  --bs-primary-border: color-mix(in oklab, var(--brand), white 40%);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--brand), black 30%);
+}
+
+:where(section[id], h2[id]) { scroll-margin-top: 2rem; }

@@ -1,0 +1,75 @@
+{
+  "slug": "myprofile",
+  "title": "MyProfile — Free Resume and CV Website Template",
+  "excerpt": "A free one-page Bootstrap 6 CV template with photo, numbers, skill bars, work experience, education, portfolio, client reviews and a contact form. No jQuery.",
+  "summary": "MyProfile is a free one-page CV template on Bootstrap 6. The page is light grey with orange accents: section titles stand in a narrow column on the left, the content on the right. It opens with a photo, the name, a short text, personal details and five social links. Below follow eight numbers about finished work, four specialities, eight skill bars, four jobs, three schools and four marketplace profiles. Six portfolio pictures open in a large view with a short description. Five client reviews with stars move with buttons, dots, arrow keys or a swipe, and never on their own. The contact form checks its fields and is ready for your own server. The browser prints the CV on white paper. No jQuery and no build step.",
+  "features": [
+    "One page: a head with photo and ten sections, each with a comment above it in the HTML",
+    "Eight skill bars that are set with one number each",
+    "Work experience and education with room for a short description",
+    "Portfolio of six pictures with a large view: buttons, arrow keys and swipe",
+    "Client reviews with stars that move only when the visitor wants it",
+    "Links for five social networks and four freelance marketplaces",
+    "Contact form with its own error messages, ready to connect to a server",
+    "Print style: the CV on white paper without form and buttons",
+    "Hind self-hosted, inline SVG icons, no icon font",
+    "Pictures in AVIF with JPG as a fallback, plain JavaScript modules, no jQuery"
+  ],
+  "pages": {
+    "count": 1,
+    "list": [
+      "index.html"
+    ]
+  },
+  "jquery": false,
+  "categories": [
+    "bootstrap-6"
+  ],
+  "yoastTitle": "MyProfile — Free Resume and CV Website Template",
+  "yoastDesc": "MyProfile is a free one-page Bootstrap 6 resume and CV template: skill bars, work experience, portfolio, client reviews and a contact form. No jQuery.",
+  "intro": "MyProfile is a free one-page <strong>Bootstrap 6</strong> template for an online resume or CV. Photo, skills, work experience, education, portfolio and client reviews stand on one light grey page with orange accents.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The grey page, the orange, the order of the sections and the layout stayed; the text is larger and easier to read, the sample content is a believable CV, and the portfolio pictures now open in a large view.",
+  "bestFor": [
+    "Freelancers who want one page with work, skills and reviews",
+    "Job seekers who need an online CV that also prints well",
+    "Designers and developers with a small portfolio"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "One page: a head with photo and ten sections",
+    "Light design only",
+    "Hind, self-hosted; nothing loaded from other servers",
+    "The form checks its fields and then needs a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. On normal web hosting everything works as it is. All texts stand in <code>index.html</code> with a comment above each section, colours are variables at the top of <code>assets/css/style.css</code>, and the README explains how to change skills, jobs, portfolio and reviews.",
+  "faq": [
+    [
+      "Can I use MyProfile for commercial or client projects?",
+      "Yes. MyProfile is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "MyProfile moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The grey page, the orange accents, the sections and their order stayed. Text is larger, photos and portfolio pictures are new, the reviews no longer move on their own, and the loading screen is gone. Sites made with the old files keep working; the two versions share no code, so move your texts into the new page to upgrade."
+    ],
+    [
+      "Does the contact form send messages?",
+      "Not until you connect it. The form checks its fields and shows clear error messages, but it sends nothing by itself. Give the form your own address as its action, or put your request into the script; the README shows both ways. The email template and the PHP address of the old version are no longer part of the package."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. MyProfile carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "index.html#skills",
+      "The skill bars and the work experience of MyProfile"
+    ],
+    [
+      "index.html#portfolio",
+      "The portfolio and the client reviews of MyProfile"
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+PHOTOS
+Cropped and toned. In the photo of Damian Keller a bright window behind the
+shoulder was darkened. The people shown have nothing to do with the CV.
+
+Burst by Shopify, free to use, https://burst.shopify.com/licenses/shopify-some-rights-reserved
+  img/damian-keller    https://burst.shopify.com/photos/casual-mens-fashion-long-sleeves
+  img/stefan-voigt     https://burst.shopify.com/photos/portrait-young-man-smiling
+  img/matteo-mueller   https://burst.shopify.com/photos/portrait-of-man-thinking
+  img/noel-schulze     https://burst.shopify.com/photos/friendly-smiling-man
+
+Inside the portfolio pictures, small and large version: Unsplash License
+(https://unsplash.com/license), and CC0 where the address is pxhere.com
+  img/northfell      https://unsplash.com/photos/FPgRR0Dduk4
+  img/northfell      https://unsplash.com/photos/Epvjdf92eVU
+  img/oakwell        https://unsplash.com/photos/BuqOCF7XR7k
+  img/oakwell        https://unsplash.com/photos/G1ebTFoqLlM
+  img/halden-moss    https://pxhere.com/en/photo/18153
+  img/halden-moss    https://unsplash.com/photos/TcNpLoAZkLI
+  img/filmshelf      https://unsplash.com/photos/cWQDPiVe5yo
+  img/filmshelf      https://unsplash.com/photos/8iBpmWs8TIs
+  img/filmshelf      https://unsplash.com/photos/pPNJqvSAcpE
+  img/filmshelf      https://unsplash.com/photos/U5pTkZL8JI4
+  img/filmshelf      https://unsplash.com/photos/pQnquYFDswM
+  img/filmshelf      https://pxhere.com/en/photo/1273609
+  img/filmshelf      https://pxhere.com/en/photo/89264
+  img/filmshelf      https://pxhere.com/en/photo/697867
+  img/filmshelf      https://pxhere.com/en/photo/1071666
+
+MADE FOR THIS TEMPLATE
+  The six websites and apps in the portfolio pictures. All names are invented.
+
+ICONS
+  Simple Icons 13.21, CC0 1.0, https://simpleicons.org. The PeoplePerHour sign was
+  redrawn. The names and signs of the services belong to their owners; use them
+  only as links to your own profiles.
+
+FONT (SIL Open Font License 1.1, text in assets/fonts/OFL-hind.txt)
+  Hind by Indian Type Foundry, https://github.com/itfoundry/hind
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com

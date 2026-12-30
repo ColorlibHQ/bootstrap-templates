@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Orchid Blog</title>
+    <link>https://www.example.com/blog.html</link>
+    <description>Notes from the Orchid studio. Replace example.com with your own address.</description>
+    <language>en</language>
+    <item>
+      <title>Four Numbers That Tell You Whether Your Website Works</title>
+      <link>https://www.example.com/blog.html#post-gauge</link>
+      <guid isPermaLink="false">blog.html#post-gauge-06-Oct-2026-85</guid>
+      <pubDate>Tue, 06 Oct 2026 09:00:00 -0400</pubDate>
+      <description>One line a month in a notebook is enough: visitors, readers, questions and customers.</description>
+    </item>
+    <item>
+      <title>What a Bicycle Shop Taught Us About Front Pages</title>
+      <link>https://www.example.com/blog-single.html</link>
+      <guid isPermaLink="false">blog-single.html-14-Sep-2026-84</guid>
+      <pubDate>Mon, 14 Sep 2026 09:00:00 -0400</pubDate>
+      <description>One bicycle in the window, changed on Mondays, and what that means for a start page.</description>
+    </item>
+    <item>
+      <title>A Photo Day on the Road: Planning Around Bad Weather</title>
+      <link>https://www.example.com/blog.html#post-ride</link>
+      <guid isPermaLink="false">blog.html#post-ride-23-Aug-2026-72</guid>
+      <pubDate>Sun, 23 Aug 2026 09:00:00 -0400</pubDate>
+      <description>Why we plan every photo day with one list for sunshine and one for rain.</description>
+    </item>
+  </channel>
+</rss>

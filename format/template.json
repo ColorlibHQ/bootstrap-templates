@@ -1,0 +1,82 @@
+{
+  "slug": "format",
+  "title": "Format — Free Creative Agency Portfolio Website Template",
+  "excerpt": "A creative agency template with a pink and coral gradient over an office photo, a picture grid of projects, project pages, products, team and contact form.",
+  "summary": "Format is a Bootstrap 6 template for a creative agency or a design studio. Every page opens with a pink and coral gradient over an office photo, a large headline and a link to a short film. The start page continues with six project pictures from edge to edge, three service cards, product cards on the gradient and six benefits with icons. The portfolio shows twelve pictures, and each leads to its project with three photos, a description, role and client. Products have stars and thumbs up or down. The about page tells the history and shows the team, and the contact page has a form and three offices. The sample text is written for an agency in London and New York. No jQuery and no build step.",
+  "features": [
+    "Gradient title area over a photo on every page, with a separate photo crop for phones",
+    "Project pictures from edge to edge; names slide in on hover and always show on touch screens",
+    "Six complete sample projects in one page file, opened by their name in the address",
+    "Large picture view with arrows, keyboard and swipe",
+    "Video window that plays your own file, no outside player",
+    "Product cards with stars and votes that the browser remembers",
+    "Contact form with field checks and error messages, ready to connect to a server",
+    "Menu that becomes a drawer below 768 px",
+    "Rubik variable font, inline SVG icons and photos, all self-hosted",
+    "Plain JavaScript modules, no jQuery"
+  ],
+  "pages": {
+    "count": 6,
+    "list": [
+      "index.html",
+      "about.html",
+      "portfolio.html",
+      "portfolio-single.html",
+      "products.html",
+      "contact.html"
+    ]
+  },
+  "jquery": false,
+  "yoastTitle": "Format — Free Creative Agency Portfolio Website Template",
+  "yoastDesc": "Format is a free Bootstrap 6 template for creative agencies: pink and coral gradient, portfolio with project pages, products, team and contact form.",
+  "intro": "Format is a free <strong>Bootstrap 6</strong> website template for creative agencies and design studios. It opens with a pink and coral gradient over an office photo, followed by an edge-to-edge grid of projects, service cards and products. Portfolio, project, product, about and contact pages are included.",
+  "note": "This is the new version of the template that was built on Bootstrap 3. The look, the page names and the order of the sections are the same; the text is easier to read, the six projects have their own descriptions and pictures, and every link and button leads somewhere.",
+  "bestFor": [
+    "Creative agencies and design studios that show their work in pictures",
+    "Photographers who sell prints or photo sets next to their client work",
+    "Small teams that need a complete site with portfolio, team and contact pages"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "6 pages plus a 404 page: home, about, portfolio, project, products, contact",
+    "Light design only, with pink and coral gradient sections",
+    "Rubik, self-hosted; nothing loaded from other servers",
+    "The form checks its fields and then needs a form service or your own backend",
+    "Photos with sources and licences listed in CREDITS.txt",
+    "Licence: free for personal and commercial use, including client work; attribution optional. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. The gradient, button and link colours are variables at the top of <code>assets/css/style.css</code>. To add a project, copy one of the <code>&lt;template&gt;</code> blocks in <code>portfolio-single.html</code>, give it a new name and link to that name.",
+  "faq": [
+    [
+      "Can I use Format for commercial or client projects?",
+      "Yes. Format is free for personal and commercial use, including client work, and there are no paid tiers. Attribution is optional but always welcome, so you can keep or remove the footer credit. Full terms: <a href=\"https://uicookies.com/license/\">uicookies.com/license</a>"
+    ],
+    [
+      "What changed in the new version?",
+      "Format moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The gradient, the layout and the page names stayed. New are the texts, a description and three pictures for each project, a large picture view, a short sample film and votes that respond. Sites made with the old files keep working."
+    ],
+    [
+      "Can visitors buy the products on the page?",
+      "No. The product cards lead to the contact form and fill in the subject. Link the cards to your own shop or payment page if you want to sell directly."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Format carries the exact build it was tested with (6.0.0-alpha.2) in its own folder, so nothing changes until you replace it. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "portfolio.html",
+      "The portfolio page of Format with project pictures from edge to edge"
+    ],
+    [
+      "products.html#next-section",
+      "Product cards of Format with photos, stars and votes"
+    ]
+  ],
+  "categories": [
+    "bootstrap-6",
+    "agency",
+    "portfolio"
+  ]
+}

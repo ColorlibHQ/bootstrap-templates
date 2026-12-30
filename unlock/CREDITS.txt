@@ -1,0 +1,19 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/stairs   https://images.unsplash.com/photo-1680456243087-01ec03afa847
+  img/deer     https://unsplash.com/photos/Y7mzlRgkF4I
+  img/canyon   https://unsplash.com/photos/euDwebrFAWk
+  img/surf     https://unsplash.com/photos/RKiMg1bwsMY
+  Pictures were cropped. Files ending in -square are used in the grid and in the
+  app screen, the others in the large view. The people shown have nothing to do
+  with the fictional product.
+
+ICONS (MIT licence, text in assets/LICENSE-phosphor-icons.txt)
+  Phosphor Icons, https://phosphoricons.com. The speech bubbles were redrawn.
+
+FONT (SIL Open Font License 1.1, text in assets/fonts/OFL-raleway.txt)
+  Raleway, variable, Latin characters
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com
+
+Phone and app screens were drawn for this template.

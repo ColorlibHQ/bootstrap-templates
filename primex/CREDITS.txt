@@ -1,0 +1,66 @@
+PRIMEX: CREDITS
+
+Bootstrap 6.0.0-alpha.2
+  https://getbootstrap.com/  MIT licence
+  assets/vendor/bootstrap6/
+
+Small interface icons
+  Bootstrap Icons 1.13.2, https://icons.getbootstrap.com/  MIT licence
+  Copyright (c) The Bootstrap Authors
+
+Font
+  Roboto, https://fonts.google.com/specimen/Roboto
+  SIL Open Font License 1.1, see assets/fonts/OFL-roboto.txt
+
+Made for this template
+  img/logo.svg, img/favicon.svg, the client logos in img/logos/ (invented firms),
+  the four service icons, the map, the app screens (img/app-*), the film and the
+  hold music in media/, the PDFs in downloads/
+
+PHOTOS
+Unsplash License, https://unsplash.com/license
+Cropped, some toned. Brand marks on devices are painted out. The screens in
+hero-1 and project-08 show our own app drawings.
+
+  hero-1              https://images.unsplash.com/photo-1505873242700-f289a29e1e0f (room)
+                      https://images.unsplash.com/photo-1467232004584-a241de8bcf5d (desk)
+  hero-2, tab-skills  https://images.unsplash.com/photo-1537511446984-935f663eb1f4
+  page-header         https://unsplash.com/photos/hpXX7cJXleE
+  intro               https://images.unsplash.com/photo-1560250097-0b93528c311a
+  tab-experience      https://images.unsplash.com/photo-1642688528647-9dfafccdc8e8
+  tab-capabilities    https://images.unsplash.com/photo-1507679799987-c73779587ccf
+  capability-1        https://images.unsplash.com/photo-1521791136064-7986c2920216
+  capability-2        https://images.unsplash.com/photo-1573497620053-ea5300f94f21
+  client-1            https://images.unsplash.com/photo-1561406636-b80293969660
+  client-2            https://images.unsplash.com/photo-1506794778202-cad84cf45f1d
+  client-3            https://images.unsplash.com/photo-1605602517387-ec78b947335e
+  support             https://images.unsplash.com/photo-1573496359142-b8d87734a5a2
+  about-1             https://images.unsplash.com/photo-1543269865-cbf427effbad
+  about-2             https://images.unsplash.com/photo-1542744173-8e7e53415bb0
+  building            https://unsplash.com/photos/f7Hbh67haBk
+  team-bobby          https://images.unsplash.com/photo-1770283556277-812f8b185a64
+  team-bryan          https://images.unsplash.com/photo-1652471943570-f3590a4e52ed
+  team-thea           https://images.unsplash.com/photo-1696960181436-1b6d9576354e
+  team-wallace        https://images.unsplash.com/photo-1633332755192-727a05c4013d
+  team-erica          https://images.unsplash.com/photo-1594744803329-e58b31de8bf5
+  team-fernando       https://images.unsplash.com/photo-1630494693052-5bef2683bcaa
+  blog-contract       https://images.unsplash.com/photo-1521791055366-0d553872125f
+  blog-notes          https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d
+  blog-board          https://images.unsplash.com/photo-1552664730-d307ca884978
+  blog-wire           https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e
+  blog-coffee         https://images.unsplash.com/photo-1501504905252-473c47e087f8
+  blog-drawers        https://images.unsplash.com/photo-1544383835-bda2bc66a55d
+  blog-phones         https://images.unsplash.com/photo-1548611716-e54944b9a959
+  project-01          https://images.unsplash.com/photo-1454165804606-c3d57bc86b40
+  project-02          https://images.unsplash.com/photo-1522071820081-009f0129c71c
+  project-03          https://images.unsplash.com/photo-1586717791821-3f44a563fa4c
+  project-04          https://images.unsplash.com/photo-1557804506-669a67965ba0
+  project-05          https://images.unsplash.com/photo-1423666639041-f56000c27a9a
+  project-06          https://images.unsplash.com/photo-1499750310107-5fef28a66643
+  project-07          https://images.unsplash.com/photo-1551836022-d5d88e9218df
+  project-08          https://images.unsplash.com/photo-1434626881859-194d67b2b86f
+  project-09          https://images.unsplash.com/photo-1498050108023-c5249f4df085
+  project-10          https://images.unsplash.com/photo-1504384308090-c894fdcc538d
+  project-11          https://images.unsplash.com/photo-1519389950473-47ba0277781c
+  project-12          https://images.unsplash.com/photo-1593642532842-98d0fd5ebc1a
+  project-room        https://images.unsplash.com/photo-1462826303086-329426d1aef5

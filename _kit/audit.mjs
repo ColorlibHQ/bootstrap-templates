@@ -57,6 +57,10 @@ const one = async (browser, pg) => {
     if (theme === 'light') {
       if (ext.size) say(pg, `loads from other hosts: ${[...ext].join(', ')}`)
       if (bytes() > 2.6e6) say(pg, `heavy page: ${(bytes() / 1e6).toFixed(1)} MB`)
+      // Lazy pictures in closed dialogs, tabs and slides never load by scrolling: ask for them, so that only a wrong file counts.
+      await p.evaluate(() => Promise.all([...document.images].filter((i) => !i.naturalWidth).map((i) => new Promise((r) => {
+        i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); setTimeout(r, 4000); i.loading = 'eager'
+      }))))
       const st = await p.evaluate(() => {
         const o = { img: [], dup: [], anchor: [], h1: document.querySelectorAll('h1').length, noalt: 0, nosize: 0 }
         document.querySelectorAll('img').forEach((i) => { if (!i.naturalWidth) o.img.push(i.getAttribute('src')); if (!i.hasAttribute('alt')) o.noalt++; if (!i.getAttribute('width') || !i.getAttribute('height')) o.nosize++ })

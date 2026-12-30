@@ -16,6 +16,7 @@ node_modules
 # The reusable half of the kit — base.css, base.js, verify.mjs, fetch-images.mjs,
 # new-template.sh, upgrade.sh — is committed.
 _kit/publish.mjs
+_kit/live.json
 _kit/demo-index.mjs
 _kit/unsplash.mjs
 _kit/check-slug.sh

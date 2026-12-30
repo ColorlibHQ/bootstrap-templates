@@ -1,0 +1,26 @@
+PHOTOS (Unsplash licence: free to use, no attribution needed)
+  img/hero-1, hero-1-tall, hero-2, hero-2-tall, pencils, watch, smoke, lips,
+  lips-tall and coffee come from the previous version of Pixels, which named
+  Unsplash as their source.
+  img/team      https://images.unsplash.com/photo-1511632765486-a01980e01a18
+  img/p-marcus  https://images.unsplash.com/photo-1531384698654-7f6e477ca221
+  img/p-daniel  https://images.unsplash.com/photo-1654110455429-cf322b40a906
+  img/p-ines    https://images.unsplash.com/photo-1578237486000-e2f9595113cc
+  img/p-julia   https://images.unsplash.com/photo-1598550874175-4d0ef436c909
+  img/c-theo    https://images.unsplash.com/photo-1588299702383-bc2d34a42544
+  img/c-clara   https://images.unsplash.com/photo-1547060707-430e42ef7091
+  img/c-hanna   https://images.unsplash.com/photo-1487412720507-e7ab37603c6f
+  Pictures were cropped, and team was made a little cooler. The lettering on the
+  pencils and the shop signs behind the smoke were removed, the yellow wall in
+  hero-2-tall was extended, and the watch shows a screen drawn for this template.
+  Files ending in -800 or -1200 are smaller copies. The people shown have nothing
+  to do with the fictional agency and its clients.
+
+ICONS (MIT licence, text in assets/LICENSE-phosphor-icons.txt)
+  Phosphor Icons, https://phosphoricons.com
+
+FONT (SIL Open Font License 1.1, text in assets/fonts/OFL-rubik.txt)
+  Rubik, variable, Latin characters
+
+FRAMEWORK
+  Bootstrap 6.0.0-alpha.2, MIT licence, https://getbootstrap.com

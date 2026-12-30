@@ -1,0 +1,79 @@
+{
+  "slug": "orchid",
+  "title": "Orchid — Free One-Page Agency Portfolio Website Template",
+  "excerpt": "A free Bootstrap 6 template for design studios and agencies: violet slider, project filter, team, counters, client quotes and a working blog. No jQuery.",
+  "summary": "Orchid is a one-page website template with a blog for design studios, agencies and other small firms. A white header stands above a deep violet slider. Below it follow four services with line icons, the working process in linked circles, nine projects with a filter, the team, a blue and violet band with counters, client quotes, client logos and blog cards. Services and projects open in dialogs, and the footer has a drawn map and a message form. The blog page holds eight articles and four link posts with search, categories, archive, tags and page numbers, all in plain JavaScript. An article page with gallery and comments, a login page and an error page complete it. Orchid runs without jQuery and without a build step.",
+  "features": [
+    "One long start page with ten sections and a menu that marks the current one",
+    "Slider with two slides, arrows, dots and swipe, and no automatic start",
+    "Nine projects with four filters, each with its own dialog",
+    "Four services with price, duration and content in a dialog",
+    "Blog with search, categories, archive, tags and pages in the browser",
+    "Article page with photo gallery, nested comments and comment form",
+    "Counters that run once and stay still when the visitor prefers less motion",
+    "Drawn street map and message form in dialogs on every page",
+    "Menu drawer for phones and layouts tested from 320 pixels",
+    "Vanilla JavaScript modules, no jQuery, font and photos in the folder"
+  ],
+  "pages": {
+    "count": 4,
+    "list": [
+      "index.html",
+      "blog.html",
+      "blog-single.html",
+      "login.html"
+    ]
+  },
+  "jquery": false,
+  "categories": [
+    "bootstrap-6",
+    "portfolio",
+    "business-services"
+  ],
+  "yoastTitle": "Orchid — Free One-Page Agency Portfolio Website Template",
+  "yoastDesc": "Orchid is a free Bootstrap 6 agency portfolio template: violet slider, project filter, team, counters, client quotes and a blog with search. No jQuery.",
+  "intro": "Orchid is a free <strong>Bootstrap 6</strong> portfolio template for design studios and small agencies: one long start page in white and violet, and a blog that can be searched and filtered.",
+  "bestFor": [
+    "Design studios and small agencies",
+    "Freelance designers and developers with a portfolio",
+    "Marketing and branding consultants",
+    "Small firms that want one page and a blog"
+  ],
+  "glance": [
+    "Bootstrap 6.0.0-alpha.2 with plain JavaScript modules, no jQuery",
+    "4 pages plus a 404 page: start page, blog, article, login",
+    "Light design only",
+    "Roboto, self-hosted; nothing loaded from other servers",
+    "Photos with sources and licenses listed in CREDITS.txt"
+  ],
+  "howto": "Unzip the folder and open it through a small local web server, for example <code>python3 -m http.server</code>, because browsers block JavaScript modules in files opened by double-click. Colors are variables at the top of <code>assets/css/style.css</code>, and the texts stand in the HTML files with a comment above each section. The forms check their fields and then need a form service or your own backend.",
+  "faq": [
+    [
+      "Can I use my own photos in the violet slider?",
+      "Yes. Replace the files hero-1 and hero-2 with normal color photos. The violet tint comes from the stylesheet, so you do not have to edit the pictures."
+    ],
+    [
+      "What changed in the new version?",
+      "Orchid moved from Bootstrap 3 with jQuery to Bootstrap 6 with plain JavaScript. The layout, the colours and the page names stayed. New are the photos and sample text, captions that also show on touch screens, sliders that wait for the visitor, a drawer menu for phones, and a blog with search, categories, archive and tags. Sites made with the old files keep working."
+    ],
+    [
+      "Does the blog need WordPress?",
+      "No. All posts stand in one HTML file, and a small script does the search, the categories, the archive and the page numbers. The login page is a sample without a function."
+    ],
+    [
+      "Is Bootstrap 6 ready for a real website?",
+      "It is an alpha version, so class names can still change before the final release. Orchid carries the exact build it was tested with (6.0.0-alpha.2) in its own folder. Visitors need Chrome or Edge 130, Firefox 132 or Safari 18, or newer."
+    ]
+  ],
+  "shots": [
+    [
+      "index.html#work",
+      "The project grid of Orchid with filter and six photo tiles"
+    ],
+    [
+      "blog.html",
+      "The blog page of Orchid with an article, categories and archive"
+    ]
+  ],
+  "note": "This is the new version of the template that was built on Bootstrap 3. The layout, the violet colours, the star dividers and the page names are the same; the text is larger and easier to read, the photos are new, and the blog now has a working search, categories and tags."
+}
