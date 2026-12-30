@@ -1,55 +1,34 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/person-1.jpg
+  https://images.unsplash.com/photo-1612608793250-bc47d93e6178
 
-plate.jpg
-  Thomas Reed Martin circa 1900 (31109776444)
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=113886291
+img/person-2.jpg
+  https://images.unsplash.com/photo-1574027241151-1f4d18f66d7e
 
-proj-1.jpg
-  Traditional Hillside Village with Slate Roofs in Gopeswer, Uttarakhand
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=179435126
+img/person-3.jpg
+  https://images.unsplash.com/photo-1643908091873-a64caefd35fb
 
-proj-2.jpg
-  File:Forry Warehouse Columbia PA.JPG
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=15205506
+img/person-4.jpg
+  https://images.unsplash.com/photo-1542909192-2f2241a99c9d
 
-proj-3.jpg
-  Untitled
-  CC0 1.0
-  https://www.rawpixel.com/image/5953574/free-public-domain-cc0-photo
+img/plate.jpg
+  https://images.unsplash.com/photo-1706808849802-8f876ade0d1f
 
-proj-4.jpg
-  Old Boiler, Kitchen Corridor, Kilkenny Castle, Cill Chainnigh, Éire (46543364842)
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=145953226
+img/proj-1.jpg
+  https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba
 
-person-1.jpg
-  Louise Wagner, wife architect Otto
-  CC0 1.0
-  https://www.rawpixel.com/image/11681405/louise-wagner-wife-the-architect-otto-wagner-1915-otto-wagner
+img/proj-2.jpg
+  https://images.unsplash.com/photo-1505873242700-f289a29e1e0f
 
-person-2.jpg
-  Mercier, architect. Drawing, c. 1793
-  CC0 1.0
-  https://www.rawpixel.com/image/13974598/mercier-architect-drawing-1793-after-morin
+img/proj-3.jpg
+  https://images.unsplash.com/photo-1521587760476-6c12a4b040da
 
-person-3.jpg
-  <div class='fn'> <div style='font-size:0.9em;display:inline-block;'>French: <div style='display:inline-block' dir='ltr' lang='fr'><i>Portrait de Georges Danton (1759-1794), orateur et homme politique. <span class='mw-valign-text-top' typeof='mw:File/Frameless'><a href='https://www.wikidata.org/wiki/Q104350032#P1476' title='Edit this at Wikidata'><img alt='Edit this at Wikidata' src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/10px-OOjs_UI_icon_edit-ltr-progressive.svg.png' decoding='async' width='10' height='10' class='mw-file-element' srcset='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/15px-OOjs_UI_icon_edit-ltr-progressive.svg.png 1.5x, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png 2x' data-file-width='20' data-file-height='20'></a></span></i></div></div><div style='display: none;'>title QS:P1476,fr:'Portrait de Georges Danton (1759-1794), orateur et homme politique. <span class='mw-valign-text-top' typeof='mw:File/Frameless'><a href='https://www.wikidata.org/wiki/Q104350032#P1476' title='Edit this at Wikidata'><img alt='Edit this at Wikidata' src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/10px-OOjs_UI_icon_edit-ltr-progressive.svg.png' decoding='async' width='10' height='10' class='mw-file-element' srcset='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/15px-OOjs_UI_icon_edit-ltr-progressive.svg.png 1.5x, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png 2x' data-file-width='20' data-file-height='20'></a></span>'</div> <div style='display: none;'>label QS:Lfr,'Portrait de Georges Danton (1759-1794), orateur et homme politique. <span class='mw-valign-text-top' typeof='mw:File/Frameless'><a href='https://www.wikidata.org/wiki/Q104350032#P1476' title='Edit this at Wikidata'><img alt='Edit this at Wikidata' src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/10px-OOjs_UI_icon_edit-ltr-progressive.svg.png' decoding='async' width='10' height='10' class='mw-file-element' srcset='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/15px-OOjs_UI_icon_edit-ltr-progressive.svg.png 1.5x, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png 2x' data-file-width='20' data-file-height='20'></a></span>'</div></div>
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=5141690
+img/proj-4.jpg
+  https://images.unsplash.com/photo-1758548157243-f4ef3e614684
 
-person-4.jpg
-  Portrait Man (Sir Ralph Sadler?)
-  CC0 1.0
-  https://www.rawpixel.com/image/9613389/portrait-man-sir-ralph-sadler-workshop-hans-holbein-the-younger

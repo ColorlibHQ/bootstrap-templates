@@ -52,11 +52,15 @@
 .site-header .nav-link,
 .site-header .wordmark,
 .site-header .btn-icon { color: var(--bs-white); }
+/* The button box is see-through on the photograph, so the white icon stays visible. */
+.site-header #themeToggle { background: rgb(255 255 255 / 0.16); }
+.sub-head-page .site-header #themeToggle { background: var(--bs-bg-2); }
 
 /* Below lg the links sit in the drawer on the page background, not on the
    photograph, so white would vanish. */
 @media (max-width: 1023.98px) {
   .site-header .drawer .nav-link { color: var(--bs-fg-body); }
+  .site-header .drawer .navbar-nav { margin-inline-start: 0 !important; }
 }
 
 .wordmark {

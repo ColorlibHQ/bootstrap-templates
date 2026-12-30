@@ -95,7 +95,7 @@
             <form id="bookForm" data-demo-form data-bs-validate novalidate>
               <div class="mb-4">
                 <label class="form-label">Appointment type</label>
-                <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-name="apptype" data-bs-placeholder="Select a service…">
+                <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-name="apptype" data-bs-placeholder="Select a service…" data-required>
                   <span class="combobox-value">Select a service…</span>
                   <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
                 </button>
@@ -103,25 +103,32 @@
                   <button class="menu-item" type="button" data-bs-value="gp">GP consultation</button>
                   <button class="menu-item" type="button" data-bs-value="nurse">Nurse appointment</button>
                   <button class="menu-item" type="button" data-bs-value="bloods">Blood test</button>
+                  <button class="menu-item" type="button" data-bs-value="diagnostics">Diagnostics (scan, X-ray)</button>
+                  <button class="menu-item" type="button" data-bs-value="cardiology">Cardiology</button>
+                  <button class="menu-item" type="button" data-bs-value="womens">Women's health</button>
+                  <button class="menu-item" type="button" data-bs-value="mental">Mental health</button>
                   <button class="menu-item" type="button" data-bs-value="physio">Physiotherapy</button>
                   <button class="menu-item" type="button" data-bs-value="review">Medication review</button>
                 </div>
+                <div class="invalid-feedback" id="bkTypeError">Please choose an appointment type.</div>
               </div>
 
               <div class="form-field mb-4">
                 <label class="form-label" for="bkDate">Preferred date</label>
-                <input type="text" class="form-control" id="bkDate" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose a date…" required>
-                <div class="invalid-feedback">Please pick a date.</div>
+                <input type="text" class="form-control" id="bkDate" data-bs-toggle="datepicker" data-bs-date-min="today" data-bs-vcp-options='{"disableWeekdays":[0]}' autocomplete="off" placeholder="Choose a date…" required>
+                <div class="invalid-feedback">Please pick a date from today on. We are closed on Sundays.</div>
               </div>
 
               <div class="mb-4">
                 <label class="form-label d-block">Available times</label>
-                <div class="slots">
-                  <label class="btn-check btn-outline theme-primary btn-sm"><input type="radio" name="slot"> 09:20</label>
-                  <label class="btn-check btn-outline theme-primary btn-sm"><input type="radio" name="slot" checked> 10:40</label>
+                <div class="slots" data-saturday-until="13:00">
+                  <label class="btn-check btn-outline theme-primary btn-sm"><input type="radio" name="slot" required> 09:20</label>
+                  <label class="btn-check btn-outline theme-primary btn-sm"><input type="radio" name="slot"> 10:40</label>
                   <label class="btn-check btn-outline theme-primary btn-sm"><input type="radio" name="slot"> 14:00</label>
                   <label class="btn-check btn-outline theme-primary btn-sm"><input type="radio" name="slot"> 16:30</label>
                 </div>
+                <div class="invalid-feedback">Please pick a time.</div>
+                <p class="fs-xs fg-3 mb-0" role="status" data-saturday-note="On Saturdays we close at 13:00."></p>
               </div>
 
               <div class="form-field mb-4">
@@ -143,7 +150,7 @@
                 <label for="bkConsent">I consent to being contacted about this appointment</label>
               </div>
 
-              <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Requested ✓">Request appointment</button>
+              <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Demo: nothing was sent">Request appointment</button>
               <p class="fs-xs fg-3 text-center mt-4 mb-0">Frontend-only demo — no data is sent anywhere.</p>
             </form>
           </div>
@@ -165,8 +172,9 @@
         <div class="md:col-6 lg:col-4">
           <article class="service surface surface-pad lift">
             <span class="icon-tile mb-4"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke-linecap="round"/></svg></span>
-            <h3 class="service-title"><a href="service.html">General practice</a></h3>
+            <h3 class="service-title">General practice</h3>
             <p class="fg-2 fs-sm mb-0">Routine and urgent GP appointments, 15 minutes as standard rather than 8.</p>
+            <a class="service-link" href="#booking" data-appointment="gp">Book an appointment<span class="visually-hidden"> for general practice</span> →</a>
           </article>
         </div>
         <div class="md:col-6 lg:col-4">
@@ -174,34 +182,39 @@
             <span class="icon-tile mb-4"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h3l1.5-4 2.5 7 1.5-3h3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <h3 class="service-title"><a href="service.html">Cardiology</a></h3>
             <p class="fg-2 fs-sm mb-0">ECG, 24-hour monitoring and echocardiography, reported within 48 hours.</p>
+            <a class="service-link" href="service.html">See the Cardiology page →</a>
           </article>
         </div>
         <div class="md:col-6 lg:col-4">
           <article class="service surface surface-pad lift">
             <span class="icon-tile mb-4"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="2"/><path d="M6 6h4M6 9h4" stroke-linecap="round"/></svg></span>
-            <h3 class="service-title"><a href="service.html">Diagnostics</a></h3>
+            <h3 class="service-title">Diagnostics</h3>
             <p class="fg-2 fs-sm mb-0">Bloods, ultrasound and X-ray on site. Most results back the same day.</p>
+            <a class="service-link" href="#booking" data-appointment="diagnostics">Book an appointment<span class="visually-hidden"> for diagnostics</span> →</a>
           </article>
         </div>
         <div class="md:col-6 lg:col-4">
           <article class="service surface surface-pad lift">
             <span class="icon-tile mb-4"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5" r="2.5"/><path d="M3 13.5c0-2.2 2.2-3.5 5-3.5s5 1.3 5 3.5"/></svg></span>
-            <h3 class="service-title"><a href="service.html">Women's health</a></h3>
+            <h3 class="service-title">Women's health</h3>
             <p class="fg-2 fs-sm mb-0">Contraception, menopause care, cervical screening and fertility advice.</p>
+            <a class="service-link" href="#booking" data-appointment="womens">Book an appointment<span class="visually-hidden"> for women's health</span> →</a>
           </article>
         </div>
         <div class="md:col-6 lg:col-4">
           <article class="service surface surface-pad lift">
             <span class="icon-tile mb-4"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 14V7l3-4 3 4v7" stroke-linejoin="round"/><path d="M3 14h10" stroke-linecap="round"/></svg></span>
-            <h3 class="service-title"><a href="service.html">Physiotherapy</a></h3>
+            <h3 class="service-title">Physiotherapy</h3>
             <p class="fg-2 fs-sm mb-0">Musculoskeletal assessment and rehab, with a gym on the lower floor.</p>
+            <a class="service-link" href="#booking" data-appointment="physio">Book an appointment<span class="visually-hidden"> for physiotherapy</span> →</a>
           </article>
         </div>
         <div class="md:col-6 lg:col-4">
           <article class="service surface surface-pad lift">
             <span class="icon-tile mb-4"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></span>
-            <h3 class="service-title"><a href="service.html">Mental health</a></h3>
+            <h3 class="service-title">Mental health</h3>
             <p class="fg-2 fs-sm mb-0">Talking therapies and psychiatry, with no waiting list for a first assessment.</p>
+            <a class="service-link" href="#booking" data-appointment="mental">Book an appointment<span class="visually-hidden"> for mental health</span> →</a>
           </article>
         </div>
       </div>
@@ -217,25 +230,25 @@
       </div>
       <div class="row g-5">
         <div class="sm:col-6 lg:col-3">
-          <div class="doctor-photo"><div class="ph ph-1x1">Dr Okafor</div></div>
+          <div class="doctor-photo"><div class="ph ph-1x1" aria-hidden="true">AO</div></div>
           <h3 class="fs-md fw-semibold mb-1">Dr Amara Okafor</h3>
           <p class="fg-3 fs-sm mb-3">GP Partner · MBBS, MRCGP</p>
           <div class="d-flex flex-wrap gap-1"><span class="chip">Diabetes</span><span class="chip">Women's health</span></div>
         </div>
         <div class="sm:col-6 lg:col-3">
-          <div class="doctor-photo"><div class="ph ph-1x1">Dr Lindqvist</div></div>
+          <div class="doctor-photo"><div class="ph ph-1x1" aria-hidden="true">EL</div></div>
           <h3 class="fs-md fw-semibold mb-1">Dr Erik Lindqvist</h3>
           <p class="fg-3 fs-sm mb-3">Cardiologist · MD, FRCP</p>
           <div class="d-flex flex-wrap gap-1"><span class="chip">Cardiology</span><span class="chip">Hypertension</span></div>
         </div>
         <div class="sm:col-6 lg:col-3">
-          <div class="doctor-photo"><div class="ph ph-1x1">Dr Reyes</div></div>
+          <div class="doctor-photo"><div class="ph ph-1x1" aria-hidden="true">CR</div></div>
           <h3 class="fs-md fw-semibold mb-1">Dr Camila Reyes</h3>
           <p class="fg-3 fs-sm mb-3">GP · MBChB, DRCOG</p>
           <div class="d-flex flex-wrap gap-1"><span class="chip">Paediatrics</span><span class="chip">Dermatology</span></div>
         </div>
         <div class="sm:col-6 lg:col-3">
-          <div class="doctor-photo"><div class="ph ph-1x1">Ms Whitmore</div></div>
+          <div class="doctor-photo"><div class="ph ph-1x1" aria-hidden="true">JW</div></div>
           <h3 class="fs-md fw-semibold mb-1">Ms Joy Whitmore</h3>
           <p class="fg-3 fs-sm mb-3">Lead Physiotherapist · MSc</p>
           <div class="d-flex flex-wrap gap-1"><span class="chip">MSK</span><span class="chip">Sports injury</span></div>
@@ -294,7 +307,7 @@
           <div class="surface surface-pad">
             <h2 class="fs-lg fw-semibold mb-5">Opening hours</h2>
             <div class="mb-5">
-              <div class="hours-row is-today"><span>Monday</span><span>07:30 – 19:00</span></div>
+              <div class="hours-row"><span>Monday</span><span>07:30 – 19:00</span></div>
               <div class="hours-row"><span>Tuesday</span><span>07:30 – 19:00</span></div>
               <div class="hours-row"><span>Wednesday</span><span>07:30 – 19:00</span></div>
               <div class="hours-row"><span>Thursday</span><span>07:30 – 20:00</span></div>
@@ -354,7 +367,7 @@
               <input type="text" class="otp-input" maxlength="6" id="ptOtp" aria-label="Verification code" autocomplete="one-time-code">
             </div>
           </div>
-          <button class="btn-solid theme-primary" type="submit" data-done-text="Signed in ✓">Sign in</button>
+          <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Sign in</button>
         </form>
       </div>
       <div class="tab-pane fade" id="su" role="tabpanel" aria-labelledby="su-tab" tabindex="0">
@@ -375,7 +388,7 @@
               <div class="strength-segment"></div><div class="strength-segment"></div>
             </div>
           </div>
-          <button class="btn-solid theme-primary" type="submit" data-done-text="Registered ✓">Create account</button>
+          <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Create account</button>
         </form>
       </div>
     </div>

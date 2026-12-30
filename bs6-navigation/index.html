@@ -5,26 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bootstrap 6 Navigation — 8 Free Bootstrap 6 Navigation Templates</title>
 <meta name="description" content="Eight free Bootstrap 6 navigation examples: navbar with drawer, dropdown menus, nav overflow, tabs, sidebar rail, masthead, breadcrumbs and ScrollSpy. No build step.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#forms">Skip to the examples</a>
+<a class="visually-hidden-focusable btn-solid theme-primary m-2" href="#examples">Skip to the examples</a>
 
 <div class="pack-head">
   <div class="container">
-    <div class="d-flex flex-wrap align-items-start gap-4">
+    <div class="d-flex flex-wrap align-items-start gap-3">
       <div class="me-auto" style="max-width:44rem">
-        <span class="badge badge-subtle theme-primary mb-4">Bootstrap 6.0.0-alpha1</span>
-        <h1 class="fs-4xl fw-bold mb-4" style="letter-spacing:-.03em">Bootstrap 6 Navigation</h1>
+        <span class="badge badge-subtle theme-primary mb-3">Bootstrap 6.0.0-alpha.2</span>
+        <h1 class="fs-4xl fw-bold mb-3" style="letter-spacing:-.03em">Bootstrap 6 Navigation</h1>
         <p class="fs-lg fg-2 mb-0">
           Eight navigation patterns, from a site navbar to a table of contents that
           follows the reader. Between them they use the pieces Bootstrap 6 added or
-          rebuilt: Drawer, Menu, Nav overflow and the new breadcrumb markup.
+          rebuilt: Drawer, Menu with submenus, Nav overflow and the new breadcrumb markup.
         </p>
       </div>
       <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -35,7 +33,7 @@
   </div>
 </div>
 
-<main id="forms" class="section">
+<main id="examples" class="section">
   <div class="container">
     <div class="pack-grid">
       <a class="pack-card" href="01-navbar/index.html">
@@ -43,7 +41,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">01</p>
           <h2 class="pack-card-title">Standard navbar</h2>
-          <p class="fg-2 fs-sm mb-0">The v6 baseline. There is no .navbar-collapse any more — the mobile menu is a native &lt;dialog class=&quot;drawer&quot;&gt; that navbar-expand inlines on desktop.</p>
+          <p class="fg-2 fs-sm mb-0">The v6 baseline. There is no .navbar-collapse any more: the links live in a Drawer, and md:navbar-expand draws it as part of the bar on wide screens.</p>
         </div>
       </a>
       <a class="pack-card" href="02-menu/index.html">
@@ -51,7 +49,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">02</p>
           <h2 class="pack-card-title">Dropdown menus</h2>
-          <p class="fg-2 fs-sm mb-0">Dropdown is now Menu. No .dropdown wrapper, no .dropdown-toggle — the toggle and the .menu are siblings, positioned by Floating UI.</p>
+          <p class="fg-2 fs-sm mb-0">Dropdown is now Menu. Items with icons and descriptions, a submenu and an account menu, with no .dropdown wrapper or .dropdown-toggle.</p>
         </div>
       </a>
       <a class="pack-card" href="03-overflow/index.html">
@@ -59,7 +57,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">03</p>
           <h2 class="pack-card-title">Nav overflow</h2>
-          <p class="fg-2 fs-sm mb-0">New in v6, no equivalent in Bootstrap 5. Items that do not fit fold into a menu automatically as the viewport narrows.</p>
+          <p class="fg-2 fs-sm mb-0">New in v6, with no equivalent in Bootstrap 5. Links that do not fit fold into a More menu as the row gets narrower.</p>
         </div>
       </a>
       <a class="pack-card" href="04-tabs/index.html">
@@ -67,7 +65,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">04</p>
           <h2 class="pack-card-title">Tabs and pills</h2>
-          <p class="fg-2 fs-sm mb-0">Tab panels with fade transitions, plus the pill variant. Markup and the JS API are unchanged from v5.</p>
+          <p class="fg-2 fs-sm mb-0">Three tabs with a row of pills inside the first one. Same data attributes as in v5, and the panels fade by default.</p>
         </div>
       </a>
       <a class="pack-card" href="05-rail/index.html">
@@ -75,7 +73,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">05</p>
           <h2 class="pack-card-title">Sidebar rail</h2>
-          <p class="fg-2 fs-sm mb-0">A vertical navigation rail for applications. Note .navbar-nav is column by default — navbar-expand is what makes it a row.</p>
+          <p class="fg-2 fs-sm mb-0">An application sidebar with icons, groups and a counter. The md:drawer class turns it into a Drawer on small screens.</p>
         </div>
       </a>
       <a class="pack-card" href="06-centered/index.html">
@@ -83,7 +81,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">06</p>
           <h2 class="pack-card-title">Centered wordmark</h2>
-          <p class="fg-2 fs-sm mb-0">Editorial masthead: brand centred with the navigation split either side. Common on magazines and portfolios.</p>
+          <p class="fg-2 fs-sm mb-0">The name in the true centre with links on both sides, built on a grid. No JavaScript, down to a 320px screen.</p>
         </div>
       </a>
       <a class="pack-card" href="07-crumbs/index.html">
@@ -91,7 +89,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">07</p>
           <h2 class="pack-card-title">Breadcrumbs and pagination</h2>
-          <p class="fg-2 fs-sm mb-0">Both changed in v6: links take .breadcrumb-link, and separators are real .breadcrumb-divider elements rather than ::before pseudo-elements.</p>
+          <p class="fg-2 fs-sm mb-0">In v6 crumb links take .breadcrumb-link and separators are real .breadcrumb-divider elements. The pagination shortens itself on phones.</p>
         </div>
       </a>
       <a class="pack-card" href="08-scrollspy/index.html">
@@ -99,41 +97,45 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">08</p>
           <h2 class="pack-card-title">ScrollSpy contents</h2>
-          <p class="fg-2 fs-sm mb-0">ScrollSpy was rebuilt on IntersectionObserver. The offset option is gone; use top-margin to clear a sticky header.</p>
+          <p class="fg-2 fs-sm mb-0">A table of contents that follows the reader. The old offset option is gone; top-margin sets the line a heading has to pass.</p>
         </div>
       </a>
     </div>
 
-    <section class="mt-12" style="max-width:46rem">
-      <h2 class="fs-2xl fw-bold mb-5" style="letter-spacing:-.02em">Using these</h2>
+    <section class="mt-9" style="max-width:46rem">
+      <h2 class="fs-2xl fw-bold mb-4" style="letter-spacing:-.02em">Using these</h2>
       <div class="prose">
-        <p>Each form is a standalone page. Copy the markup out of the one you want and
-        drop it into your project &#8212; the only requirements are Bootstrap 6&#8217;s CSS and, if
-        you use Combobox, Datepicker, OTP, Chips or Range, its JavaScript bundle.</p>
+        <p>Each example is a standalone page. Copy the markup between the
+        <code>snippet:html</code> comments, the <code>&lt;style data-snippet&gt;</code> block and,
+        where there is one, the <code>&lt;script data-snippet&gt;</code> block. The only requirements are
+        Bootstrap 6&#8217;s CSS and, for anything that opens, folds or follows, its JavaScript bundle.
+        Nothing in <code>assets/css</code> or <code>assets/js</code> is needed: that is the demo page
+        around the example.</p>
         <p>Bootstrap 6 is ESM-only, so the script tag needs <code>type="module"</code> and
         there is no <code>window.bootstrap</code> global. Importing the bundle for its side
         effects is what registers the data-attribute API.</p>
-        <h3>Validation</h3>
-        <p><code>.needs-validation</code> and <code>.was-validated</code> are gone. Put
-        <code>data-bs-validate</code> and <code>novalidate</code> on the form and native
-        <code>:user-invalid</code> handles the styling &#8212; feedback only appears after the
-        visitor has actually interacted with a field. Add
-        <code>data-bs-validate="valid"</code> if you also want success styling.</p>
-        <h3>A gotcha worth knowing</h3>
-        <p>Combobox&#8217;s <code>search</code> and <code>multiple</code> options are typed
-        booleans, so a bare attribute fails config validation. Write
-        <code>data-bs-search="true"</code>, not <code>data-bs-search</code>. Bare marker
-        attributes are correct for <code>data-bs-otp</code>, <code>data-bs-chips</code>,
-        <code>data-bs-strength</code> and <code>data-bs-validate</code>.</p>
+        <h3>Coming from Bootstrap 5</h3>
+        <p><code>.navbar-collapse</code> and the offcanvas are both replaced by the Drawer, a native
+        <code>&lt;dialog&gt;</code>. <code>.dropdown</code> became <code>.menu</code>, with the toggle and the
+        menu side by side in the markup. Responsive classes put the breakpoint first, as in
+        <code>md:navbar-expand</code>, and the large breakpoint moved from 992 to 1024 pixels.</p>
+        <h3>Three things worth knowing in alpha 2</h3>
+        <p><code>data-bs-toggle="nav-overflow"</code> goes on a wrapper around the
+        <code>.nav</code>. On the <code>.nav</code> itself it logs an error and nothing folds.</p>
+        <p>A closed Drawer that is drawn in line, in a navbar or a sidebar, keeps its dialog role.
+        Three of the examples carry a short script that removes the role until the panel is a
+        drawer again.</p>
+        <p>White text on the stock primary measures 3.6:1. The first rule in each example that needs
+        it sets a darker one; keep it, or check the contrast of your own brand colour.</p>
       </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer bg-2 py-7 mt-12">
-  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-4">
+<footer class="site-footer bg-2 py-6 mt-9">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
     <p class="fg-3 fs-xs mb-0">&copy; <span data-year>2026</span> Bootstrap 6 Navigation. A free pack for uicookies.</p>
-    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha1</p>
+    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha.2</p>
   </div>
 </footer>
 

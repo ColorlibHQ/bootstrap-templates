@@ -4,7 +4,7 @@
  */
 
 :root {
-  --brand: oklch(55% 0.13 200);
+  --brand: oklch(50% 0.11 205);
 }
 
 /* --------------------------------------------------------------- Pack index */
@@ -87,6 +87,7 @@
 .variant-stage {
   min-height: calc(100svh - 4rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   /* Tables are tall — start them at the top rather than centring vertically. */
   place-items: start center;
   padding: clamp(1.5rem, 5vw, 4rem) 1rem;
@@ -96,101 +97,19 @@
 .variant-inner { width: 100%; max-width: 60rem; }
 .variant-inner.is-wide { max-width: 76rem; }
 
-/* ------------------------------------------------------------------ Tables */
+.variant-bar h1 { min-width: 0; overflow-wrap: anywhere; }
 
-.table-shell {
-  width: 100%;
-  border: 1px solid var(--bs-border-color);
-  border-radius: var(--bs-radius-6);
-  background: var(--bs-bg-body);
-  overflow: hidden;
+@media (width < 576px) {
+  .variant-bar { gap: 0.5rem; }
+  .variant-bar h1 { margin-inline: 0; font-size: 0.8125rem; }
 }
 
-.table-shell > .table-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--bs-border-color);
+/* On the narrowest phones the title gets a row of its own, so no word is broken */
+@media (width < 375px) {
+  .variant-bar { flex-wrap: wrap; }
+  .variant-bar h1 { order: 1; flex-basis: 100%; padding-inline: 0.5rem; }
 }
-
-.table-shell > .table-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.85rem 1.25rem;
-  border-top: 1px solid var(--bs-border-color);
-  background: var(--bs-bg-2);
-}
-
-/* The shell already draws the outer border and radius. */
-.table-shell .table { margin-bottom: 0; }
-
-/* Sortable headers. The button fills the cell so the hit area is sane. */
-.th-sort {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-.th-sort .caret { opacity: 0.3; transition: opacity 0.15s ease, transform 0.15s ease; }
-.th-sort[aria-sort="ascending"] .caret { opacity: 1; }
-.th-sort[aria-sort="descending"] .caret { opacity: 1; transform: rotate(180deg); }
-
-/* Money and quantity columns only line up with tabular figures. */
-.num { font-variant-numeric: tabular-nums; text-align: right; }
-
-/* Bulk-action bar for the selection variant. */
-.bulk-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1.25rem;
-  background: color-mix(in oklab, var(--brand), transparent 90%);
-  border-bottom: 1px solid var(--bs-border-color);
-}
-
-/* Sticky header for the tall/wide variant. */
-.table-scroll { max-height: 26rem; overflow: auto; }
-
-.table-scroll thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--bs-bg-2);
-}
-
-/* First column pinned too, so the reference stays visible while scrolling across. */
-.table-pin tbody th[scope="row"] {
-  position: sticky;
-  left: 0;
-  z-index: 1;
-  background: var(--bs-bg-body);
-}
-
-.table-pin thead th:first-child {
-  position: sticky;
-  left: 0;
-  z-index: 3;
-  background: var(--bs-bg-2);
-}
-
-/* Comparison matrix */
-.cmp-tick { color: var(--bs-fg-success); }
-.cmp-cross { color: var(--bs-fg-3); }
-.cmp-featured { background: color-mix(in oklab, var(--brand), transparent 93%); }
 
 @media (prefers-reduced-motion: reduce) {
   .pack-card, .pack-card:hover { transition: none; transform: none; }
-  .th-sort .caret { transition: none; }
 }

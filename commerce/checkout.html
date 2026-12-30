@@ -118,7 +118,8 @@
             <div class="col-12">
               <div class="form-field">
                 <label class="form-label" for="ckDate">Preferred delivery date</label>
-                <input type="text" class="form-control" id="ckDate" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose a date…">
+                <input type="text" class="form-control" id="ckDate" data-bs-toggle="datepicker" data-bs-date-min="today" autocomplete="off" placeholder="Choose a date…">
+                <div class="invalid-feedback">Please choose today or a later date.</div>
                 <div class="form-text">Optional — we'll aim for this where the carrier allows it.</div>
               </div>
             </div>
@@ -130,7 +131,7 @@
             </div>
           </form>
           <div class="d-flex flex-wrap gap-3 mt-6">
-            <button class="btn-solid theme-primary" type="button" data-checkout-next>Continue to payment</button>
+            <button class="btn-solid theme-primary" type="button" data-checkout-next data-needs-cart>Continue to payment</button>
             <a class="btn-text" href="index.html#shop">Keep shopping</a>
           </div>
         </section>
@@ -142,12 +143,14 @@
             <div class="col-12">
               <p class="fw-semibold fs-sm mb-3">Method</p>
               <div class="option-row">
-                <label class="btn-check btn-outline theme-primary"><input type="radio" name="pay" checked> Card</label>
-                <label class="btn-check btn-outline theme-primary"><input type="radio" name="pay"> PayPal</label>
-                <label class="btn-check btn-outline theme-primary"><input type="radio" name="pay"> Bank transfer</label>
+                <label class="btn-check btn-outline theme-primary"><input type="radio" name="pay" value="card" checked> Card</label>
+                <label class="btn-check btn-outline theme-primary"><input type="radio" name="pay" value="paypal"> PayPal</label>
+                <label class="btn-check btn-outline theme-primary"><input type="radio" name="pay" value="bank"> Bank transfer</label>
               </div>
             </div>
-            <div class="col-12">
+            <p class="col-12 fg-2 fs-sm mb-0" data-pay="paypal" hidden>PayPal opens after you place the order.</p>
+            <p class="col-12 fg-2 fs-sm mb-0" data-pay="bank" hidden>The bank details come with the receipt. We send the order once the transfer arrives.</p>
+            <div class="col-12" data-pay="card">
               <div class="form-field">
                 <label class="form-label" for="ckCard">Card number</label>
                 <div class="form-control form-adorn">
@@ -158,19 +161,19 @@
                 </div>
               </div>
             </div>
-            <div class="md:col-6">
+            <div class="md:col-6" data-pay="card">
               <div class="form-field">
                 <label class="form-label" for="ckExp">Expiry</label>
                 <input type="text" class="form-control" id="ckExp" placeholder="MM / YY" autocomplete="cc-exp" required>
               </div>
             </div>
-            <div class="md:col-6">
+            <div class="md:col-6" data-pay="card">
               <div class="form-field">
                 <label class="form-label" for="ckCvc">CVC</label>
                 <input type="text" class="form-control" id="ckCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" required>
               </div>
             </div>
-            <div class="col-12">
+            <div class="col-12" data-pay="card">
               <div class="surface surface-pad">
                 <p class="fw-semibold fs-sm mb-1">Verify it's you</p>
                 <p class="fg-2 fs-sm mb-4">Your bank sent a six-digit code. This is Bootstrap 6's new OTP input.</p>
@@ -204,22 +207,22 @@
             <div class="d-flex justify-content-between align-items-start gap-4 mb-4">
               <div>
                 <p class="fw-semibold fs-sm mb-1">Delivery</p>
-                <p class="fg-2 fs-sm mb-0">18 Kiln Lane, Sheffield S1 4TG<br>United Kingdom</p>
+                <p class="fg-2 fs-sm mb-0"><span id="reviewAddress">18 Kiln Lane, Sheffield S1 4TG</span><br><span id="reviewCountry">United Kingdom</span></p>
               </div>
-              <button class="btn-text btn-sm" type="button" data-checkout-back>Edit</button>
+              <button class="btn-text btn-sm" type="button" data-checkout-back="0" aria-label="Edit delivery">Edit</button>
             </div>
             <hr>
             <div class="d-flex justify-content-between align-items-start gap-4">
               <div>
                 <p class="fw-semibold fs-sm mb-1">Payment</p>
-                <p class="fg-2 fs-sm mb-0">Card ending 4242</p>
+                <p class="fg-2 fs-sm mb-0" id="reviewPayment">Card ending 4242</p>
               </div>
-              <button class="btn-text btn-sm" type="button" data-checkout-back>Edit</button>
+              <button class="btn-text btn-sm" type="button" data-checkout-back="1" aria-label="Edit payment">Edit</button>
             </div>
           </div>
 
           <form id="placeOrderForm" data-demo-form novalidate>
-            <button class="btn-solid theme-primary btn-lg w-100" type="submit" data-done-text="Order placed ✓">Place order · $333</button>
+            <button class="btn-solid theme-primary btn-lg w-100" type="submit" data-done-text="Demo: nothing was sent" id="placeOrder" data-needs-cart>Place order · $333</button>
           </form>
           <p class="fs-xs fg-3 text-center mt-4 mb-0">You'll get a receipt by email. Returns are free for 30 days.</p>
         </section>
@@ -231,44 +234,70 @@
         <div class="summary surface surface-pad">
           <h2 class="fs-lg fw-semibold mb-5">Order summary</h2>
 
-          <div class="vstack gap-5 mb-5">
+          <div class="vstack gap-5 mb-5" data-cart-lines>
             <div class="mini-item">
-              <div class="ph ph-1x1">Kettle</div>
+              <div class="ph ph-1x1"><img src="img/kettle.jpg" alt="" width="56" height="56" data-line="image"></div>
               <div class="flex-grow-1">
-                <p class="fw-semibold fs-sm mb-1">Ridge copper kettle</p>
-                <p class="fg-3 fs-xs mb-0">Copper · 1.7 L · Qty 1</p>
+                <p class="fw-semibold fs-sm mb-1" data-line="name">Ridge copper kettle</p>
+                <p class="fg-3 fs-xs mb-2" data-line="note">Copper · 1.7 L</p>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <div class="qty qty-sm" role="group" aria-label="Quantity">
+                    <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+                    <output data-line="qty">1</output>
+                    <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button class="btn-text btn-sm" type="button" data-line="remove">Remove</button>
+                </div>
               </div>
-              <p class="fw-semibold fs-sm mb-0">$148</p>
+              <p class="fw-semibold fs-sm mb-0" data-line="price">$148</p>
             </div>
             <div class="mini-item">
-              <div class="ph ph-1x1">Bowls</div>
+              <div class="ph ph-1x1"><img src="img/bowls.jpg" alt="" width="56" height="56" data-line="image"></div>
               <div class="flex-grow-1">
-                <p class="fw-semibold fs-sm mb-1">Marl stoneware bowls</p>
-                <p class="fg-3 fs-xs mb-0">Set of 4 · Qty 1</p>
+                <p class="fw-semibold fs-sm mb-1" data-line="name">Marl stoneware bowls</p>
+                <p class="fg-3 fs-xs mb-2" data-line="note">Set of 4</p>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <div class="qty qty-sm" role="group" aria-label="Quantity">
+                    <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+                    <output data-line="qty">1</output>
+                    <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button class="btn-text btn-sm" type="button" data-line="remove">Remove</button>
+                </div>
               </div>
-              <p class="fw-semibold fs-sm mb-0">$96</p>
+              <p class="fw-semibold fs-sm mb-0" data-line="price">$96</p>
             </div>
             <div class="mini-item">
-              <div class="ph ph-1x1">Throw</div>
+              <div class="ph ph-1x1"><img src="img/throw.jpg" alt="" width="56" height="56" data-line="image"></div>
               <div class="flex-grow-1">
-                <p class="fw-semibold fs-sm mb-1">Flax linen throw</p>
-                <p class="fg-3 fs-xs mb-0">Oat · Qty 1</p>
+                <p class="fw-semibold fs-sm mb-1" data-line="name">Flax linen throw</p>
+                <p class="fg-3 fs-xs mb-2" data-line="note">Oat</p>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <div class="qty qty-sm" role="group" aria-label="Quantity">
+                    <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+                    <output data-line="qty">1</output>
+                    <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button class="btn-text btn-sm" type="button" data-line="remove">Remove</button>
+                </div>
               </div>
-              <p class="fw-semibold fs-sm mb-0">$89</p>
+              <p class="fw-semibold fs-sm mb-0" data-line="price">$89</p>
             </div>
           </div>
+          <p class="fg-2 mb-5" data-cart-empty hidden>Your cart is empty. <a href="index.html#shop">Go to the shop</a></p>
 
           <div class="chip-input mb-5" data-bs-chips>
             <label class="chip-input-label" for="promoInput">Promo:</label>
             <span class="chip">AUTUMN10</span>
-            <input type="text" class="form-ghost" id="promoInput" placeholder="Add code…">
+            <input type="text" class="form-ghost" id="promoInput" placeholder="Add code…" aria-describedby="promoNote">
           </div>
+          <p class="fs-sm fg-danger mb-5" style="margin-top:-.75rem" id="promoNote" role="alert" hidden>This code is not known. The sample code is AUTUMN10.</p>
 
-          <div class="summary-line"><span class="fg-2">Subtotal</span><span>$333</span></div>
-          <div class="summary-line"><span class="fg-2">Discount (AUTUMN10)</span><span class="fg-success">−$33</span></div>
-          <div class="summary-line"><span class="fg-2">Shipping</span><span class="fg-success">Free</span></div>
-          <div class="summary-line"><span class="fg-2">Tax</span><span>$33</span></div>
-          <div class="summary-line summary-total"><span>Total</span><span>$333</span></div>
+          <div class="summary-line"><span class="fg-2">Subtotal</span><span data-cart="subtotal">$333</span></div>
+          <div class="summary-line" id="promoLine"><span class="fg-2">Discount (AUTUMN10)</span><span class="fg-success">−<span data-cart="discount">$33</span></span></div>
+          <div class="summary-line"><span class="fg-2">Shipping</span><span class="fg-success" data-cart="shipping">Free</span></div>
+          <div class="summary-line"><span class="fg-2">Tax</span><span data-cart="tax">$33</span></div>
+          <div class="summary-line summary-total"><span>Total</span><span data-cart="total" aria-live="polite">$333</span></div>
 
           <div class="d-flex align-items-start gap-3 mt-5 fs-xs fg-3">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 1.5 2.5 4v4c0 3.2 2.3 5.6 5.5 6.5 3.2-.9 5.5-3.3 5.5-6.5V4z" stroke-linejoin="round"/></svg>

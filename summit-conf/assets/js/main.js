@@ -30,7 +30,17 @@ const initCountdown = () => {
   window.setInterval(tick, 1000)
 }
 
+/* "Select" on a ticket opens the checkout with that ticket already chosen. */
+const initTicketChoice = () => {
+  document.querySelectorAll('[data-ticket]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelector(`#checkoutDialog [data-bs-value="${button.dataset.ticket}"]`)?.click()
+    })
+  })
+}
+
 onReady(() => {
   initBase()
+  initTicketChoice()
   initCountdown()
 })

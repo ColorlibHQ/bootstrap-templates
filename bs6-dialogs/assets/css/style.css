@@ -113,6 +113,19 @@
   border-bottom: 1px solid var(--bs-border-color);
 }
 
+.variant-bar > .fw-semibold { min-width: 0; overflow-wrap: anywhere; }
+
+@media (width < 576px) {
+  .variant-bar { gap: 0.5rem; }
+  .variant-bar > .fw-semibold { margin-inline: 0; font-size: 0.8125rem; }
+}
+
+/* On the narrowest phones the title gets a row of its own, so no word is broken */
+@media (width < 375px) {
+  .variant-bar { flex-wrap: wrap; }
+  .variant-bar > .fw-semibold { order: 1; flex-basis: 100%; padding-inline: 0.5rem; }
+}
+
 .variant-stage {
   min-height: calc(100svh - 4rem);
   display: grid;
@@ -125,13 +138,7 @@
 
 /* ------------------------------------------------------ Dialog pack specific */
 
-/* Each variant is a set of trigger buttons over a short explanation. */
-.trigger-grid {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-}
-
+/* Explanation under the triggers, outside the copied code. */
 .note {
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--bs-primary-base);
@@ -139,5 +146,3 @@
   border-radius: 0 var(--bs-radius-3) var(--bs-radius-3) 0;
 }
 
-/* Sample body copy used to make scrollable dialogs actually scroll. */
-.filler p:last-child { margin-bottom: 0; }

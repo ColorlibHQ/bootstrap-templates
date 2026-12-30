@@ -78,7 +78,7 @@
         <h1 class="fs-5xl fw-bold mb-5" style="letter-spacing:-.035em;text-wrap:balance">Cardiology</h1>
         <p class="fs-lg fg-2 mb-0">Consultant-led assessment with ECG, 24-hour monitoring and echocardiography under one roof. Most patients are seen, scanned and given a plan within a single visit.</p>
       </div>
-      <div class="lg:col-5"><div class="ph ph-4x3 rounded-6 fs-lg">Cardiology suite</div></div>
+      <div class="lg:col-5"><div class="ph ph-4x3 rounded-6 fs-lg"><img src="img/cardiology.jpg" alt="Stethoscope lying on a cloth" width="960" height="720"></div></div>
     </div>
 
     <div class="row g-7">
@@ -117,11 +117,12 @@
             </div>
             <div class="form-field mb-4">
               <label class="form-label" for="svDate">Preferred date</label>
-              <input type="text" class="form-control" id="svDate" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose a date&#8230;">
+              <input type="text" class="form-control" id="svDate" data-bs-toggle="datepicker" data-bs-date-min="today" data-bs-vcp-options='{"disableWeekdays":[0]}' autocomplete="off" placeholder="Choose a date&#8230;" required>
+              <div class="invalid-feedback">Please pick a date from today on. We are closed on Sundays.</div>
             </div>
             <div class="mb-4">
               <label class="form-label">Insurer</label>
-              <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-name="insurer" data-bs-placeholder="Select&#8230;">
+              <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-name="insurer" data-bs-placeholder="Select&#8230;" data-required>
                 <span class="combobox-value">Select&#8230;</span>
                 <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
               </button>
@@ -130,10 +131,12 @@
                 <button class="menu-item" type="button" data-bs-value="axa">AXA Health</button>
                 <button class="menu-item" type="button" data-bs-value="vitality">Vitality</button>
                 <button class="menu-item" type="button" data-bs-value="aviva">Aviva</button>
+                <button class="menu-item" type="button" data-bs-value="wpa">WPA</button>
                 <button class="menu-item" type="button" data-bs-value="self">Self-pay</button>
               </div>
+              <div class="invalid-feedback" id="svInsurerError">Please choose an insurer or self-pay.</div>
             </div>
-            <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Requested &#10003;">Request appointment</button>
+            <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Demo: nothing was sent">Request appointment</button>
           </form>
           <hr class="my-5">
           <p class="fs-xs fg-3 mb-0">Or call reception on <strong class="fg-1">020 7000 0000</strong>, Monday to Friday.</p>
@@ -144,9 +147,9 @@
     <section class="mt-12">
       <h2 class="fs-2xl fw-bold mb-6">Other services</h2>
       <div class="row g-5">
-        <div class="md:col-4"><article class="service surface surface-pad lift"><h3 class="service-title"><a href="service.html">General practice</a></h3><p class="fg-2 fs-sm mb-0">Routine and urgent GP appointments.</p></article></div>
-        <div class="md:col-4"><article class="service surface surface-pad lift"><h3 class="service-title"><a href="service.html">Diagnostics</a></h3><p class="fg-2 fs-sm mb-0">Bloods, ultrasound and X-ray on site.</p></article></div>
-        <div class="md:col-4"><article class="service surface surface-pad lift"><h3 class="service-title"><a href="service.html">Physiotherapy</a></h3><p class="fg-2 fs-sm mb-0">MSK assessment and rehab.</p></article></div>
+        <div class="md:col-4"><article class="service surface surface-pad lift"><h3 class="service-title">General practice</h3><p class="fg-2 fs-sm mb-0">Routine and urgent GP appointments.</p><a class="service-link" href="index.html?appointment=gp#booking">Book an appointment<span class="visually-hidden"> for general practice</span> →</a></article></div>
+        <div class="md:col-4"><article class="service surface surface-pad lift"><h3 class="service-title">Diagnostics</h3><p class="fg-2 fs-sm mb-0">Bloods, ultrasound and X-ray on site.</p><a class="service-link" href="index.html?appointment=diagnostics#booking">Book an appointment<span class="visually-hidden"> for diagnostics</span> →</a></article></div>
+        <div class="md:col-4"><article class="service surface surface-pad lift"><h3 class="service-title">Physiotherapy</h3><p class="fg-2 fs-sm mb-0">MSK assessment and rehab.</p><a class="service-link" href="index.html?appointment=physio#booking">Book an appointment<span class="visually-hidden"> for physiotherapy</span> →</a></article></div>
       </div>
     </section>
   </div>
@@ -184,7 +187,7 @@
               <input type="text" class="otp-input" maxlength="6" id="ptOtp" aria-label="Verification code" autocomplete="one-time-code">
             </div>
           </div>
-          <button class="btn-solid theme-primary" type="submit" data-done-text="Signed in ✓">Sign in</button>
+          <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Sign in</button>
         </form>
       </div>
       <div class="tab-pane fade" id="su" role="tabpanel" aria-labelledby="su-tab" tabindex="0">
@@ -205,7 +208,7 @@
               <div class="strength-segment"></div><div class="strength-segment"></div>
             </div>
           </div>
-          <button class="btn-solid theme-primary" type="submit" data-done-text="Registered ✓">Create account</button>
+          <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Create account</button>
         </form>
       </div>
     </div>

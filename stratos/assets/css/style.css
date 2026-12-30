@@ -532,6 +532,8 @@ dialog.dialog:not([open]) {
 /* Docs-style two column shell */
 .shell {
   display: grid;
+  /* minmax(0, …): long code and button rows must not make the column wider than a phone. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   align-items: start;
 }
@@ -673,6 +675,13 @@ dialog.dialog:not([open]) {
   .app-main {
     padding: 2rem;
   }
+}
+
+/* The menu button of the dashboard sits outside a .navbar, and Bootstrap sets the size and the
+   picture of .navbar-toggler-icon only on .navbar. Without them the button is empty. */
+.app .navbar-toggler-icon {
+  --bs-navbar-toggler-icon-size: 1.25rem;
+  --bs-navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath stroke='black' stroke-linecap='round' stroke-width='1' d='M1 3.5h14M1 8h14M1 12.5h14'/%3e%3c/svg%3e");
 }
 
 .app-nav {
@@ -838,3 +847,26 @@ dialog.dialog:not([open]) {
   height: auto;
   min-height: 9rem;
 }
+
+/* A date picker inside a dialog or drawer opens as a popover (see main.js):
+   take away the centring that browsers give popovers. */
+dialog [data-vc="calendar"] {
+  inset: auto;
+  margin: 0;
+}
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}
+
+/* Wide tables scroll sideways only. Half a pixel of height too much made them
+   catch the finger, and the page did not move when a swipe began on a table. */
+.table-responsive { overflow-y: hidden; }

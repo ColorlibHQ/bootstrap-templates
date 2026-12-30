@@ -212,10 +212,10 @@ def page_index():
       </div>
     </div>
 
-    <form class="find-bar" role="search" onsubmit="return false">
+    <form class="find-bar" id="stockSearch" role="search">
       <div class="form-control form-adorn">
         <div class="form-adorn-icon">{SEARCH}</div>
-        <input type="search" class="form-ghost" placeholder="Make or model" aria-label="Make or model">
+        <input type="search" class="form-ghost" name="model" placeholder="Make or model" aria-label="Make or model">
       </div>
       <div>
         {combobox("budget", "Monthly budget", [("150", "Up to &pound;150"), ("250", "Up to &pound;250"), ("400", "Up to &pound;400"), ("600", "Up to &pound;600"), ("any", "Any")])}
@@ -241,7 +241,9 @@ def page_index():
         <a class="btn-outline theme-secondary" href="#stock">View all 218</a>
       </div>
 
-      <div class="row g-5">
+      <p class="fg-2 mb-5" id="stockFound" role="status"></p>
+
+      <div class="row g-5" id="stockCars">
 {cards}
       </div>
     </div>
@@ -366,7 +368,7 @@ def page_index():
                   </div>
                 </div>
                 <div class="col-12">
-                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Valuation requested ✓">Get a valuation</button>
+                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Get a valuation</button>
                 </div>
               </div>
             </form>
@@ -494,7 +496,7 @@ def page_vehicle():
             <p class="fg-3 fs-sm mb-5">&pound;{cash:,} cash &middot; {DEPOSIT_PCT}% deposit, {TERM} months, {APR}% APR</p>
 
             <button class="btn-solid theme-primary w-100 mb-3" type="button" data-bs-toggle="dialog" data-bs-target="#bookDialog">Book a viewing</button>
-            <button class="btn-outline theme-secondary w-100 mb-5" type="button">Reserve for &pound;99</button>
+            <button class="btn-outline theme-secondary w-100 mb-5" type="button" data-bs-toggle="dialog" data-bs-target="#reserveDialog">Reserve for &pound;99</button>
 
             <div class="spec-row"><span class="fg-3 fs-sm">Location</span><span class="fs-sm">Leeds</span></div>
             <div class="spec-row"><span class="fg-3 fs-sm">Stock number</span><span class="fs-sm">FC-4821</span></div>
@@ -510,7 +512,7 @@ def page_vehicle():
   </section>
 </main>
 
-<dialog class="dialog" id="bookDialog" aria-labelledby="bookLabel">
+<dialog class="dialog dialog-scrollable" id="bookDialog" aria-labelledby="bookLabel">
   <div class="dialog-header">
     <h2 class="dialog-title fs-lg" id="bookLabel">Book a viewing</h2>
     <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
@@ -528,8 +530,8 @@ def page_vehicle():
     </div>
     <div class="form-field">
       <label class="form-label" for="bkDate">Preferred day</label>
-      <input type="text" class="form-control" id="bkDate" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose a date…" required>
-      <div class="invalid-feedback">Pick a day.</div>
+      <input type="text" class="form-control" id="bkDate" data-bs-toggle="datepicker" data-bs-date-min="today" autocomplete="off" placeholder="Choose a date…" aria-describedby="bkDateMessage" required>
+      <div class="invalid-feedback" id="bkDateMessage">Pick a day.</div>
     </div>
     <div class="form-field">
       <div class="switch"><input type="checkbox" id="bkPx" role="switch" switch></div>
@@ -538,7 +540,36 @@ def page_vehicle():
   </form>
   <div class="dialog-footer">
     <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
-    <button type="submit" form="bookForm" class="btn-solid theme-primary" data-done-text="Booked ✓">Book viewing</button>
+    <button type="submit" form="bookForm" class="btn-solid theme-primary" data-done-text="Demo: nothing was sent">Book viewing</button>
+  </div>
+</dialog>
+
+<dialog class="dialog dialog-scrollable" id="reserveDialog" aria-labelledby="reserveLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="reserveLabel">Reserve this car</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body vstack gap-4" id="reserveForm" data-demo-form data-bs-validate novalidate>
+    <div>
+      <div class="spec-row"><span class="fg-3 fs-sm">Car</span><span class="fs-sm">BMW 3 Series 320d M Sport</span></div>
+      <div class="spec-row"><span class="fg-3 fs-sm">Stock number</span><span class="fs-sm">FC-4821</span></div>
+      <div class="spec-row"><span class="fg-3 fs-sm">Reservation fee</span><span class="fs-sm fw-semibold">&pound;99</span></div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="rsName">Your name</label>
+      <input type="text" class="form-control" id="rsName" autocomplete="name" required>
+      <div class="invalid-feedback">Required.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="rsEmail">Email</label>
+      <input type="email" class="form-control" id="rsEmail" autocomplete="email" required>
+      <div class="invalid-feedback">A valid email, please.</div>
+    </div>
+    <p class="fs-sm fg-3 mb-0">Sample form: no car is held and no payment is taken.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" form="reserveForm" class="btn-solid theme-primary" data-done-text="Demo: nothing was sent">Reserve for &pound;99</button>
   </div>
 </dialog>
 """ + FOOTER

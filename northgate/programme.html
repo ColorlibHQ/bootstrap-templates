@@ -21,7 +21,7 @@
     <div class="d-flex flex-wrap gap-4">
       <a href="index.html#">Parent portal</a>
       <a href="index.html#">Staff login</a>
-      <a href="index.html#contact">+44 20 7000 0000</a>
+      <a href="index.html#visit">+44 20 7000 0000</a>
     </div>
   </div>
 </div>
@@ -44,7 +44,7 @@
             <li class="nav-item"><a class="nav-link" href="index.html#life">School life</a></li>
             <li class="nav-item"><a class="nav-link" href="index.html#staff">Staff</a></li>
             <li class="nav-item"><a class="nav-link" href="index.html#news">News</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#visit">Contact</a></li>
           </ul>
         </div>
       </dialog>
@@ -81,7 +81,7 @@
         <h1 class="fs-5xl fw-bold mb-5" style="letter-spacing:-.035em;text-wrap:balance">Sixth Form</h1>
         <p class="fs-lg fg-2 mb-0">A-levels and the IB Diploma taught side by side, with a dedicated team for university, apprenticeship and conservatoire applications. Around 180 students across the two years.</p>
       </div>
-      <div class="lg:col-5"><div class="ph ph-4x3 rounded-6 fs-lg">Sixth Form centre</div></div>
+      <div class="lg:col-5"><div class="ph ph-4x3 rounded-6 fs-lg"><img src="img/sixth-form-centre.jpg" alt="Bright common room with armchairs, a sofa, low tables and a tall floor lamp" width="960" height="720"></div></div>
     </div>
 
     <dl class="facts surface surface-pad mb-12">
@@ -137,9 +137,10 @@
             </div>
             <div class="form-field mb-5">
               <label class="form-label" for="pgDate">Preferred visit</label>
-              <input type="text" class="form-control" id="pgDate" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose a date&#8230;">
+              <input type="text" class="form-control" id="pgDate" data-bs-toggle="datepicker" data-bs-date-min="today" data-bs-vcp-options='{"disableWeekdays":[0,6]}' autocomplete="off" placeholder="Choose a date&#8230;">
+              <div class="invalid-feedback">Please choose a weekday, today or later.</div>
             </div>
-            <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Sent &#10003;">Send</button>
+            <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Demo: nothing was sent">Send</button>
           </form>
         </div>
       </aside>
@@ -148,8 +149,8 @@
     <section class="mt-12">
       <h2 class="fs-2xl fw-bold mb-6">Other programmes</h2>
       <div class="row g-5">
-        <div class="md:col-6"><article class="programme surface lift"><div class="ph ph-16x9">Prep School</div><div class="programme-body"><span class="chip mb-4">Ages 4&#8211;11</span><h3 class="programme-title"><a href="programme.html">Prep School</a></h3><p class="fg-2 fs-sm mb-0">Reading, curiosity and outdoor learning.</p></div></article></div>
-        <div class="md:col-6"><article class="programme surface lift"><div class="ph ph-16x9">Senior School</div><div class="programme-body"><span class="chip mb-4">Ages 11&#8211;16</span><h3 class="programme-title"><a href="programme.html">Senior School</a></h3><p class="fg-2 fs-sm mb-0">A broad GCSE offer with 24 subjects.</p></div></article></div>
+        <div class="md:col-6"><article class="programme surface lift"><div class="ph ph-16x9"><img src="img/programme-prep.jpg" alt="Seven leaves in different shapes and colours in a row on wooden boards" width="1120" height="630" loading="lazy"></div><div class="programme-body"><span class="chip mb-4">Ages 4&#8211;11</span><h3 class="programme-title">Prep School</h3><p class="fg-2 fs-sm mb-3">Reading, curiosity and outdoor learning.</p><a class="programme-link" href="index.html#visit">Book a visit<span class="visually-hidden"> to the Prep School</span> →</a></div></article></div>
+        <div class="md:col-6"><article class="programme surface lift"><div class="ph ph-16x9"><img src="img/programme-senior.jpg" alt="Person from above, working on technical drawings with a pen and a calliper" width="1120" height="630" loading="lazy"></div><div class="programme-body"><span class="chip mb-4">Ages 11&#8211;16</span><h3 class="programme-title">Senior School</h3><p class="fg-2 fs-sm mb-3">A broad GCSE offer with 24 subjects.</p><a class="programme-link" href="index.html#visit">Book a visit<span class="visually-hidden"> to the Senior School</span> →</a></div></article></div>
       </div>
     </section>
 
@@ -166,19 +167,19 @@
       <div class="col-6 lg:col-2">
         <h3 class="fs-sm fw-semibold mb-4">School</h3>
         <ul class="vstack gap-3 fs-sm list-unstyled mb-0">
-          <li><a class="fg-2" href="#programmes">Programmes</a></li>
-          <li><a class="fg-2" href="#life">School life</a></li>
-          <li><a class="fg-2" href="#staff">Staff</a></li>
-          <li><a class="fg-2" href="#news">News</a></li>
+          <li><a class="fg-2" href="index.html#programmes">Programmes</a></li>
+          <li><a class="fg-2" href="index.html#life">School life</a></li>
+          <li><a class="fg-2" href="index.html#staff">Staff</a></li>
+          <li><a class="fg-2" href="index.html#news">News</a></li>
         </ul>
       </div>
       <div class="col-6 lg:col-2">
         <h3 class="fs-sm fw-semibold mb-4">Admissions</h3>
         <ul class="vstack gap-3 fs-sm list-unstyled mb-0">
-          <li><a class="fg-2" href="#admissions">How to apply</a></li>
-          <li><a class="fg-2" href="#visit">Book a visit</a></li>
-          <li><a class="fg-2" href="#">Fees</a></li>
-          <li><a class="fg-2" href="#">Bursaries</a></li>
+          <li><a class="fg-2" href="index.html#admissions">How to apply</a></li>
+          <li><a class="fg-2" href="index.html#visit">Book a visit</a></li>
+          <li><a class="fg-2" href="index.html#admissions">Fees</a></li>
+          <li><a class="fg-2" href="index.html#admissions">Bursaries</a></li>
         </ul>
       </div>
       <div class="col-6 lg:col-2">

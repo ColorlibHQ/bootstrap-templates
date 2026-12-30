@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bootstrap 6 Dialogs & Drawers — 10 Free Bootstrap 6 Dialog Templates</title>
 <meta name="description" content="Ten free Bootstrap 6 dialog and drawer templates — basic, scrollable, sizes, forms, destructive confirms, non-modal, four-sided drawers, bottom sheets, toasts and entry animations. Native dialog elements, no build step.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#dialogs">Skip to the dialogs</a>
+<a class="visually-hidden-focusable btn-solid theme-primary m-2" href="#dialogs">Skip to the dialogs</a>
 
 <div class="pack-head">
   <div class="container">
-    <div class="d-flex flex-wrap align-items-start gap-4">
+    <div class="d-flex flex-wrap align-items-start gap-3">
       <div class="me-auto" style="max-width:44rem">
-        <span class="badge badge-subtle theme-primary mb-4">Bootstrap 6.0.0-alpha1</span>
-        <h1 class="fs-4xl fw-bold mb-4" style="letter-spacing:-.03em">Bootstrap 6 Dialogs & Drawers</h1>
+        <span class="badge badge-subtle theme-primary mb-3">Bootstrap 6.0.0-alpha.2</span>
+        <h1 class="fs-4xl fw-bold mb-3" style="letter-spacing:-.03em">Bootstrap 6 Dialogs & Drawers</h1>
         <p class="fs-lg fg-2 mb-0">
           v6 rebuilt this area completely: Modal became Dialog, Offcanvas became
           Drawer, and both are now native <code>&lt;dialog&gt;</code> elements.
@@ -76,7 +74,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">05</p>
           <h2 class="pack-card-title">Destructive confirm</h2>
-          <p class="fg-2 fs-sm mb-0"><code>data-bs-static</code> stops a backdrop click dismissing it, so a destructive action needs a deliberate answer.</p>
+          <p class="fg-2 fs-sm mb-0"><code>data-bs-backdrop="static"</code> keeps it open when somebody clicks beside it, so a destructive action needs a deliberate answer.</p>
         </div>
       </a>
       <a class="pack-card" href="06-nonmodal/index.html">
@@ -84,7 +82,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">06</p>
           <h2 class="pack-card-title">Non-modal dialog</h2>
-          <p class="fg-2 fs-sm mb-0"><code>.dialog-nonmodal</code> has no backdrop and leaves the page usable underneath — impossible with a v5 modal.</p>
+          <p class="fg-2 fs-sm mb-0"><code>data-bs-modal="false"</code> drops the backdrop and leaves the page usable underneath — which the v5 modal did not offer.</p>
         </div>
       </a>
       <a class="pack-card" href="07-drawer-sides/index.html">
@@ -100,7 +98,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">08</p>
           <h2 class="pack-card-title">Bottom sheet</h2>
-          <p class="fg-2 fs-sm mb-0"><code>.drawer-sheet</code> with <code>.drawer-fit-content</code> — the mobile sheet pattern, sized to its content.</p>
+          <p class="fg-2 fs-sm mb-0"><code>.drawer-sheet</code> on a bottom drawer — the mobile sheet pattern, sized to its content and closed with a swipe.</p>
         </div>
       </a>
       <a class="pack-card" href="09-toasts/index.html">
@@ -108,7 +106,7 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">09</p>
           <h2 class="pack-card-title">Toasts</h2>
-          <p class="fg-2 fs-sm mb-0">Stacked notifications in a <code>.toast-container</code>, including the translucent variant. Markup plus a class, no component to construct.</p>
+          <p class="fg-2 fs-sm mb-0">Stacked notifications in a <code>.toast-container</code>: success, a warning that stays, and a translucent one. A short script opens them.</p>
         </div>
       </a>
       <a class="pack-card" href="10-motion/index.html">
@@ -116,13 +114,13 @@
         <div class="pack-card-body">
           <p class="fs-xs fg-3 mb-1">10</p>
           <h2 class="pack-card-title">Entry animations</h2>
-          <p class="fg-2 fs-sm mb-0"><code>.dialog-slide-up</code>, <code>.dialog-slide-down</code> and <code>.dialog-instant</code> — and why the last one matters.</p>
+          <p class="fg-2 fs-sm mb-0"><code>.dialog-slide-up</code>, <code>.dialog-slide-down</code> and <code>.dialog-instant</code> — and when to skip the motion.</p>
         </div>
       </a>
     </div>
 
-    <section class="mt-12" style="max-width:46rem">
-      <h2 class="fs-2xl fw-bold mb-5" style="letter-spacing:-.02em">Porting from v5</h2>
+    <section class="mt-9" style="max-width:46rem">
+      <h2 class="fs-2xl fw-bold mb-4" style="letter-spacing:-.02em">Porting from v5</h2>
       <div class="prose">
         <p>The renames are the easy part: <code>Modal</code> is
         <code>Dialog</code>, <code>Offcanvas</code> is <code>Drawer</code>, and
@@ -132,36 +130,41 @@
         the script tag needs <code>type="module"</code>.</p>
 
         <h3>The mistake everyone makes</h3>
-        <p>Both components must be actual <code>&lt;dialog&gt;</code> elements. A
-        <code>&lt;div class="dialog"&gt;</code> or
-        <code>&lt;div class="drawer"&gt;</code> will style correctly, look
-        finished, and never open. Nothing is logged. If a drawer div also sits
-        inside a <code>navbar-expand</code> ancestor, its contents render inline
-        on desktop, which usually shows up as a navigation menu appearing twice.</p>
+        <p>Both components must be actual <code>&lt;dialog&gt;</code> elements. The
+        toggle ignores a <code>&lt;div class="dialog"&gt;</code> or
+        <code>&lt;div class="drawer"&gt;</code>: it stays hidden, and nothing is
+        logged.</p>
 
         <h3>What you get for free</h3>
         <p>The top layer, so no z-index conflicts with sticky headers. Focus
-        trapping while open and focus restored to the trigger on close. Escape to
-        dismiss. Content behind marked inert. All of that was hand-rolled
-        JavaScript in v5.</p>
+        kept inside while open and returned to the trigger on close. Escape to
+        dismiss. Content behind marked inert. Closed dialogs and drawers take up no
+        space, so they need no extra CSS.</p>
 
         <h3>What is genuinely new</h3>
-        <p><code>.dialog-nonmodal</code> has no v5 equivalent — a dialog with no
-        backdrop that leaves the page interactive underneath, for inspectors and
-        help panels. <code>.drawer-sheet</code> with
-        <code>.drawer-fit-content</code> gives you the mobile bottom-sheet
-        pattern without writing any of it. And
-        <code>.dialog-instant</code> lets you skip the entry animation where it
-        would read as lag.</p>
+        <p>A modal from v5 always blocked the page. With
+        <code>data-bs-modal="false"</code> a dialog has no backdrop and the page
+        stays interactive, for inspectors and help panels.
+        <code>.drawer-sheet</code> gives you the mobile bottom sheet, and
+        <code>.dialog-instant</code> skips the entry animation where it would feel
+        like lag.</p>
+
+        <h3>Alpha 2 details these pages work around</h3>
+        <p>Top and bottom drawers are 30vh tall unless you set
+        <code>--bs-drawer-height</code>. <code>.drawer-fit-content</code> moves a bottom
+        sheet to the top of the screen. The focus ring of <code>.btn-close</code> is cut
+        off by the mask that draws its icon. <code>.toast-translucent</code> blurs but
+        keeps an opaque background. Each page carries the few lines of CSS it needs in
+        <code>&lt;style data-snippet&gt;</code>.</p>
       </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer bg-2 py-7 mt-12">
-  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-4">
+<footer class="site-footer bg-2 py-6 mt-9">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
     <p class="fg-3 fs-xs mb-0">&copy; <span data-year>2026</span> Bootstrap 6 Dialogs & Drawers. A free pack for uicookies.</p>
-    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha1</p>
+    <p class="fg-3 fs-xs mb-0">Built with Bootstrap 6.0.0-alpha.2</p>
   </div>
 </footer>
 

@@ -68,10 +68,10 @@ ROOMS = [
 ]
 
 TALKS = [
-    ("Luke: The Long Way Round", "What the tax collector saw", "Rev. Anna Oyelaran", "Luke 19:1–10", "21 Mar 2027", "28 min"),
-    ("Luke: The Long Way Round", "Two sons, one father", "Rev. Anna Oyelaran", "Luke 15:11–32", "14 Mar 2027", "31 min"),
-    ("Luke: The Long Way Round", "Dinner with the wrong people", "Tom Beckwith", "Luke 5:27–32", "7 Mar 2027", "26 min"),
-    ("Lent: Enough", "On having enough", "Rev. Anna Oyelaran", "Exodus 16:13–21", "28 Feb 2027", "24 min"),
+    ("Luke: The Long Way Round", "What the tax collector saw", "Rev. Anna Oyelaran", "Luke 19:1–10", "21 Mar", "28 min"),
+    ("Luke: The Long Way Round", "Two sons, one father", "Rev. Anna Oyelaran", "Luke 15:11–32", "14 Mar", "31 min"),
+    ("Luke: The Long Way Round", "Dinner with the wrong people", "Tom Beckwith", "Luke 5:27–32", "7 Mar", "26 min"),
+    ("Lent: Enough", "On having enough", "Rev. Anna Oyelaran", "Exodus 16:13–21", "28 Feb", "24 min"),
 ]
 
 DAY_NAMES = {
@@ -402,7 +402,7 @@ def page_index():
         </div>
         <div class="md:col-6 lg:col-4">
           <article class="life-card surface lift">
-            <div class="ph ph-1x1"><img src="img/life-pantry.jpg" alt="Volunteers packing food boxes" width="600" height="600" loading="lazy"></div>
+            <div class="ph ph-1x1"><img src="img/life-pantry.jpg" alt="Volunteers handing out food" width="600" height="600" loading="lazy"></div>
             <div class="surface-pad">
               <h3 class="display-serif fs-lg mb-3">Community pantry</h3>
               <p class="fg-2 fs-sm mb-0">Tuesdays, 10am to noon. Food, toiletries and a cup of tea. No referral, no questions, no means test.</p>
@@ -411,7 +411,7 @@ def page_index():
         </div>
         <div class="md:col-6 lg:col-4">
           <article class="life-card surface lift">
-            <div class="ph ph-1x1"><img src="img/life-choir.jpg" alt="A choir rehearsing" width="600" height="600" loading="lazy"></div>
+            <div class="ph ph-1x1"><img src="img/life-choir.jpg" alt="People singing in a service" width="600" height="600" loading="lazy"></div>
             <div class="surface-pad">
               <h3 class="display-serif fs-lg mb-3">Music &amp; choir</h3>
               <p class="fg-2 fs-sm mb-0">Thursday rehearsals for Sunday and the carol service. You do not need to read music, only to turn up twice in a row.</p>
@@ -451,7 +451,7 @@ def page_index():
         <div class="lg:col-5">
           <p class="fg-2 mb-0">
             Missed one, or want to hear it again before you decide what you make
-            of it? They are all here, oldest to newest.
+            of it? They are all here, newest first.
           </p>
         </div>
       </div>
@@ -542,7 +542,7 @@ def page_index():
               about a bereavement, please ring instead — <a href="tel:+441632960117">01632 960117</a>.
             </p>
 
-            <form id="contactForm" data-demo-form novalidate>
+            <form id="contactForm" data-demo-form data-bs-validate novalidate>
               <div class="row g-4">
                 <div class="md:col-6">
                   <label class="form-label" for="cfName">Your name</label>
@@ -573,7 +573,7 @@ def page_index():
                   <div class="invalid-feedback">A sentence or two is plenty.</div>
                 </div>
                 <div class="col-12">
-                  <button class="btn-solid theme-primary" type="submit" data-done-text="Thank you — we'll be in touch">Send message</button>
+                  <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was sent">Send message</button>
                 </div>
               </div>
             </form>

@@ -5,19 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Form dialog — Bootstrap 6 Dialogs & Drawers</title>
 <meta name="description" content="A form inside a dialog, submitted from the footer using form= so the button can live outside the form element. A free Bootstrap 6 dialog example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Brand colour. Bootstrap 6 reads a family of --bs-primary-* tokens, so each one is derived from --brand. */
+:root {
+  --brand: oklch(56% 0.15 25);
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-fg: light-dark(color-mix(in oklab, var(--brand), black 14%), color-mix(in oklab, var(--brand), white 40%));
+  --bs-primary-focus-ring: light-dark(color-mix(in oklab, var(--brand), white 15%), color-mix(in oklab, var(--brand), white 40%));
+}
+
+/* Alpha 2 masks the close icon and cuts its focus ring off with it, so focus is shown by size and colour. */
+.btn-close:focus-visible { --bs-btn-close-color: var(--bs-primary-fg); opacity: 1; scale: 1.25; }
+
+/* Field borders that reach 3:1, and a full-strength red for invalid fields. */
+#invite-form {
+  --bs-border-color: var(--bs-gray-500);
+  --bs-danger-border: var(--bs-danger-base);
+  --bs-danger-focus-ring: var(--bs-danger-base);
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All dialogs</a>
-  <span class="fs-sm fw-semibold ms-3">Form dialog</span>
+  <span class="fs-sm fw-semibold ms-2">Form dialog</span>
   <span class="fs-xs fg-3 d-none md:d-inline">4 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../03-sizes/index.html" aria-label="Previous">&#8249;</a>
     <a class="btn-icon btn-sm" href="../05-confirm/index.html" aria-label="Next">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -30,48 +48,73 @@
 <main class="variant-stage">
   <div class="variant-inner">
     <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Form dialog</h1>
-<p class="fg-2 mb-5">The submit button sits in the footer, outside the form, wired up with <code>form="…"</code>.</p>
-<div class="trigger-grid mb-5">
-  <button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgForm">Invite a teammate</button>
-</div>
-<div class="note fs-sm">
-  <p class="mb-0">Keep <code>novalidate</code> plus <code>data-bs-validate</code>
-  on the form. v6 dropped <code>.needs-validation</code> and
-  <code>.was-validated</code> in favour of native <code>:user-invalid</code>, so
-  errors only appear once someone has actually interacted with a field.</p>
-</div>
-<dialog class="dialog" id="dlgForm" aria-labelledby="dlgFormLabel">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgFormLabel">Invite a teammate</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <form class="dialog-body vstack gap-4" id="inviteForm" data-demo-form data-bs-validate novalidate>
-    <div class="form-field">
-      <label class="form-label" for="invEmail">Email address</label>
-      <input type="email" class="form-control" id="invEmail" required>
-      <div class="invalid-feedback">A valid work email, please.</div>
+    <p class="fg-2 mb-6">The submit button sits in the footer, outside the form, and is linked to it with <code>form="&#8230;"</code>.</p>
+    <!-- snippet:html -->
+    <div class="d-flex flex-wrap align-items-center gap-4">
+      <button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#invite-dialog">Invite a teammate</button>
+      <p class="fs-sm mb-0" id="invite-status" role="status"></p>
     </div>
-    <div class="form-field">
-      <label class="form-label" for="invRole">Role</label>
-      <select class="form-select" id="invRole">
-        <option>Viewer</option>
-        <option selected>Editor</option>
-        <option>Admin</option>
-      </select>
+
+    <dialog class="dialog" id="invite-dialog" aria-labelledby="invite-dialog-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="invite-dialog-title">Invite a teammate</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <form class="dialog-body vstack gap-5" id="invite-form" method="post" data-bs-validate novalidate>
+        <div class="form-field">
+          <label class="form-label" for="invite-email">Email address</label>
+          <input class="form-control" type="email" id="invite-email" name="email" autocomplete="off" aria-describedby="invite-email-error" autofocus required>
+          <div class="invalid-feedback" id="invite-email-error">Enter a complete email address.</div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="invite-role">Role</label>
+          <select class="form-control form-control-caret" id="invite-role" name="role">
+            <option>Viewer</option>
+            <option selected>Editor</option>
+            <option>Admin</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <div class="switch"><input type="checkbox" id="invite-notify" name="notify" role="switch" switch checked></div>
+          <label for="invite-notify">Email them an invitation now</label>
+        </div>
+      </form>
+      <div class="dialog-footer">
+        <button class="btn-text" type="button" data-bs-dismiss="dialog">Cancel</button>
+        <button class="btn-solid theme-primary" type="submit" form="invite-form">Send invite</button>
+      </div>
+    </dialog>
+    <!-- /snippet:html -->
+    <div class="note fs-sm mt-7">
+      <p class="mb-0"><code>data-bs-validate</code> only styles the fields. The form has <code>novalidate</code>, so the script stops an invalid submit, and it closes the dialog only when the data is complete.</p>
     </div>
-    <div class="form-field">
-      <div class="switch"><input type="checkbox" id="invNotify" role="switch" switch checked></div>
-      <label for="invNotify">Email them an invitation now</label>
-    </div>
-  </form>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
-    <button type="submit" form="inviteForm" class="btn-solid theme-primary" data-done-text="Invited &#10003;">Send invite</button>
-  </div>
-</dialog>
   </div>
 </main>
 
+<script type="module" data-snippet>
+import { Dialog } from '../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js'
+
+const dialog = document.querySelector('#invite-dialog')
+const form = document.querySelector('#invite-form')
+const status = document.querySelector('#invite-status')
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault() // send the data with fetch() here
+
+  const { email } = form.elements
+  email.setAttribute('aria-invalid', String(!email.validity.valid))
+  if (!form.checkValidity()) return form.querySelector(':invalid').focus()
+
+  status.textContent = `${email.value} was added as ${form.elements.role.value}.`
+  Dialog.getOrCreateInstance(dialog).hide()
+})
+
+// Start empty every time, also after Cancel or Escape.
+dialog.addEventListener('show.bs.dialog', () => {
+  form.reset()
+  form.elements.email.removeAttribute('aria-invalid')
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

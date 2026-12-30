@@ -1,6 +1,6 @@
 /*!
  * Bootstrap 6 template kit — shared base JS
- * Bootstrap 6.0.0-alpha1 (pinned 59cee6c)
+ * Bootstrap 6.0.0-alpha.2
  *
  * Bootstrap 6 is ESM-only: there is no `window.bootstrap`, and importing the
  * bundle for its side effects is what registers the data-attribute API
@@ -8,7 +8,7 @@
  * Tooltip, Popover and Toast stay opt-in and must be constructed.
  */
 
-import { Tooltip, Popover, Toast } from 'bootstrap'
+import { Tooltip, Popover, Toast } from '../vendor/bootstrap6/js/bootstrap.bundle.min.js'
 
 /* Color mode — v6 has no $enable-dark-mode Sass flag; dark is always compiled
    and switched at runtime with data-bs-theme on <html>. */
@@ -78,28 +78,23 @@ export const initYear = () => {
     .forEach((el) => { el.textContent = String(new Date().getFullYear()) })
 }
 
-/* Frontend-only form handling.
-   v6 replaces .needs-validation / .was-validated with the data-bs-validate
-   attribute plus native :user-invalid. Never call reportValidity() — novalidate
-   is on the form precisely to suppress the browser bubbles so .invalid-feedback
-   can show instead. */
+/* Demo-only submit. The pages have no server behind them, so a valid form shows
+   its done text for a moment and resets. Mark a wrapper (or a form) with
+   data-demo-form, and optionally data-done-text="Sent ✓". Validation itself is
+   part of each example's own script: an invalid submit arrives here already
+   prevented, and is left alone. */
 export const initDemoForms = () => {
-  document.querySelectorAll('form[data-demo-form]').forEach((form) => {
+  document.querySelectorAll('form[data-demo-form], [data-demo-form] form').forEach((form) => {
     form.addEventListener('submit', (e) => {
+      if (e.defaultPrevented) return
       e.preventDefault()
 
-      if (!form.checkValidity()) {
-        form.querySelector(':invalid')?.focus()
-        return
-      }
-
-      const btn = form.querySelector('[type="submit"]')
-        || document.querySelector(`[form="${form.id}"]`)
+      const btn = e.submitter || form.querySelector('[type="submit"]')
       if (!btn) return
 
       const original = btn.textContent
       btn.disabled = true
-      btn.textContent = btn.dataset.doneText || 'Sent ✓'
+      btn.textContent = form.closest('[data-demo-form]').dataset.doneText || 'Sent ✓'
 
       window.setTimeout(() => {
         btn.disabled = false

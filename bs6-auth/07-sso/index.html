@@ -5,19 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSO and social sign in — Bootstrap 6 Auth Pages</title>
 <meta name="description" content="Provider buttons above a divider, with a workspace Combobox for organisations on SAML. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Brand colour. Bootstrap 6 reads a family of --bs-primary-* tokens, so each one is derived from --brand. */
+:root {
+  --brand: oklch(50% 0.16 292);
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-fg: light-dark(color-mix(in oklab, var(--brand), black 14%), color-mix(in oklab, var(--brand), white 40%));
+  --bs-primary-focus-ring: light-dark(color-mix(in oklab, var(--brand), white 25%), color-mix(in oklab, var(--brand), white 40%));
+}
+
+/* The card: a Bootstrap card with more padding, a softer shadow and a fixed reading width. */
+.auth-card {
+  --bs-card-spacer-x: clamp(1.5rem, 4vw, 2.25rem);
+  --bs-card-spacer-y: clamp(1.5rem, 4vw, 2.25rem);
+  --bs-card-body-gap: 1rem;
+  --bs-card-box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 22%);
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.auth-card h1 { letter-spacing: -0.02em; }
+.auth-status:not(:empty) { margin-top: 0.5rem; }
+
+/* Field borders that reach 3:1 against the card, and a full-strength red for invalid fields. */
+.auth-card form {
+  --bs-border-color: var(--bs-gray-500);
+  --bs-danger-border: var(--bs-danger-base);
+  --bs-danger-focus-ring: var(--bs-danger-base);
+}
+
+/* Alpha 2 shows feedback beside .combobox-control, but not beside a plain .combobox. */
+[data-bs-validate] .combobox:has(:user-invalid) ~ .invalid-feedback { display: block; }
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
-  <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">SSO and social sign in</span>
+  <a class="btn-text btn-sm" href="../index.html">&#8592; All pages</a>
+  <span class="fs-sm fw-semibold ms-2">SSO and social sign in</span>
   <span class="fs-xs fg-3 d-none md:d-inline">7 of 8</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../06-magic/index.html" aria-label="Previous form">&#8249;</a>
     <a class="btn-icon btn-sm" href="../08-lock/index.html" aria-label="Next form">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -29,36 +59,77 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <div class="form-shell">
-  <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Sign in to your workspace</h1>
-  <p class="fg-2 mb-6">Use your company account, or pick a provider.</p>
-  <div class="vstack gap-3 mb-5">
-    <button class="btn-outline theme-secondary w-100" type="button">Continue with Google</button>
-    <button class="btn-outline theme-secondary w-100" type="button">Continue with Microsoft</button>
-    <button class="btn-outline theme-secondary w-100" type="button">Continue with GitHub</button>
-  </div>
-  <div class="d-flex align-items-center gap-4 mb-5">
-    <hr class="flex-grow-1 my-0"><span class="fs-xs fg-3">OR SAML SSO</span><hr class="flex-grow-1 my-0">
-  </div>
-  <form class="vstack gap-5" data-demo-form data-bs-validate novalidate>
-    <div>
-      <label class="form-label">Workspace</label>
-      <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-name="workspace" data-bs-placeholder="Find your workspace…">
-      <span class="combobox-value">Find your workspace…</span>
-      <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
-    </button>
-    <div class="menu">
-      <button class="menu-item" type="button" data-bs-value="a">northwind.app</button>
-      <button class="menu-item" type="button" data-bs-value="b">kestrel.io</button>
-      <button class="menu-item" type="button" data-bs-value="c">lumen.co</button>
-    </div>
-    </div>
-    <div><button class="btn-solid theme-primary w-100 btn-lg" type="submit" data-done-text="Redirecting &#10003;">Continue with SSO</button></div>
-  </form>
-</div>
+    <!-- snippet:html -->
+    <section class="card auth-card" aria-labelledby="sso-title">
+      <div class="card-body">
+        <div>
+          <h1 class="fs-2xl fw-bold mb-1" id="sso-title">Sign in to your workspace</h1>
+          <p class="fg-2 mb-0">Use your company account, or pick a provider.</p>
+        </div>
+        <div class="vstack gap-3">
+          <button class="btn-outline theme-secondary w-100" type="button">Continue with Google</button>
+          <button class="btn-outline theme-secondary w-100" type="button">Continue with Microsoft</button>
+          <button class="btn-outline theme-secondary w-100" type="button">Continue with GitHub</button>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+          <hr class="flex-grow-1 my-0"><span class="fs-xs fg-3">or SAML SSO</span><hr class="flex-grow-1 my-0">
+        </div>
+        <form class="vstack gap-5" id="sso-form" method="post" data-bs-validate novalidate>
+          <div class="form-field">
+            <label class="form-label" for="sso-workspace">Workspace</label>
+            <div class="combobox" data-bs-toggle="combobox" data-bs-name="workspace">
+              <input class="form-control form-control-caret combobox-input" type="text" id="sso-workspace" placeholder="Find your workspace&#8230;" aria-describedby="sso-workspace-error">
+            </div>
+            <div class="menu" aria-label="Workspaces">
+              <button class="menu-item" type="button" data-bs-value="northwind">northwind.example</button>
+              <button class="menu-item" type="button" data-bs-value="kestrel">kestrel.example</button>
+              <button class="menu-item" type="button" data-bs-value="lumen">lumen.example</button>
+            </div>
+            <div class="invalid-feedback" id="sso-workspace-error">Choose a workspace from the list.</div>
+          </div>
+          <div>
+            <button class="btn-solid theme-primary btn-lg w-100" type="submit">Continue with SSO</button>
+            <p class="auth-status fs-sm text-center mb-0" id="sso-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+// Bootstrap colours invalid fields, but a novalidate form still submits. Check it here.
+const form = document.querySelector('#sso-form')
+const status = form.querySelector('#sso-status')
+const workspace = form.querySelector('#sso-workspace')
+
+// The combobox keeps the chosen value in a hidden input named "workspace". Typing alone does not choose one.
+const check = () => {
+  workspace.setCustomValidity(form.elements.workspace?.value ? '' : 'Choose a workspace from the list.')
+  if (workspace.hasAttribute('aria-invalid')) workspace.setAttribute('aria-invalid', String(!workspace.validity.valid))
+}
+form.addEventListener('change', check)
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  check()
+  for (const field of form.elements) {
+    if (field.willValidate && field.type !== 'submit') field.setAttribute('aria-invalid', String(!field.validity.valid))
+  }
+  if (!form.checkValidity()) {
+    status.textContent = ''
+    form.querySelector(':invalid').focus()
+    return
+  }
+  // Send new FormData(form) to your server here, then show the result.
+  status.textContent = 'Redirecting to your identity provider.'
+})
+
+form.addEventListener('input', ({ target }) => {
+  if (target.hasAttribute('aria-invalid')) target.setAttribute('aria-invalid', String(!target.validity.valid))
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

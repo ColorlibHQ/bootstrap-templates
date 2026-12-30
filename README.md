@@ -485,7 +485,7 @@ Click a picture to open the live demo.
 | [Caseworth](caseworth/) | Law Firm & Accountancy | 2 | alpha.1 | A free two-page Bootstrap 6 template for solicitors and accountants — numbered practice index, people with credentials, a filterable published fee table and an enquiry form. |
 | [Commerce](commerce/) | E-commerce | 3 | alpha.1 | A free three-page Bootstrap 6 online store template — filterable storefront, product detail page and a multi-step checkout. |
 | [Drafthouse](drafthouse/) | Architecture & Interior Design | 2 | alpha.1 | A free two-page Bootstrap 6 architecture template — drawing-sheet design language, projects carrying area, location and RIBA status as data, practice principles, awards and an enquiry sheet. |
-| [Fixwell](fixwell/) | Handyman & Home Services | 1 | alpha.1 | A free Bootstrap 6 home services template — phone-forward call bar, inline quote card, working postcode coverage checker, pricing and booking. |
+| [Fixwell](fixwell/) | Handyman & Home Services | 1 | alpha.1 | A free Bootstrap 6 home services template — phone-forward call bar, inline quote card, working postcode coverage checker, pricing and a quote form. |
 | [Forecourt](forecourt/) | Car Dealership | 2 | alpha.1 | A free two-page Bootstrap 6 car dealership template — vehicle cards led by the monthly payment, a live finance calculator that updates every listing, part exchange and a full vehicle page. |
 | [Format](format/) | Creative Agency Portfolio | 6 | alpha.2 | A creative agency template with a pink and coral gradient over an office photo, a picture grid of projects, project pages, products, team and contact form. |
 | [Haven Homes](havenhomes/) | Real Estate | 2 | alpha.1 | A free two-page Bootstrap 6 real estate template — split hero with a straddling search panel, property grid with specs, valuation form and a full listing page. |
@@ -493,12 +493,12 @@ Click a picture to open the live demo.
 | [Initial](initial/) | Creative Studio | 5 | alpha.2 | A template for a small studio or agency: dark photo cover with a green button, portraits, green icon cards, a second photo band, prices and a contact form. |
 | [Interstate](interstate/) | Trucking & Freight | 19 | alpha.2 | A free 19-page Bootstrap 6 template for trucking and freight companies, designed like highway signs, with a working lane-rate tool, load lookup, job filter and dark mode. |
 | [Ironworks](ironworks/) | Gym & Fitness | 1 | alpha.1 | A free Bootstrap 6 gym template with a vertical rail navigation, full class timetable, coach profiles, membership plans and a free-trial booking form. |
-| [Keystone](keystone/) | Corporate & Business | 3 | alpha.1 | A free three-page Bootstrap 6 corporate template built around a real mega menu — keyboard-navigable panels on desktop, a nested drawer on mobile, both from one declaration. |
+| [Keystone](keystone/) | Corporate & Business | 3 | alpha.1 | A free three-page Bootstrap 6 corporate template built around a real mega menu — keyboard-navigable panels on desktop, a nested drawer on mobile. |
 | [Lantern](lantern/) | Hotel & Resort | 2 | alpha.1 | A free two-page Bootstrap 6 hotel template — full-bleed stay hero, a date-range booking bar that docks on scroll, room strip, gallery lightbox and a room detail page. |
 | [Law](law/) | Law Firm | 1 | alpha.2 | A one-page template for a law firm: black cover photo, overlapping pictures, a slider with eight practice areas, attorney profiles with full bios and a contact form. |
 | [Ledgerline](ledgerline/) | Fintech & SaaS | 2 | alpha.1 | A free two-page Bootstrap 6 fintech template with a pricing calculator that works out which plan is genuinely cheapest at your volume — and names the exact payment count where the next one takes over. |
 | [Liftoff](liftoff/) | Coming Soon | 3 | alpha.1 | A free Bootstrap 6 coming-soon template in three layouts — full-bleed photographic countdown, split screen and stripped-back minimal. |
-| [Locale](locale/) | Directory | 2 | alpha.1 | A free two-page Bootstrap 6 directory and listings template — searchable filters, map rail, listing grid and a full business detail page. |
+| [Locale](locale/) | Directory | 2 | alpha.1 | A free two-page Bootstrap 6 directory and listings template — a filter drawer, map rail, listing grid and a full business detail page. |
 | [Longhand](longhand/) | Personal Website & CV | 2 | alpha.1 | A free two-page Bootstrap 6 personal site whose print stylesheet produces a genuine one-page CV — not a screenshot of a web page with a navigation bar across the top. |
 | [Marigold](marigold/) | Wedding | 2 | alpha.1 | A free two-page Bootstrap 6 wedding template — countdown, day schedule, gift list and an RSVP that handles a whole party, each guest with their own meal choice and dietary note. |
 | [Meridian](meridian/) | Medical & Clinic | 2 | alpha.1 | A free two-page Bootstrap 6 medical template — services, clinicians, online appointment booking and a patient portal with OTP sign-in. |
@@ -511,7 +511,7 @@ Click a picture to open the live demo.
 | [Orchid](orchid/) | One-Page Agency Portfolio | 4 | alpha.2 | A free Bootstrap 6 template for design studios and agencies: violet slider, project filter, team, counters, client quotes and a working blog. |
 | [Perennial](perennial/) | Marketing Agency | 10 | alpha.2 | A Bootstrap 6 site for a small marketing agency, drawn like a botanical plate: the plant grows with each stage of work, and a trade calendar saves twelve campaigns as an .ics file. |
 | [Pixels](pixels/) | Creative Agency Portfolio | 4 | alpha.2 | A creative agency template with a yellow title area, bold white headlines, photos beside navy text blocks, team, services, case studies and a contact form. |
-| [Pressroom](pressroom/) | Blog & Magazine | 2 | alpha.1 | A free two-page Bootstrap 6 magazine template — featured lead, section rails, author pages and a full article layout with prose typography. |
+| [Pressroom](pressroom/) | Blog & Magazine | 2 | alpha.1 | A free two-page Bootstrap 6 magazine template — featured lead, section rails, author bylines and a full article layout with prose typography. |
 | [Primex](primex/) | Multi-Page Business | 14 | alpha.2 | A free 14 page Bootstrap 6 template for software houses and small service firms, with a boxed layout, sliders, tabs, plans, portfolio, blog, jobs and contact form. |
 | [Raster](raster/) | Graphic Design Studio | 7 | alpha.2 | A Swiss poster as a website: visible grid, one hot red, giant type and original project covers, with a filterable portfolio, a poster shop and a full case study. |
 | [Redline](redline/) | Web Design Agency | 8 | alpha.2 | Bootstrap 6 site for a small web design agency: a red line sweeps old client websites into new ones, beside a price builder, a load-time check and full case pages. |
@@ -533,12 +533,12 @@ Click a picture to open the live demo.
 
 | Component pack | Bootstrap 6 | What it is |
 | --- | --- | --- |
-| [Auth Pages](bs6-auth/) | alpha.1 | Eight free Bootstrap 6 authentication pages — sign in, register, forgot and reset password, two-factor, magic link, SSO and a lock screen. |
-| [Cards](bs6-cards/) | alpha.1 | Ten free Bootstrap 6 card templates — content, media, horizontal, pricing, profile, metric with sparkline, product, article, whole-card link and a responsive auto-fill grid. |
-| [Dialogs & Drawers](bs6-dialogs/) | alpha.1 | Ten free Bootstrap 6 dialog and drawer templates — basic, scrollable, sizes, forms, destructive confirms, non-modal, four-sided drawers, bottom sheets, toasts and entry animations. |
-| [Forms](bs6-forms/) | alpha.1 | Ten free Bootstrap 6 form templates — contact, sign-up, booking, multi-step, OTP verification, chips, range and floating labels. |
-| [Navigation](bs6-navigation/) | alpha.1 | Eight free Bootstrap 6 navigation examples — navbar with drawer, menus, nav overflow, tabs, sidebar rail, centered masthead, breadcrumbs and ScrollSpy. |
-| [Tables](bs6-tables/) | alpha.1 | Ten free Bootstrap 6 table templates — striped, bordered, mobile-reflowing, sortable, filterable, paginated, selectable, rich cells, sticky header and a comparison matrix. |
+| [Auth Pages](bs6-auth/) | alpha.2 | Eight free Bootstrap 6 authentication pages — sign in, register, forgot and reset password, two-factor, magic link, SSO and a lock screen. |
+| [Cards](bs6-cards/) | alpha.2 | Ten free Bootstrap 6 card templates — content, media, horizontal, pricing, profile, metric with sparkline, product, article, whole-card link and a responsive auto-fill grid. |
+| [Dialogs & Drawers](bs6-dialogs/) | alpha.2 | Ten free Bootstrap 6 dialog and drawer templates — basic, scrollable, sizes, forms, destructive confirms, non-modal, four-sided drawers, bottom sheets, toasts and entry animations. |
+| [Forms](bs6-forms/) | alpha.2 | Ten free Bootstrap 6 form templates — contact, sign-up, booking, multi-step, OTP verification, chips, range and floating labels. |
+| [Navigation](bs6-navigation/) | alpha.2 | Eight free Bootstrap 6 navigation examples — navbar with drawer, menus, nav overflow, tabs, sidebar rail, centered masthead, breadcrumbs and ScrollSpy. |
+| [Tables](bs6-tables/) | alpha.2 | Ten free Bootstrap 6 table templates — striped, bordered, mobile-reflowing, sortable, filterable, paginated, selectable, rich cells, sticky header and a comparison matrix. |
 
 </details>
 
@@ -561,7 +561,7 @@ this repo and of every other template. Delete the rest and nothing breaks.
 
 ### Loading Bootstrap from a CDN or npm instead
 
-Every page loads Bootstrap in two lines in `<head>`: the stylesheet and an
+Every template page loads Bootstrap in two lines in `<head>`: the stylesheet and an
 [import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap)
 that tells the scripts where `bootstrap` lives. The JavaScript only ever does
 `import … from 'bootstrap'`, so those two lines are the only place to change.
@@ -576,6 +576,10 @@ that tells the scripts where `bootstrap` lives. The JavaScript only ever does
 **npm with a bundler (Vite etc.):** `npm i bootstrap@6.0.0-alpha.1`, import
 `bootstrap/dist/css/bootstrap.min.css` from your entry file, and remove the
 import map; the bundler resolves `import … from 'bootstrap'` itself.
+
+The component packs work without an import map. Their scripts name the bundled
+file directly, so change that path in `assets/js/base.js` and in the script at the
+end of the example you copy.
 
 Pin an exact version either way. A floating tag such as `bootstrap@6` or
 `@next` will pick up the next alpha, and alphas break markup: alpha.1 changed
@@ -652,9 +656,8 @@ external JS dependencies beyond the bundled framework.
 
 [MIT](LICENSE) — use them commercially, no attribution required.
 
-The placeholder photographs are not covered by the MIT licence. Most are CC0 or
-public domain, some come from Unsplash or Burst under those sites' own free
-licences. Each template's `CREDITS.txt` names every source and licence. Replace
+The placeholder photographs are not covered by the MIT licence. They come
+from Unsplash and Burst, free to use under those sites' own licences. Each template's `CREDITS.txt` names every source and licence. Replace
 the photographs with your own before you ship.
 
 ---

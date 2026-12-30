@@ -57,6 +57,16 @@
     color-mix(in oklab, var(--bs-bg-body), transparent 55%) 100%);
 }
 
+/* Phones: the copy runs across the whole photo, so the veil stays even. */
+@media (width < 768px) {
+  .hero::after {
+    background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--bs-bg-body), transparent 8%) 0%,
+      color-mix(in oklab, var(--bs-bg-body), transparent 24%) 100%);
+  }
+}
+
 .hero-title {
   font-size: clamp(2.25rem, 1.2rem + 4vw, 4rem);
   font-weight: 700;
@@ -184,4 +194,22 @@
   border-top: 4px solid var(--bs-primary-base);
   border-radius: var(--bs-radius-4);
   background: var(--bs-bg-body);
+}
+
+/* Phone menu: .ms-auto pushes the list to the right in the desktop header.
+   Below the header's 1024px breakpoint the list sits in the drawer and starts at the left. */
+@container (width < 1024px) {
+  .drawer .navbar-nav { margin-inline-start: 0; }
+}
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
 }

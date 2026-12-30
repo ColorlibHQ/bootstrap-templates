@@ -32,13 +32,13 @@ STAGES = [
 DEALS = [
     ("Northwind Logistics", "Priya Raman", 48000, "negotiation", 6, "DA"),
     ("Palisade Health", "Tom Beckwith", 126000, "negotiation", 19, "RW"),
-    ("Kettle & Co", "Rae Whitcombe", 18500, "proposal", 4, "DA"),
-    ("Brightsea Marine", "Josephine Marr", 74000, "proposal", 27, "JM"),
+    ("Kettle & Co", "Imogen Pryce", 18500, "proposal", 4, "DA"),
+    ("Brightsea Marine", "Callum Strand", 74000, "proposal", 27, "JM"),
     ("Ordinal Systems", "Wes Tremayne", 32000, "proposal", 11, "RW"),
     ("Meridian Labs", "Nadia Osei", 96000, "qualified", 8, "DA"),
     ("Halden Brewing", "Ivan Kazlouski", 12750, "qualified", 30, "JM"),
     ("Fenwick Partners", "Marit Halvorsen", 55000, "qualified", 3, "RW"),
-    ("Cobalt Interiors", "Dilan Aksoy", 21000, "lead", 2, "JM"),
+    ("Cobalt Interiors", "Derya Arslan", 21000, "lead", 2, "JM"),
     ("Ashgrove Schools", "Anna Oyelaran", 39500, "lead", 17, "DA"),
     ("Trent & Vale", "Sofia Marchetti", 8400, "lead", 1, "RW"),
     ("Latimer Retail", "Gregor Fyfe", 64000, "lead", 9, "JM"),
@@ -51,23 +51,23 @@ OWNERS = {"DA": "Dilan Aksoy", "RW": "Rae Whitcombe", "JM": "Josephine Marr"}
 CONTACTS = [
     ("Priya Raman", "Head of Ops", "Northwind Logistics", "priya@northwind.example", "+44 161 496 0118", "Customer", "DA"),
     ("Tom Beckwith", "CTO", "Palisade Health", "tom@palisade.example", "+44 20 7946 0332", "Opportunity", "RW"),
-    ("Rae Whitcombe", "Founder", "Kettle & Co", "rae@kettleco.example", "+44 113 496 0771", "Opportunity", "DA"),
-    ("Josephine Marr", "Procurement", "Brightsea Marine", "j.marr@brightsea.example", "+44 1752 496 220", "Opportunity", "JM"),
+    ("Imogen Pryce", "Founder", "Kettle & Co", "imogen@kettleco.example", "+44 113 496 0771", "Opportunity", "DA"),
+    ("Callum Strand", "Procurement", "Brightsea Marine", "c.strand@brightsea.example", "+44 1752 496 220", "Opportunity", "JM"),
     ("Wes Tremayne", "Product Lead", "Ordinal Systems", "wes@ordinal.example", "+44 131 496 0904", "Opportunity", "RW"),
     ("Nadia Osei", "Design Lead", "Meridian Labs", "nadia@meridianlabs.example", "+44 20 7946 0518", "Lead", "DA"),
     ("Ivan Kazlouski", "Owner", "Halden Brewing", "ivan@halden.example", "+44 191 496 0663", "Lead", "JM"),
     ("Marit Halvorsen", "Finance Director", "Fenwick Partners", "marit@fenwick.example", "+44 20 7946 0140", "Opportunity", "RW"),
-    ("Dilan Aksoy", "Studio Manager", "Cobalt Interiors", "dilan@cobalt.example", "+44 161 496 0287", "Lead", "JM"),
+    ("Derya Arslan", "Studio Manager", "Cobalt Interiors", "derya@cobalt.example", "+44 161 496 0287", "Lead", "JM"),
     ("Anna Oyelaran", "Business Manager", "Ashgrove Schools", "a.oyelaran@ashgrove.example", "+44 121 496 0455", "Lead", "DA"),
     ("Sofia Marchetti", "Buyer", "Trent & Vale", "sofia@trentvale.example", "+44 115 496 0910", "Lead", "RW"),
     ("Gregor Fyfe", "Head of Retail", "Latimer Retail", "gregor@latimer.example", "+44 141 496 0362", "Lead", "JM"),
 ]
 
 ACTIVITY = [
-    ("call", "Rae Whitcombe", "Kettle & Co", "Walked through the proposal. Wants the annual option costed before Thursday.", "12 minutes ago"),
+    ("call", "Imogen Pryce", "Kettle & Co", "Walked through the proposal. Wants the annual option costed before Thursday.", "12 minutes ago"),
     ("email", "Tom Beckwith", "Palisade Health", "Sent revised terms — legal has the redlines back.", "1 hour ago"),
     ("stage", "Nadia Osei", "Meridian Labs", "Moved from Lead to Qualified.", "3 hours ago"),
-    ("note", "Josephine Marr", "Brightsea Marine", "Budget confirmed but the decision slips to next quarter.", "Yesterday"),
+    ("note", "Callum Strand", "Brightsea Marine", "Budget confirmed but the decision slips to next quarter.", "Yesterday"),
     ("meeting", "Marit Halvorsen", "Fenwick Partners", "Discovery call booked for Tuesday, 30 minutes.", "Yesterday"),
     ("won", "Elena Popova", "Silverbrook Foods", "Closed won — £87,000, 24-month term.", "2 days ago"),
 ]
@@ -116,7 +116,7 @@ def gbp(n):
 
 
 def short(n):
-    return f"£{n / 1000:.0f}k" if n < 1_000_000 else f"£{n / 1_000_000:.2f}m"
+    return f"£{int(n / 1000 + 0.5)}k" if n < 1_000_000 else f"£{n / 1_000_000:.2f}m"
 
 
 HEAD = """<!doctype html>
@@ -146,7 +146,176 @@ def nav_links(current, drawer=False):
     return "\n      ".join(out)
 
 
-def shell(current, title, subtitle, body, *, actions=""):
+# Dialogs and row templates that sit after the page, filled in by main.js.
+NEW_CONTACT = r"""<dialog class="dialog dialog-scrollable" id="newContact" aria-labelledby="newContactLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="newContactLabel">New contact</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body" id="newContactForm" autocomplete="off" data-bs-validate novalidate>
+    <div class="row g-4">
+      <div class="md:col-6">
+        <label class="form-label" for="ncName">Full name</label>
+        <input class="form-control" type="text" id="ncName" name="name" maxlength="60" pattern=".*\S.*" required>
+        <div class="invalid-feedback">Enter a name.</div>
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ncRole">Job title</label>
+        <input class="form-control" type="text" id="ncRole" name="role" maxlength="60">
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ncCompany">Company</label>
+        <input class="form-control" type="text" id="ncCompany" name="company" maxlength="60" pattern=".*\S.*" required>
+        <div class="invalid-feedback">Enter the company.</div>
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ncStatus">Status</label>
+        <select class="form-control form-control-caret" id="ncStatus" name="status">
+          <option>Lead</option>
+          <option>Opportunity</option>
+          <option>Customer</option>
+        </select>
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ncEmail">Email</label>
+        <input class="form-control" type="email" id="ncEmail" name="email" maxlength="80" required>
+        <div class="invalid-feedback">Enter an email address, such as name@company.com.</div>
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ncPhone">Phone</label>
+        <input class="form-control" type="tel" id="ncPhone" name="phone" maxlength="30">
+      </div>
+    </div>
+    <p class="fg-3 fs-sm mt-4 mb-0">Sample data: what you add is gone after a reload.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary" form="newContactForm">Add contact</button>
+  </div>
+</dialog>
+
+<!-- One row of the table. The script fills it in when a contact is added. -->
+<template id="contactRow">
+  <tr>
+    <th scope="row">
+      <span class="cell-who">
+        <span class="avatar avatar-sm flex-shrink-0"><span class="avatar-initials" data-f="initials"></span></span>
+        <span class="text-break"><strong data-f="name"></strong><small class="fg-3 d-block" data-f="role"></small></span>
+      </span>
+    </th>
+    <td data-cell="Company" class="text-break" data-f="company"></td>
+    <td data-cell="Email" class="text-break"><a data-f="email"></a></td>
+    <td data-cell="Phone" class="tabular" data-f="phone"></td>
+    <td data-cell="Status"><span class="chip" data-f="status"></span></td>
+    <td data-cell="Owner"><span class="avatar avatar-xs" title="Dilan Aksoy"><span class="avatar-initials">DA</span></span></td>
+  </tr>
+</template>
+
+"""
+
+NEW_DEAL = r"""<dialog class="dialog dialog-scrollable" id="newDeal" aria-labelledby="newDealLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="newDealLabel">New deal</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body" id="newDealForm" autocomplete="off" data-bs-validate novalidate>
+    <div class="row g-4">
+      <div class="md:col-6">
+        <label class="form-label" for="ndCompany">Company</label>
+        <input class="form-control" type="text" id="ndCompany" name="company" maxlength="60" pattern=".*\S.*" required>
+        <div class="invalid-feedback">Enter the company.</div>
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ndContact">Contact</label>
+        <input class="form-control" type="text" id="ndContact" name="contact" maxlength="60">
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ndValue">Value in £</label>
+        <input class="form-control" type="number" id="ndValue" name="value" min="1" max="9999999" step="1" required>
+        <div class="invalid-feedback">Enter whole pounds, from 1 to 9,999,999.</div>
+      </div>
+      <div class="md:col-6">
+        <label class="form-label" for="ndStage">Stage</label>
+        <select class="form-control form-control-caret" id="ndStage" name="stage">
+          <option value="lead">Lead</option>
+          <option value="qualified">Qualified</option>
+          <option value="proposal">Proposal</option>
+          <option value="negotiation">Negotiation</option>
+          <option value="won">Closed won</option>
+        </select>
+      </div>
+    </div>
+    <p class="fg-3 fs-sm mt-4 mb-0">Sample data: what you add is gone after a reload.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary" form="newDealForm">Add deal</button>
+  </div>
+</dialog>
+
+<!-- One deal card. The script fills it in when a deal is added. -->
+<template id="dealCard">
+  <article class="deal" draggable="true" tabindex="0" data-days="0">
+    <div class="deal-top">
+      <h3 class="deal-co text-break" data-f="company"></h3>
+      <span class="avatar avatar-xs flex-shrink-0" title="Dilan Aksoy"><span class="avatar-initials">DA</span></span>
+    </div>
+    <p class="deal-value mb-3" data-f="amount"></p>
+    <p class="deal-contact text-break mb-0" data-f="contact"></p>
+    <div class="deal-foot">
+      <span class="deal-age">0d in stage</span>
+      <span class="deal-move">
+        <button class="deal-btn" type="button" data-move="-1">&larr;</button>
+        <button class="deal-btn" type="button" data-move="1">&rarr;</button>
+      </span>
+    </div>
+  </article>
+</template>
+
+"""
+
+NEW_TASK = r"""<dialog class="dialog dialog-scrollable" id="newTask" aria-labelledby="newTaskLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="newTaskLabel">New task</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body" id="newTaskForm" autocomplete="off" data-bs-validate novalidate>
+    <div class="row g-4">
+      <div class="col-12">
+        <label class="form-label" for="ntText">Task</label>
+        <input class="form-control" type="text" id="ntText" name="text" maxlength="80" pattern=".*\S.*" required>
+        <div class="invalid-feedback">Say what has to be done.</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="ntWhen">When</label>
+        <select class="form-control form-control-caret" id="ntWhen" name="when">
+          <option>Today</option>
+          <option>Tomorrow</option>
+          <option>This week</option>
+          <option>Next week</option>
+        </select>
+      </div>
+    </div>
+    <p class="fg-3 fs-sm mt-4 mb-0">Sample data: what you add is gone after a reload.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary" form="newTaskForm">Add task</button>
+  </div>
+</dialog>
+
+<!-- One task. The script fills it in when a task is added. -->
+<template id="taskRow">
+  <li class="task">
+    <input type="checkbox" class="check">
+    <label><span class="task-text text-break" data-f="text"></span><span class="task-when" data-f="when"></span></label>
+  </li>
+</template>
+
+"""
+
+
+def shell(current, title, subtitle, body, *, actions="", extra=""):
     return f"""
 <a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#main">Skip to main content</a>
 
@@ -173,14 +342,22 @@ def shell(current, title, subtitle, body, *, actions=""):
         <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.5 3v10"/></svg>
       </button>
 
-      <div class="form-control form-adorn search-field d-none md:d-flex">
+      <form class="form-control form-adorn search-field d-none md:d-flex" role="search" action="pipeline.html" data-site-search>
         <div class="form-adorn-icon">{ICON['search']}</div>
-        <input type="search" class="form-ghost" placeholder="Search deals, companies, people…" aria-label="Search">
-      </div>
+        <input type="search" class="form-ghost" name="q" placeholder="Search deals, companies, people…" aria-label="Search">
+      </form>
 
       <div class="d-flex align-items-center gap-3 ms-auto">
         {TOGGLE}
-        <button class="btn-icon" type="button" aria-label="Notifications">{ICON['bell']}</button>
+        <button class="btn-icon" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications">{ICON['bell']}</button>
+        <div class="menu notes">
+          <p class="menu-header">Notifications</p>
+          <a class="menu-item" href="pipeline.html?q=Ashgrove"><span><strong>Ashgrove Schools has stalled</strong><small>17 days in Lead, 14 expected</small></span></a>
+          <a class="menu-item" href="reports.html"><span><strong>Your weekly forecast is ready</strong><small>£247k weighted, £595k open</small></span></a>
+          <a class="menu-item" href="index.html"><span><strong>Discovery call tomorrow, 10:00am</strong><small>Fenwick Partners</small></span></a>
+          <hr class="menu-divider">
+          <a class="menu-item" href="settings.html">Notification settings</a>
+        </div>
         <button class="btn-icon p-0" type="button" data-bs-toggle="menu" aria-expanded="false" aria-label="Account menu">
           <span class="avatar avatar-sm"><span class="avatar-initials">DA</span></span>
         </button>
@@ -206,7 +383,7 @@ def shell(current, title, subtitle, body, *, actions=""):
   </div>
 </div>
 
-<dialog class="drawer drawer-start" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+{extra}<dialog class="drawer drawer-start" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
   <div class="drawer-header">
     <h5 class="drawer-title" id="navDrawerLabel">{TITLE}</h5>
     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -222,9 +399,9 @@ def shell(current, title, subtitle, body, *, actions=""):
 """
 
 
-def page(current, file, title, subtitle, body, *, actions="", desc=""):
+def page(current, file, title, subtitle, body, *, actions="", desc="", extra=""):
     html = HEAD.format(title=f"{title} — {TITLE} Bootstrap 6 CRM Dashboard", desc=desc) \
-        + shell(current, title, subtitle, body, actions=actions)
+        + shell(current, title, subtitle, body, actions=actions, extra=extra)
     (ROOT / file).write_text(html, encoding="utf-8")
 
 
@@ -391,7 +568,7 @@ def page_index():
         <section class="card">
           <header class="card-head">
             <div><h2 class="card-title">Today and next</h2><p class="card-sub mb-0"><span data-task-open>0</span> still open</p></div>
-            <button class="btn-outline theme-secondary btn-sm" type="button">{ICON['plus']} Task</button>
+            <button class="btn-outline theme-secondary btn-sm" type="button" data-bs-toggle="dialog" data-bs-target="#newTask">{ICON['plus']} Task</button>
           </header>
           <div class="card-body">
             <ul class="task-list" data-tasks>
@@ -404,8 +581,8 @@ def page_index():
         </section>
       </div>
 """
-    page("index.html", "index.html", "Overview", "Your pipeline at a glance, Monday 28 July.", body,
-         actions=f'<button class="btn-solid theme-primary" type="button">{ICON["plus"]} New deal</button>',
+    page("index.html", "index.html", "Overview", "Your pipeline at a glance, this week.", body, extra=NEW_TASK,
+         actions=f'<a class="btn-solid theme-primary" href="pipeline.html#newDeal">{ICON["plus"]} New deal</a>',
          desc="Cadence is a free Bootstrap 6 CRM dashboard template with a weighted pipeline board, contacts, reports and settings.")
 
 
@@ -424,12 +601,17 @@ def page_pipeline():
         </p>
       </div>
 
+      <div class="find-note" data-find-note hidden>
+        <span data-find-text role="status"></span>
+        <button class="btn-outline theme-secondary btn-sm" type="button" data-find-clear>Clear search</button>
+      </div>
+
       <div class="board" data-board>
 {board()}
       </div>
 """
-    page("pipeline.html", "pipeline.html", "Pipeline", "Five stages, weighted by the odds of each one closing.", body,
-         actions=f'<button class="btn-solid theme-primary" type="button">{ICON["plus"]} New deal</button>',
+    page("pipeline.html", "pipeline.html", "Pipeline", "Five stages, weighted by the odds of each one closing.", body, extra=NEW_DEAL,
+         actions=f'<button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#newDeal">{ICON["plus"]} New deal</button>',
          desc="A weighted CRM pipeline board: drag or keyboard-move a deal and the forecast recalculates from each stage's win probability.")
 
 
@@ -456,10 +638,15 @@ def page_contacts():
             <input type="search" class="form-ghost" placeholder="Filter contacts…" aria-label="Filter contacts" data-filter="#contactTable">
           </div>
           <div class="d-flex gap-3">
-            <button class="btn-outline theme-secondary btn-sm" type="button">Export</button>
-            <button class="btn-solid theme-primary btn-sm" type="button">{ICON['plus']} Contact</button>
+            <button class="btn-outline theme-secondary btn-sm" type="button" data-export>Export</button>
+            <button class="btn-solid theme-primary btn-sm" type="button" data-bs-toggle="dialog" data-bs-target="#newContact">{ICON['plus']} Contact</button>
           </div>
         </header>
+        <div class="find-note" data-find-note hidden>
+          <span data-find-text role="status"></span>
+          <a data-find-board href="pipeline.html" hidden>Search the pipeline</a>
+          <button class="btn-outline theme-secondary btn-sm" type="button" data-find-clear>Clear search</button>
+        </div>
         <div class="table-responsive">
           <table class="table lg:table-stacked align-middle" id="contactTable">
             <thead>
@@ -471,11 +658,12 @@ def page_contacts():
           </table>
         </div>
         <footer class="card-foot">
-          <p class="fs-sm fg-3 mb-0"><span data-filter-count>{len(CONTACTS)}</span> of {len(CONTACTS)} contacts</p>
+          <p class="fs-sm fg-3 mb-0"><span data-filter-count>{len(CONTACTS)}</span> of <span data-filter-total>{len(CONTACTS)}</span> contacts</p>
         </footer>
       </section>
 """
-    page("contacts.html", "contacts.html", "Contacts", f"{len(CONTACTS)} people across {len(set(c[2] for c in CONTACTS))} companies.", body,
+    page("contacts.html", "contacts.html", "Contacts", f"<span data-people>{len(CONTACTS)}</span> people across <span data-companies>{len(set(c[2] for c in CONTACTS))}</span> companies.", body,
+         extra=NEW_CONTACT,
          desc="A filterable CRM contacts table that stacks properly on small screens.")
 
 
@@ -496,7 +684,7 @@ def page_reports():
       <div class="kpi-row">
 {stat("Win rate", "31%", "2.4pts", "up", "trailing 90 days")}
 {stat("Average deal", short(sum(d[2] for d in DEALS) / len(DEALS)), "6.1%", "up", "all stages")}
-{stat("Deals stalled", "3", "1", "down", "past expected stage age")}
+{stat("Deals stalled", "4", "1", "down", "past expected stage age")}
 {stat("Forecast accuracy", "88%", "5pts", "up", "vs closed actuals")}
       </div>
 
@@ -534,7 +722,7 @@ def page_settings():
         <section class="card">
           <header class="card-head"><div><h2 class="card-title">Pipeline stages</h2><p class="card-sub mb-0">Probability drives the weighted forecast</p></div></header>
           <div class="card-body">
-            <form data-demo-form novalidate>
+            <form data-demo-form="keep" data-bs-validate novalidate>
 {chr(10).join(f'''              <div class="stage-row">
                 <span class="stage-grip" aria-hidden="true">⠿</span>
                 <input class="form-control" type="text" value="{label}" aria-label="Stage {i + 1} name">
@@ -543,7 +731,7 @@ def page_settings():
                   <span class="form-adorn-text">%</span>
                 </div>
               </div>''' for i, (key, label, prob, exp) in enumerate(STAGES))}
-              <button class="btn-solid theme-primary mt-4" type="submit" data-done-text="Saved ✓">Save stages</button>
+              <button class="btn-solid theme-primary mt-4" type="submit" data-done-text="Demo: nothing was saved">Save stages</button>
             </form>
           </div>
         </section>
@@ -551,7 +739,7 @@ def page_settings():
         <section class="card">
           <header class="card-head"><div><h2 class="card-title">Your details</h2><p class="card-sub mb-0">Visible to your team</p></div></header>
           <div class="card-body">
-            <form data-demo-form novalidate>
+            <form data-demo-form="keep" data-bs-validate novalidate>
               <div class="row g-4">
                 <div class="md:col-6">
                   <label class="form-label" for="sName">Full name</label>
@@ -575,7 +763,7 @@ def page_settings():
 +44 161 496 0100</textarea>
                 </div>
                 <div class="col-12">
-                  <button class="btn-solid theme-primary" type="submit" data-done-text="Saved ✓">Save details</button>
+                  <button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was saved">Save details</button>
                 </div>
               </div>
             </form>

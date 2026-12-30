@@ -5,19 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product card — Bootstrap 6 Cards</title>
 <meta name="description" content="Commerce shape &#8212; media, sale badge, rating, struck-through was-price and an add-to-basket action. A free Bootstrap 6 card example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Brand colour. Bootstrap 6 reads a family of --bs-primary-* tokens, so each one is derived from --brand. */
+:root {
+  --brand: oklch(58% 0.16 300);
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-fg: light-dark(color-mix(in oklab, var(--brand), black 14%), color-mix(in oklab, var(--brand), white 40%));
+  --bs-primary-focus-ring: light-dark(var(--brand), color-mix(in oklab, var(--brand), white 40%));
+
+  /* Bootstrap's red is 4.4:1 under white badge text. One step darker passes AA. */
+  --bs-danger-bg: var(--bs-red-600);
+}
+
+/* Stand-in for a photo. Give an <img> the same classes and it is cropped to the same shape. */
+.card-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  color: var(--bs-primary-fg);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--brand), transparent 55%), color-mix(in oklab, var(--brand), transparent 85%));
+}
+
+/* Title links keep the heading colour and show their underline on hover. */
+.card-title a { color: inherit; }
+.card-title a:not(:hover) { text-decoration: none; }
+.card-title a:focus-visible { outline: var(--bs-focus-ring); outline-offset: 2px; }
+
+.product-price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.product-badge { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; }
+
+/* Five stars cut out of one gradient: --rating decides where the gold stops. */
+.rating-stars {
+  width: 5rem;
+  height: 1rem;
+  background: linear-gradient(90deg, var(--bs-amber-500) calc(var(--rating) / 5 * 100%), var(--bs-border-color) 0);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z'/%3E%3C/svg%3E") 0 0 / 1rem 1rem repeat-x;
+}
+[dir="rtl"] .rating-stars { transform: scaleX(-1); }
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All cards</a>
-  <span class="fs-sm fw-semibold ms-3">Product card</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Product card</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">7 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../06-metric/index.html" aria-label="Previous card">&#8249;</a>
     <a class="btn-icon btn-sm" href="../08-article/index.html" aria-label="Next card">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -29,62 +67,57 @@
 
 <main class="variant-stage">
   <div class="variant-inner is-wide">
-    <div class="row g-5">
-  <div class="sm:col-6 lg:col-4">
-    <div class="card h-100">
-      <div class="position-relative">
-        <div class="card-media card-media-sq">Product</div>
-        <span class="badge theme-danger position-absolute" style="top:.75rem;left:.75rem">&minus;20%</span>
+    <!-- snippet:html -->
+    <div class="row g-7">
+      <div class="sm:col-6 lg:col-4">
+        <article class="card h-100">
+          <span class="badge theme-danger product-badge">&minus;20%</span>
+          <div class="card-media card-img-top"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.25" cy="6" r="1.25"/><path d="m2 12 3.75-3.75L8.5 11 11 8.5l3.25 3.25"/></svg></div>
+          <div class="card-body">
+            <p class="fs-xs fg-3">Kitchen</p>
+            <h2 class="card-title fs-lg fw-semibold"><a href="#">Hammered copper kettle</a></h2>
+            <div class="d-flex flex-wrap align-items-center gap-2 fs-xs fg-3">
+              <span class="rating-stars" style="--rating: 4.5" aria-hidden="true"></span>
+              4.5 out of 5 (128 reviews)
+            </div>
+            <p><span class="product-price fs-lg">&pound;68.00</span> <del class="fs-sm fg-3 ms-1"><span class="visually-hidden">was </span>&pound;85.00</del></p>
+            <button class="btn-solid theme-primary w-100 mt-auto" type="button">Add to basket<span class="visually-hidden">: Hammered copper kettle</span></button>
+          </div>
+        </article>
       </div>
-      <div class="card-body d-flex flex-column">
-        <p class="fs-xs fg-3 mb-1">Kitchen</p>
-        <h2 class="fs-lg fw-semibold mb-3">Hammered copper kettle</h2>
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <span class="stars" role="img" aria-label="Rated 4.5 out of 5"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg></span>
-          <span class="fs-xs fg-3">4.5 (128)</span>
-        </div>
-        <p class="mb-4">
-          <span class="product-price fs-lg">&pound;68.00</span>
-          <span class="product-was fs-sm ms-3">&pound;85.00</span>
-        </p>
-        <button class="btn-solid theme-primary w-100 mt-auto" type="button">Add to basket</button>
+      <div class="sm:col-6 lg:col-4">
+        <article class="card h-100">
+          <div class="card-media card-img-top"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.25" cy="6" r="1.25"/><path d="m2 12 3.75-3.75L8.5 11 11 8.5l3.25 3.25"/></svg></div>
+          <div class="card-body">
+            <p class="fs-xs fg-3">Textiles</p>
+            <h2 class="card-title fs-lg fw-semibold"><a href="#">Washed linen throw</a></h2>
+            <div class="d-flex flex-wrap align-items-center gap-2 fs-xs fg-3">
+              <span class="rating-stars" style="--rating: 4.8" aria-hidden="true"></span>
+              4.8 out of 5 (64 reviews)
+            </div>
+            <p><span class="product-price fs-lg">&pound;120.00</span></p>
+            <button class="btn-solid theme-primary w-100 mt-auto" type="button">Add to basket<span class="visually-hidden">: Washed linen throw</span></button>
+          </div>
+        </article>
       </div>
-    </div>
-  </div>
-  <div class="sm:col-6 lg:col-4">
-    <div class="card h-100">
-      <div class="card-media card-media-sq">Product</div>
-      <div class="card-body d-flex flex-column">
-        <p class="fs-xs fg-3 mb-1">Textiles</p>
-        <h2 class="fs-lg fw-semibold mb-3">Washed linen throw</h2>
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <span class="stars" role="img" aria-label="Rated 4.8 out of 5"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg></span>
-          <span class="fs-xs fg-3">4.8 (64)</span>
-        </div>
-        <p class="mb-4"><span class="product-price fs-lg">&pound;120.00</span></p>
-        <button class="btn-solid theme-primary w-100 mt-auto" type="button">Add to basket</button>
-      </div>
-    </div>
-  </div>
-  <div class="sm:col-6 lg:col-4">
-    <div class="card h-100">
-      <div class="position-relative">
-        <div class="card-media card-media-sq">Product</div>
-        <span class="badge theme-secondary position-absolute" style="top:.75rem;left:.75rem">Sold out</span>
-      </div>
-      <div class="card-body d-flex flex-column">
-        <p class="fs-xs fg-3 mb-1">Tableware</p>
-        <h2 class="fs-lg fw-semibold mb-3">Stoneware serving bowl</h2>
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <span class="stars" role="img" aria-label="Rated 4.2 out of 5"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m8 1.5 1.9 4 4.35.6-3.15 3.05.76 4.35L8 11.45 4.14 13.5l.76-4.35L1.75 6.1 6.1 5.5z"/></svg></span>
-          <span class="fs-xs fg-3">4.2 (39)</span>
-        </div>
-        <p class="mb-4"><span class="product-price fs-lg fg-3">&pound;42.00</span></p>
-        <button class="btn-outline theme-secondary w-100 mt-auto" type="button" disabled>Notify me</button>
+      <div class="sm:col-6 lg:col-4">
+        <article class="card h-100">
+          <span class="badge theme-secondary product-badge">Sold out</span>
+          <div class="card-media card-img-top"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.25" cy="6" r="1.25"/><path d="m2 12 3.75-3.75L8.5 11 11 8.5l3.25 3.25"/></svg></div>
+          <div class="card-body">
+            <p class="fs-xs fg-3">Tableware</p>
+            <h2 class="card-title fs-lg fw-semibold"><a href="#">Stoneware serving bowl</a></h2>
+            <div class="d-flex flex-wrap align-items-center gap-2 fs-xs fg-3">
+              <span class="rating-stars" style="--rating: 4.2" aria-hidden="true"></span>
+              4.2 out of 5 (39 reviews)
+            </div>
+            <p><span class="product-price fs-lg">&pound;42.00</span></p>
+            <button class="btn-outline theme-secondary w-100 mt-auto" type="button">Notify me<span class="visually-hidden"> when Stoneware serving bowl is back</span></button>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-</div>
+    <!-- /snippet:html -->
   </div>
 </main>
 

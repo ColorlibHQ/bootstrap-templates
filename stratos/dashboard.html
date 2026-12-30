@@ -230,7 +230,7 @@
             <thead>
               <tr>
                 <th scope="col">Release</th><th scope="col">Owner</th>
-                <th scope="col">Scope</th><th scope="col">Cycle time</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th>
+                <th scope="col">Scope</th><th scope="col">Cycle time</th><th scope="col">Status</th><th scope="col" class="position-relative"><span class="visually-hidden">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -393,9 +393,13 @@
         <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
       </button>
       <div class="menu">
+        <div class="combobox-search">
+          <input type="text" class="form-control form-control-sm combobox-search-input" placeholder="Type to search…" aria-label="Search repositories" autocomplete="off">
+        </div>
         <button class="menu-item" type="button" data-bs-value="core">stratos/core</button>
         <button class="menu-item" type="button" data-bs-value="web">stratos/web</button>
         <button class="menu-item" type="button" data-bs-value="api">stratos/api</button>
+        <div class="combobox-no-results d-none" role="status">No repository found</div>
       </div>
     </div>
     <div class="col-12">
@@ -427,7 +431,7 @@
       <small class="fg-3">just now</small>
       <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
     </div>
-    <div class="toast-body">Capacity request sent to your account manager.</div>
+    <div class="toast-body">This is a demo. No request was sent.</div>
   </div>
 </div>
 

@@ -4,20 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-step form — Bootstrap 6 Forms</title>
-<meta name="description" content="Long forms split across steps with Bootstrap 6&#8217;s new Stepper marking progress. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A three-step Bootstrap 6 form with the Stepper component, per-step validation, a multi-select Combobox and a Datepicker.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this blue it is 5.6:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(52% 0.15 262);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+/* A Bootstrap .card with a reading width and its own padding. */
+.form-card {
+  --bs-card-box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 22%);
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+/* The legend takes focus when a step opens, so its name is read out. It is not a control. */
+.form-card legend:focus {
+  outline: 0;
+}
+
+/* Field outlines that reach 3:1 in light and dark; Bootstrap's default grey is 1.6:1 on white. */
+.form-card form {
+  --bs-border-color: var(--bs-gray-500);
+  --bs-danger-border: var(--bs-red-500);
+  --bs-danger-focus-ring: color-mix(in oklab, var(--bs-red-500), white 20%);
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">Multi-step form</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Multi-step form</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">3 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../02-split/index.html" aria-label="Previous form">&#8249;</a>
     <a class="btn-icon btn-sm" href="../04-toolbar/index.html" aria-label="Next form">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,48 +55,156 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner">
-    <div class="form-shell">
-  <div class="contains-inline mb-6">
-    <ol class="stepper sm:stepper-horizontal">
-      <li class="stepper-item active">Details</li>
-      <li class="stepper-item active">Project</li>
-      <li class="stepper-item">Budget</li>
-    </ol>
-  </div>
-  <h1 class="fs-xl fw-semibold mb-5">About the project</h1>
-  <form class="vstack gap-5" data-demo-form data-bs-validate novalidate>
-    <div>
-      <label class="form-label">What do you need?</label>
-      <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-multiple="true" data-bs-name="need" data-bs-placeholder="Select one or more…">
-      <span class="combobox-value">Select one or more…</span>
-      <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
-    </button>
-    <div class="menu">
-      <button class="menu-item" type="button" data-bs-value="brand">Brand identity</button>
-      <button class="menu-item" type="button" data-bs-value="web">Website build</button>
-      <button class="menu-item" type="button" data-bs-value="app">Product design</button>
-      <button class="menu-item" type="button" data-bs-value="audit">Accessibility audit</button>
-    </div>
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="s3when">Ideal start</label>
-      <input type="text" class="form-control" id="s3when" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose a date&#8230;">
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="s3brief">Brief</label>
-      <textarea class="form-control" id="s3brief" rows="3" required></textarea>
-      <div class="invalid-feedback">Required.</div>
-    </div>
-    <div class="d-flex gap-3">
-      <button class="btn-text" type="button">Back</button>
-      <button class="btn-solid theme-primary ms-auto" type="submit" data-done-text="Saved &#10003;">Continue</button>
+  <div class="variant-inner" data-demo-form data-done-text="Sent ✓">
+<!-- snippet:html -->
+<div class="card form-card">
+  <ol class="stepper stepper-horizontal w-100 mb-6" aria-label="Progress">
+    <li class="stepper-item active" aria-current="step">Details</li>
+    <li class="stepper-item">Project</li>
+    <li class="stepper-item">Budget</li>
+  </ol>
+
+  <form action="#" method="post" data-step-form novalidate>
+    <fieldset>
+      <legend class="fs-xl fw-semibold mb-4" tabindex="-1">About you</legend>
+      <div class="vstack gap-4">
+        <div class="form-field">
+          <label class="form-label" for="brief-name">Full name</label>
+          <input type="text" class="form-control" id="brief-name" name="name" autocomplete="name" aria-describedby="brief-name-error" required>
+          <div class="invalid-feedback" id="brief-name-error">Enter your name.</div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="brief-email">Email</label>
+          <input type="email" class="form-control" id="brief-email" name="email" autocomplete="email" aria-describedby="brief-email-error" required>
+          <div class="invalid-feedback" id="brief-email-error">Enter an address like name@example.com.</div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="brief-company">Company <span class="fg-3 fw-normal">(optional)</span></label>
+          <input type="text" class="form-control" id="brief-company" name="company" autocomplete="organization">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset hidden>
+      <legend class="fs-xl fw-semibold mb-4" tabindex="-1">About the project</legend>
+      <div class="vstack gap-4">
+        <div class="form-field">
+          <label class="form-label" for="brief-need" id="brief-need-label">What do you need?</label>
+          <button class="form-control combobox-toggle" type="button" id="brief-need" aria-labelledby="brief-need-label brief-need-value" data-bs-toggle="combobox" data-bs-multiple="true" data-bs-name="need" data-bs-placeholder="Select one or more…">
+            <span class="combobox-value" id="brief-need-value">Select one or more…</span>
+            <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 6 4 4 4-4"/></svg>
+          </button>
+          <div class="menu min-w-100" aria-labelledby="brief-need-label">
+            <button class="menu-item" type="button" data-bs-value="brand">
+              Brand identity
+              <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+            </button>
+            <button class="menu-item" type="button" data-bs-value="web">
+              Website build
+              <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+            </button>
+            <button class="menu-item" type="button" data-bs-value="product">
+              Product design
+              <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+            </button>
+            <button class="menu-item" type="button" data-bs-value="audit">
+              Accessibility audit
+              <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="brief-start">Ideal start</label>
+          <input type="text" class="form-control" id="brief-start" name="start" role="combobox" aria-haspopup="dialog" aria-expanded="false" data-bs-toggle="datepicker" data-bs-date-min="today" autocomplete="off" placeholder="Choose a date…">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="brief-text">Brief</label>
+          <textarea class="form-control" id="brief-text" name="brief" rows="3" aria-describedby="brief-text-error" required></textarea>
+          <div class="invalid-feedback" id="brief-text-error">Tell us a little about the work.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset hidden>
+      <legend class="fs-xl fw-semibold mb-4" tabindex="-1">What is the budget?</legend>
+      <div class="vstack gap-3">
+        <div class="form-field">
+          <input type="radio" class="radio" id="budget-s" name="budget" value="under-10k" checked>
+          <label for="budget-s">Under £10k</label>
+        </div>
+        <div class="form-field">
+          <input type="radio" class="radio" id="budget-m" name="budget" value="10k-25k">
+          <label for="budget-m">£10k to £25k</label>
+        </div>
+        <div class="form-field">
+          <input type="radio" class="radio" id="budget-l" name="budget" value="over-25k">
+          <label for="budget-l">More than £25k</label>
+        </div>
+        <div class="form-field">
+          <input type="radio" class="radio" id="budget-u" name="budget" value="unsure">
+          <label for="budget-u">Not sure yet</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="d-flex gap-2 mt-5">
+      <button class="btn-text" type="button" data-step-back hidden>Back</button>
+      <button class="btn-solid theme-primary ms-auto" type="submit" data-step-next data-last-label="Send brief">Continue</button>
     </div>
   </form>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+// One fieldset at a time. "Continue" checks the open step, the last step submits the form.
+document.querySelectorAll('[data-step-form]').forEach((form) => {
+  const steps = [...form.querySelectorAll('fieldset')]
+  const markers = [...form.parentElement.querySelectorAll('.stepper-item')]
+  const back = form.querySelector('[data-step-back]')
+  const next = form.querySelector('[data-step-next]')
+  const nextLabel = next.textContent
+  let current = 0
+
+  const show = (index) => {
+    current = index
+    steps.forEach((step, i) => { step.hidden = i !== index })
+    markers.forEach((marker, i) => {
+      marker.classList.toggle('active', i <= index)
+      if (i === index) marker.setAttribute('aria-current', 'step')
+      else marker.removeAttribute('aria-current')
+    })
+    back.hidden = index === 0
+    next.textContent = index === steps.length - 1 ? next.dataset.lastLabel : nextLabel
+  }
+
+  const go = (index) => {
+    show(index)
+    steps[index].querySelector('legend').focus()
+  }
+
+  form.addEventListener('submit', (event) => {
+    const step = steps[current]
+    const invalid = step.querySelector(':invalid')
+    if (!invalid && current === steps.length - 1) return
+    event.preventDefault()
+    if (invalid) {
+      // Per step, not on the form: a submit marks every field, and the next step must not open in red.
+      step.dataset.bsValidate = ''
+      invalid.focus()
+    } else {
+      go(current + 1)
+    }
+  })
+
+  back.addEventListener('click', () => go(current - 1))
+  form.addEventListener('reset', () => {
+    steps.forEach((step) => { delete step.dataset.bsValidate })
+    show(0)
+  })
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

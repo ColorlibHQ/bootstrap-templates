@@ -71,7 +71,117 @@ def nav_links(current, in_drawer=False):
     return "\n        ".join(out)
 
 
-def shell(current, title, subtitle, body, *, actions=""):
+# Dialogs and row templates that sit after the page, filled in by main.js.
+ORDER_DIALOGS = r"""<dialog class="dialog dialog-scrollable" id="newOrder" aria-labelledby="newOrderLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="newOrderLabel">New order</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body vstack gap-4" id="newOrderForm" autocomplete="off" data-bs-validate novalidate>
+    <div class="form-field">
+      <label class="form-label" for="noCustomer">Customer</label>
+      <input type="text" class="form-control" id="noCustomer" name="customer" maxlength="60" pattern=".*\S.*" required>
+      <div class="invalid-feedback">Enter the customer.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="noTotal">Total in &pound;</label>
+      <input type="number" class="form-control" id="noTotal" name="total" min="0.01" max="9999999" step="0.01" inputmode="decimal" required>
+      <div class="invalid-feedback">Enter an amount from 0.01 to 9,999,999.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="noStatus">Status</label>
+      <select class="form-control form-control-caret" id="noStatus" name="status">
+        <option>Pending</option>
+        <option>Paid</option>
+        <option>Draft</option>
+      </select>
+    </div>
+    <p class="fg-3 fs-sm mb-0">Sample data: what you add is gone after a reload.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary" form="newOrderForm">Add order</button>
+  </div>
+</dialog>
+
+<!-- One row of the table. The script fills it in when an order is added. -->
+<template id="orderRow">
+  <tr><td><input type="checkbox" class="check" data-row-check></td>
+    <th scope="row" class="fw-normal" data-f="id"></th>
+    <td data-cell="Customer" class="text-break" data-f="customer"></td>
+    <td data-cell="Status"><span class="badge badge-subtle"></span></td>
+    <td data-cell="Date" class="fg-3" data-f="date"></td>
+    <td data-cell="Total" class="num" data-f="total"></td>
+  </tr>
+</template>
+
+<dialog class="dialog dialog-scrollable" id="refundDialog" aria-labelledby="refundLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="refundLabel" data-refund-title></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <div class="dialog-body">
+    <ul class="list-unstyled text-break mb-4" data-refund-list></ul>
+    <p class="fg-2 fs-sm mb-4" data-refund-rest hidden>Only paid orders can be refunded. The others you selected stay as they are.</p>
+    <p class="fg-3 fs-sm mb-0">Sample data: no money moves, and a reload brings the old status back.</p>
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="button" class="btn-solid theme-danger" data-refund-go></button>
+  </div>
+</dialog>
+
+"""
+
+EDIT_PROFILE = r"""<dialog class="dialog dialog-scrollable" id="editProfile" aria-labelledby="editProfileLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="editProfileLabel">Edit profile</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body vstack gap-4" id="editProfileForm" autocomplete="off" data-bs-validate novalidate>
+    <div class="form-field">
+      <label class="form-label" for="epName">Full name</label>
+      <input type="text" class="form-control" id="epName" name="name" value="Priya Nandakumar" maxlength="60" pattern=".*\S.*" required>
+      <div class="invalid-feedback">Enter a name.</div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="epEmail">Email</label>
+      <input type="email" class="form-control" id="epEmail" name="email" value="priya@example.com" maxlength="80" required>
+      <div class="invalid-feedback">Enter an email address, such as name@company.com.</div>
+    </div>
+    <p class="fg-3 fs-sm mb-0">Sample data: your changes are gone after a reload.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary" form="editProfileForm">Save profile</button>
+  </div>
+</dialog>
+
+"""
+
+CHANGE_PLAN = r"""<dialog class="dialog dialog-scrollable" id="changePlan" aria-labelledby="changePlanLabel">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="changePlanLabel">Change plan</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form class="dialog-body vstack gap-4" id="changePlanForm" autocomplete="off">
+    <div class="vstack gap-3" role="radiogroup" aria-labelledby="changePlanLabel">
+      <div class="form-field"><input type="radio" class="radio" name="plan" id="cpStarter" value="Starter" data-price="&pound;9"><label for="cpStarter">Starter, &pound;9 per month</label></div>
+      <div class="form-field"><input type="radio" class="radio" name="plan" id="cpTeam" value="Team" data-price="&pound;29" checked><label for="cpTeam">Team, &pound;29 per month</label></div>
+      <div class="form-field"><input type="radio" class="radio" name="plan" id="cpScale" value="Scale" data-price="&pound;79"><label for="cpScale">Scale, &pound;79 per month</label></div>
+    </div>
+    <p class="fg-3 fs-sm mb-0">The new price starts with the renewal on 1 August 2026. Sample data: the change is gone after a reload.</p>
+  </form>
+  <div class="dialog-footer">
+    <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary" form="changePlanForm" data-plan-go>Keep Team</button>
+  </div>
+</dialog>
+
+"""
+
+
+def shell(current, title, subtitle, body, *, actions="", extra="", subtitle_class=""):
     """Wraps page content in the sidebar + topbar chrome."""
     return f"""
 <a class="visually-hidden-focusable btn-solid theme-primary m-3" href="#main">Skip to main content</a>
@@ -97,14 +207,20 @@ def shell(current, title, subtitle, body, *, actions=""):
         <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.5 3v10"/></svg>
       </button>
 
-      <div class="form-control form-adorn search-field d-none md:d-flex">
+      <form class="form-control form-adorn search-field d-none md:d-flex" role="search" action="orders.html" data-site-search>
         <div class="form-adorn-icon">{ICON['search']}</div>
-        <input type="search" class="form-ghost" placeholder="Search orders, customers…" aria-label="Search">
-      </div>
+        <input type="search" class="form-ghost" name="q" placeholder="Search orders, customers…" aria-label="Search">
+      </form>
 
       <div class="d-flex align-items-center gap-3 ms-auto">
         {TOGGLE}
-        <button class="btn-icon" type="button" aria-label="Notifications">{ICON['bell']}</button>
+        <button class="btn-icon" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications">{ICON['bell']}</button>
+        <div class="menu notes">
+          <p class="menu-header">Notifications</p>
+          <a class="menu-item" href="orders.html?q=4827"><span><strong>Order #4827 is waiting for payment</strong><small>Pemberton Civils, &pound;19,875.00</small></span></a>
+          <a class="menu-item" href="orders.html?q=4822"><span><strong>Order #4822 was refunded</strong><small>Kestrel Logistics, &pound;1,240.50</small></span></a>
+          <a class="menu-item" href="analytics.html"><span><strong>Sessions are up 6.2%</strong><small>82,410 this month</small></span></a>
+        </div>
         <button class="btn-icon p-0" type="button" data-bs-toggle="menu" aria-expanded="false" aria-label="Account menu">
           <span class="avatar avatar-sm"><span class="avatar-initials">PN</span></span>
         </button>
@@ -121,7 +237,7 @@ def shell(current, title, subtitle, body, *, actions=""):
       <div class="d-flex flex-wrap align-items-end justify-content-between gap-4 mb-5">
         <div>
           <h1 class="page-title mb-1">{title}</h1>
-          <p class="fg-3 fs-sm mb-0">{subtitle}</p>
+          <p class="fg-3 fs-sm{subtitle_class} mb-0">{subtitle}</p>
         </div>
         <div class="d-flex flex-wrap gap-3">{actions}</div>
       </div>
@@ -130,7 +246,7 @@ def shell(current, title, subtitle, body, *, actions=""):
   </div>
 </div>
 
-<dialog class="drawer drawer-start" id="navDrawer" aria-labelledby="navDrawerLabel">
+{extra}<dialog class="drawer drawer-start" id="navDrawer" aria-labelledby="navDrawerLabel">
   <div class="drawer-header">
     <h2 class="drawer-title fs-lg" id="navDrawerLabel">{TITLE}</h2>
     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -150,7 +266,7 @@ def shell(current, title, subtitle, body, *, actions=""):
 """
 
 
-def area_chart(points, *, w=560, h=170, second=None):
+def area_chart(points, *, w=560, h=170, second=None, attrs=""):
     """Line + area chart as inline SVG. Values are 0-100."""
     step = w / (len(points) - 1)
     def path(vals):
@@ -166,7 +282,7 @@ def area_chart(points, *, w=560, h=170, second=None):
         f'<line class="grid-line" x1="0" y1="{round(h * f, 1)}" x2="{w}" y2="{round(h * f, 1)}"/>'
         for f in (0, 0.25, 0.5, 0.75, 1))
     second_path = f'<path class="series series-2" d="{path(second)}"/>' if second else ""
-    return f"""<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="Revenue over the last twelve weeks">
+    return f"""<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="Revenue over the last twelve weeks"{attrs}>
         <defs>
           <linearGradient id="helmArea" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="var(--bs-primary-base)" stop-opacity=".28"/>
@@ -247,15 +363,16 @@ def page_index():
             <div class="panel-head">
               <h2 class="fs-lg fw-semibold mb-0">Revenue</h2>
               <span class="fs-xs fg-3">Solid: this year &middot; dashed: last year</span>
-              <div class="ms-auto d-flex gap-1">
-                <button class="btn-outline theme-secondary btn-sm" type="button">Week</button>
-                <button class="btn-solid theme-primary btn-sm" type="button">Quarter</button>
-                <button class="btn-outline theme-secondary btn-sm" type="button">Year</button>
+              <div class="ms-auto d-flex gap-1" role="group" aria-label="Period of the revenue chart">
+                <button class="btn-outline theme-secondary btn-sm" type="button" data-period="week" aria-pressed="false">Week</button>
+                <button class="btn-solid theme-primary btn-sm" type="button" data-period="quarter" aria-pressed="true">Quarter</button>
+                <button class="btn-outline theme-secondary btn-sm" type="button" data-period="year" aria-pressed="false">Year</button>
               </div>
             </div>
             <div class="panel-body">
               {area_chart([28, 34, 30, 42, 39, 51, 47, 58, 54, 66, 71, 78],
-                          second=[24, 27, 26, 31, 30, 36, 34, 40, 38, 45, 47, 51])}
+                          second=[24, 27, 26, 31, 30, 36, 34, 40, 38, 45, 47, 51], attrs=" data-revenue-chart")}
+              <p class="fg-3 fs-sm mt-4 mb-0" data-revenue-note role="status">&pound;129,592 in the last twelve weeks, up 10.3% on the same weeks last year.</p>
             </div>
           </div>
         </div>
@@ -281,7 +398,7 @@ def page_index():
             </div>
             <div class="panel-body panel-body-flush">
               <div class="table-responsive">
-                <table class="table sm:table-stacked mb-0">
+                <table class="table sm:table-stacked mb-0" id="recentOrders">
                   <thead>
                     <tr>
                       <th scope="col">Order</th><th scope="col">Customer</th>
@@ -307,8 +424,15 @@ def page_index():
           </div>
         </div>
       </div>
-""", actions='<button class="btn-outline theme-secondary" type="button">Export</button>'
-              '<button class="btn-solid theme-primary" type="button">New order</button>')
+""", actions="""
+          <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">Export</button>
+          <div class="menu">
+            <button class="menu-item" type="button" data-export="figures">Key figures (CSV)</button>
+            <button class="menu-item" type="button" data-export="revenue">Revenue chart (CSV)</button>
+            <button class="menu-item" type="button" data-export="recent">Recent orders (CSV)</button>
+          </div>
+          <a class="btn-solid theme-primary" href="orders.html#newOrder">New order</a>
+        """)
 
 
 def page_analytics():
@@ -353,11 +477,11 @@ def page_analytics():
             <table class="table sm:table-stacked mb-0">
               <thead><tr><th scope="col">Page</th><th scope="col" class="num">Views</th><th scope="col" class="num">Avg. time</th><th scope="col" class="num">Bounce</th></tr></thead>
               <tbody class="table-group-divider">
-                <tr><th scope="row" class="fw-normal">/</th><td class="num">24,118</td><td class="num">2m 41s</td><td class="num">32.1%</td></tr>
-                <tr><th scope="row" class="fw-normal">/pricing</th><td class="num">11,904</td><td class="num">3m 18s</td><td class="num">28.7%</td></tr>
-                <tr><th scope="row" class="fw-normal">/docs/getting-started</th><td class="num">9,442</td><td class="num">5m 02s</td><td class="num">19.4%</td></tr>
-                <tr><th scope="row" class="fw-normal">/blog/shipping-on-fridays</th><td class="num">6,731</td><td class="num">4m 27s</td><td class="num">61.2%</td></tr>
-                <tr><th scope="row" class="fw-normal">/changelog</th><td class="num">4,015</td><td class="num">1m 54s</td><td class="num">44.8%</td></tr>
+                <tr><th scope="row" class="fw-normal">/</th><td class="num" data-cell="Views">24,118</td><td class="num" data-cell="Avg. time">2m 41s</td><td class="num" data-cell="Bounce">32.1%</td></tr>
+                <tr><th scope="row" class="fw-normal">/pricing</th><td class="num" data-cell="Views">11,904</td><td class="num" data-cell="Avg. time">3m 18s</td><td class="num" data-cell="Bounce">28.7%</td></tr>
+                <tr><th scope="row" class="fw-normal">/docs/getting-started</th><td class="num" data-cell="Views">9,442</td><td class="num" data-cell="Avg. time">5m 02s</td><td class="num" data-cell="Bounce">19.4%</td></tr>
+                <tr><th scope="row" class="fw-normal">/blog/shipping-on-fridays</th><td class="num" data-cell="Views">6,731</td><td class="num" data-cell="Avg. time">4m 27s</td><td class="num" data-cell="Bounce">61.2%</td></tr>
+                <tr><th scope="row" class="fw-normal">/changelog</th><td class="num" data-cell="Views">4,015</td><td class="num" data-cell="Avg. time">1m 54s</td><td class="num" data-cell="Bounce">44.8%</td></tr>
               </tbody>
             </table>
           </div>
@@ -367,24 +491,49 @@ def page_analytics():
 
 
 def page_orders():
-    return shell("orders.html", "Orders", "1,284 orders in the selected period.", f"""
+    return shell("orders.html", "Orders", "<span data-orders-total>1,284</span> orders in the selected period.", f"""
       <div class="panel" data-selectable>
         <div class="panel-head">
           <div class="form-control form-adorn" style="flex:1 1 14rem;max-width:20rem">
             <div class="form-adorn-icon">{ICON['search']}</div>
             <input type="search" class="form-ghost" data-filter-text placeholder="Search orders…" aria-label="Search orders">
           </div>
-          <span class="fs-sm fg-3" data-filter-count>8 of 8</span>
+          <span class="fs-sm fg-3" data-filter-count role="status">8 of 8</span>
+          <button class="btn-text btn-sm" type="button" data-filter-clear hidden>Clear search</button>
           <div class="ms-auto d-flex gap-3">
-            <button class="btn-outline theme-secondary btn-sm" type="button">Filters</button>
-            <button class="btn-outline theme-secondary btn-sm" type="button">Export</button>
+            <button class="btn-outline theme-secondary btn-sm" type="button" data-filters-toggle aria-expanded="false" aria-controls="orderFilters">Filters</button>
+            <button class="btn-outline theme-secondary btn-sm" type="button" data-export="orders">Export</button>
           </div>
         </div>
-        <div class="bulk-bar" data-bulk-bar hidden>
+        <form class="bulk-bar" id="orderFilters" aria-label="Filters" hidden>
+          <div class="d-flex flex-wrap gap-4 me-4 fs-sm" role="group" aria-label="Status">
+            <div class="form-field"><input type="checkbox" class="check" id="ofPaid" name="status" value="Paid"><label for="ofPaid">Paid</label></div>
+            <div class="form-field"><input type="checkbox" class="check" id="ofPending" name="status" value="Pending"><label for="ofPending">Pending</label></div>
+            <div class="form-field"><input type="checkbox" class="check" id="ofDraft" name="status" value="Draft"><label for="ofDraft">Draft</label></div>
+            <div class="form-field"><input type="checkbox" class="check" id="ofRefunded" name="status" value="Refunded"><label for="ofRefunded">Refunded</label></div>
+          </div>
+          <div class="d-flex align-items-center gap-3 fs-sm">
+            <label for="ofTotal">Total</label>
+            <select class="form-control form-control-caret" id="ofTotal" name="least">
+              <option value="0">Any</option>
+              <option value="1000">&pound;1,000 or more</option>
+              <option value="5000">&pound;5,000 or more</option>
+            </select>
+          </div>
+          <button class="btn-text btn-sm ms-auto" type="reset">Clear filters</button>
+        </form>
+        <div class="bulk-bar" data-bulk-bar tabindex="-1" hidden>
           <strong class="fs-sm" data-bulk-count>0 selected</strong>
           <div class="d-flex flex-wrap gap-3 ms-auto">
-            <button class="btn-outline theme-secondary btn-sm" type="button">Mark paid</button>
-            <button class="btn-solid theme-danger btn-sm" type="button">Refund</button>
+            <button class="btn-outline theme-secondary btn-sm" type="button" data-mark-paid>Mark paid</button>
+            <button class="btn-solid theme-danger btn-sm" type="button" data-refund>Refund</button>
+          </div>
+        </div>
+        <div class="bulk-bar" data-order-note tabindex="-1" hidden>
+          <span class="fs-sm" data-order-note-text role="status"></span>
+          <div class="d-flex align-items-center gap-3 ms-auto">
+            <button class="btn-outline theme-secondary btn-sm" type="button" data-order-undo>Undo</button>
+            <button class="btn-close" type="button" data-order-note-close aria-label="Close message"></button>
           </div>
         </div>
         <div class="panel-body panel-body-flush">
@@ -406,7 +555,8 @@ def page_orders():
           <p class="p-5 mb-0 fg-3 text-center" data-filter-empty hidden>No order matches that search.</p>
         </div>
       </div>
-""", actions='<button class="btn-solid theme-primary" type="button">New order</button>')
+""", actions='<button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#newOrder">New order</button>',
+   extra=ORDER_DIALOGS)
 
 
 def page_forms():
@@ -445,7 +595,7 @@ def page_forms():
                 <label class="form-label" for="fNotes">Notes</label>
                 <textarea class="form-control" id="fNotes" rows="3"></textarea>
               </div>
-              <div><button class="btn-solid theme-primary" type="submit" data-done-text="Saved &#10003;">Save customer</button></div>
+              <div><button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was saved">Save customer</button></div>
             </form>
           </div>
         </div>
@@ -480,11 +630,20 @@ def page_forms():
             <div class="panel-body vstack gap-4">
               <div class="form-field">
                 <label class="form-label" for="pw">New password</label>
-                <input type="password" class="form-control" id="pw" data-bs-strength>
+                <input type="password" class="form-control" id="pw" autocomplete="new-password">
+                <div class="strength" data-bs-strength>
+                  <div class="strength-segment"></div>
+                  <div class="strength-segment"></div>
+                  <div class="strength-segment"></div>
+                  <div class="strength-segment"></div>
+                </div>
+                <div class="strength-text" aria-live="polite"></div>
               </div>
               <div>
-                <label class="form-label d-block">Verification code</label>
-                <div data-bs-otp data-bs-length="6"></div>
+                <label class="form-label d-block" for="otp">Verification code</label>
+                <div class="otp" data-bs-otp>
+                  <input type="text" class="otp-input" id="otp" maxlength="6">
+                </div>
               </div>
               <div class="form-field">
                 <label class="form-label" for="rng">Monthly budget</label>
@@ -500,24 +659,24 @@ def page_forms():
 
 
 def page_profile():
-    return shell("profile.html", "Profile", "Priya Nandakumar &middot; Administrator", """
+    return shell("profile.html", "Profile", '<span data-profile="name">Priya Nandakumar</span> &middot; Administrator', """
       <div class="row g-4 xl:g-5">
         <div class="lg:col-4">
           <div class="panel"><div class="panel-body text-center">
             <span class="avatar avatar-lg mb-4"><span class="avatar-initials">PN</span></span>
-            <h2 class="fs-xl fw-semibold mb-1">Priya Nandakumar</h2>
+            <h2 class="fs-xl fw-semibold text-break mb-1" data-profile="name">Priya Nandakumar</h2>
             <p class="fg-3 fs-sm mb-4">Administrator &middot; joined March 2021</p>
             <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
               <span class="chip">Billing</span><span class="chip">Support</span><span class="chip">Deploys</span>
             </div>
-            <button class="btn-solid theme-primary w-100" type="button">Edit profile</button>
+            <button class="btn-solid theme-primary w-100" type="button" data-bs-toggle="dialog" data-bs-target="#editProfile">Edit profile</button>
           </div></div>
         </div>
         <div class="lg:col-8">
           <div class="panel mb-4 xl:mb-5">
             <div class="panel-head"><h2 class="fs-lg fw-semibold mb-0">Details</h2></div>
             <div class="panel-body">
-              <div class="d-flex justify-content-between py-3" style="border-bottom:1px solid var(--bs-border-color)"><span class="fg-3 fs-sm">Email</span><span class="fs-sm">priya@example.com</span></div>
+              <div class="d-flex justify-content-between gap-3 py-3" style="border-bottom:1px solid var(--bs-border-color)"><span class="fg-3 fs-sm">Email</span><span class="fs-sm text-break text-end min-w-0" data-profile="email">priya@example.com</span></div>
               <div class="d-flex justify-content-between py-3" style="border-bottom:1px solid var(--bs-border-color)"><span class="fg-3 fs-sm">Role</span><span class="fs-sm">Administrator</span></div>
               <div class="d-flex justify-content-between py-3" style="border-bottom:1px solid var(--bs-border-color)"><span class="fg-3 fs-sm">Two-factor</span><span class="fs-sm"><span class="badge badge-subtle theme-success">Enabled</span></span></div>
               <div class="d-flex justify-content-between py-3"><span class="fg-3 fs-sm">Last sign-in</span><span class="fs-sm">Today at 08:12 from Manchester</span></div>
@@ -534,7 +693,7 @@ def page_profile():
           </div>
         </div>
       </div>
-""")
+""", extra=EDIT_PROFILE, subtitle_class=" text-break")
 
 
 def page_settings():
@@ -551,7 +710,7 @@ def page_settings():
         <div class="panel-body">
           <div class="tab-content">
             <div class="tab-pane active" id="tabGeneral" role="tabpanel">
-              <form class="vstack gap-4" style="max-width:32rem" data-demo-form data-bs-validate novalidate>
+              <form class="vstack gap-4" style="max-width:32rem" data-demo-form="keep" data-bs-validate novalidate>
                 <div class="form-field">
                   <label class="form-label" for="wsName">Workspace name</label>
                   <input type="text" class="form-control" id="wsName" value="Northwind Trading">
@@ -564,50 +723,64 @@ def page_settings():
                   <div class="switch"><input type="checkbox" id="wsPublic" role="switch" switch checked></div>
                   <label for="wsPublic">Allow public order tracking</label>
                 </div>
-                <div><button class="btn-solid theme-primary" type="submit" data-done-text="Saved &#10003;">Save changes</button></div>
+                <div><button class="btn-solid theme-primary" type="submit" data-done-text="Demo: nothing was saved">Save changes</button></div>
               </form>
             </div>
             <div class="tab-pane" id="tabBilling" role="tabpanel">
-              <p class="fg-2 mb-4">You are on the <strong>Team</strong> plan at &pound;29 per month, renewing on 1 August 2026.</p>
-              <div class="d-flex flex-wrap gap-3"><button class="btn-outline theme-secondary" type="button">Change plan</button><button class="btn-text" type="button">Download invoices</button></div>
+              <p class="fg-2 mb-4" role="status">You are on the <strong data-plan-name>Team</strong> plan at <span data-plan-price>&pound;29</span> per month, renewing on 1 August 2026.</p>
+              <div class="d-flex flex-wrap gap-3"><button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#changePlan">Change plan</button><button class="btn-text" type="button" data-export="invoices">Download invoices</button></div>
+              <div class="table-responsive mt-5">
+                <table class="table sm:table-stacked mb-0" id="invoices">
+                  <thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Plan</th><th scope="col" class="num">Amount</th></tr></thead>
+                  <tbody class="table-group-divider">
+                    <tr><th scope="row" class="fw-normal">HLM-2026-07</th><td data-cell="Date"><time datetime="2026-07-01">1 July 2026</time></td><td data-cell="Plan">Team</td><td data-cell="Amount" class="num">&pound;29.00</td></tr>
+                    <tr><th scope="row" class="fw-normal">HLM-2026-06</th><td data-cell="Date"><time datetime="2026-06-01">1 June 2026</time></td><td data-cell="Plan">Team</td><td data-cell="Amount" class="num">&pound;29.00</td></tr>
+                    <tr><th scope="row" class="fw-normal">HLM-2026-05</th><td data-cell="Date"><time datetime="2026-05-01">1 May 2026</time></td><td data-cell="Plan">Team</td><td data-cell="Amount" class="num">&pound;29.00</td></tr>
+                    <tr><th scope="row" class="fw-normal">HLM-2026-04</th><td data-cell="Date"><time datetime="2026-04-01">1 April 2026</time></td><td data-cell="Plan">Team</td><td data-cell="Amount" class="num">&pound;29.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
             <div class="tab-pane" id="tabTeam" role="tabpanel">
               <div class="table-responsive">
                 <table class="table sm:table-stacked mb-0">
                   <thead><tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Last active</th></tr></thead>
                   <tbody class="table-group-divider">
-                    <tr><th scope="row" class="fw-normal">Priya Nandakumar</th><td>Administrator</td><td class="fg-3">Today</td></tr>
-                    <tr><th scope="row" class="fw-normal">Marcus Levy</th><td>Editor</td><td class="fg-3">Yesterday</td></tr>
-                    <tr><th scope="row" class="fw-normal">Dana Reyes</th><td>Viewer</td><td class="fg-3">3 days ago</td></tr>
+                    <tr><th scope="row" class="fw-normal">Priya Nandakumar</th><td data-cell="Role">Administrator</td><td data-cell="Last active" class="fg-3">Today</td></tr>
+                    <tr><th scope="row" class="fw-normal">Marcus Levy</th><td data-cell="Role">Editor</td><td data-cell="Last active" class="fg-3">Yesterday</td></tr>
+                    <tr><th scope="row" class="fw-normal">Dana Reyes</th><td data-cell="Role">Viewer</td><td data-cell="Last active" class="fg-3">3 days ago</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
             <div class="tab-pane" id="tabDanger" role="tabpanel">
               <div class="alert theme-danger" role="alert">
-                <h3 class="alert-heading fs-lg">Delete this workspace</h3>
-                <p class="mb-4">This removes all 1,284 orders and cannot be undone.</p>
-                <button class="btn-solid theme-danger" type="button" data-bs-toggle="dialog" data-bs-target="#delDialog">Delete workspace</button>
+                <div>
+                  <h3 class="alert-heading fs-lg">Delete this workspace</h3>
+                  <p class="mb-4">This removes all 1,284 orders and cannot be undone.</p>
+                  <button class="btn-solid theme-danger" type="button" data-bs-toggle="dialog" data-bs-target="#delDialog">Delete workspace</button>
+                  <p class="fs-sm mt-4 mb-0" role="status" data-deleted hidden>Sample workspace: nothing was deleted.</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <dialog class="dialog dialog-sm" id="delDialog" aria-labelledby="delLabel" data-bs-static="true">
+      <dialog class="dialog dialog-sm" id="delDialog" aria-labelledby="delLabel" data-bs-backdrop="static">
         <div class="dialog-header">
           <h2 class="dialog-title fs-lg" id="delLabel">Delete this workspace?</h2>
           <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
         <div class="dialog-body">
-          <p class="fg-2 mb-0">Type the workspace name to confirm. All 1,284 orders will be removed permanently.</p>
+          <p class="fg-2 mb-0">All 1,284 orders will be removed permanently. This cannot be undone.</p>
         </div>
         <div class="dialog-footer">
           <button type="button" class="btn-text" data-bs-dismiss="dialog">Keep it</button>
-          <button type="button" class="btn-solid theme-danger" data-bs-dismiss="dialog">Delete permanently</button>
+          <button type="button" class="btn-solid theme-danger" data-bs-dismiss="dialog" data-delete>Delete permanently</button>
         </div>
       </dialog>
-""")
+""", extra=CHANGE_PLAN)
 
 
 def page_login():
@@ -638,7 +811,7 @@ def page_login():
         </div>
         <a class="fs-sm" href="#">Forgot password?</a>
       </div>
-      <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Signed in &#10003;">Sign in</button>
+      <button class="btn-solid theme-primary w-100" type="submit" data-done-text="Demo: no real sign-in">Sign in</button>
     </form></div>
     <p class="text-center fs-sm fg-3 mt-5 mb-0">Not registered? <a href="#">Create an account</a></p>
     <p class="text-center fs-sm mt-4 mb-0"><a href="index.html">&#8592; Back to the dashboard</a></p>

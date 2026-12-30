@@ -1,20 +1,9 @@
 /*!
  * Bootstrap 6 Forms — component pack
+ * Page chrome only: colour mode, the demo submit, the year in the footer.
+ * Each example's own behaviour is in its page, in <script data-snippet>.
  */
 
 import { initBase, onReady } from './base.js'
 
-const initRanges = () => {
-  document.querySelectorAll("[data-range-out]").forEach((r) => {
-    const out = document.getElementById(r.dataset.rangeOut)
-    if (!out) return
-    const sync = () => { out.textContent = (r.dataset.rangePrefix || "") + r.value + (r.dataset.rangeSuffix || "") }
-    r.addEventListener("input", sync)
-    sync()
-  })
-}
-
-onReady(() => {
-  initBase()
-  initRanges()
-})
+onReady(initBase)

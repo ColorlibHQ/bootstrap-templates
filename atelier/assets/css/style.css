@@ -13,6 +13,14 @@
   :root { --kit-section-y: 7rem; }
 }
 
+/* The closed menu drawer waits beside the page, inside the sticky header. Without
+   this a phone could scroll sideways into empty space. "clip" keeps sticky working. */
+html,
+body,
+.site-header {
+  overflow-x: clip;
+}
+
 /* --------------------------------------------------------------- Intro */
 
 .intro-name {
@@ -43,6 +51,36 @@
   border-radius: var(--bs-radius-pill);
   background: var(--bs-success-base);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--bs-success-base), transparent 78%);
+}
+
+/* --------------------------------------------------------------- Clients */
+
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem 3rem;
+}
+
+.logo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--bs-fg-3);
+}
+
+.logo-mark {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.logo-name {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------- Work */
@@ -175,4 +213,9 @@
 @media (prefers-reduced-motion: reduce) {
   .work-media .ph { transition: none; }
   .work-item:hover .work-media .ph { transform: none; }
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
 }

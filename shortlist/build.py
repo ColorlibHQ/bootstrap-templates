@@ -283,6 +283,12 @@ def page_index():
             </div>
           </div>
 
+      <!-- Filled from this browser: jobs kept with "Save for later" on a job page -->
+      <div class="saved-jobs" id="savedJobs" hidden>
+        <p class="rail-label" tabindex="-1">Saved jobs</p>
+        <ul class="list-unstyled mb-0"></ul>
+      </div>
+
 {rows}
 
           <div class="d-flex justify-content-center mt-5">
@@ -394,7 +400,7 @@ def page_index():
                   </div>
                 </div>
                 <div class="col-12">
-                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Listing drafted ✓">Continue</button>
+                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Continue</button>
                   <p class="fs-xs fg-3 mt-4 mb-0">You will preview the listing before paying.</p>
                 </div>
               </div>
@@ -481,7 +487,8 @@ def page_job():
             <p class="fg-3 fs-sm mb-5">Plus 8% pension and a &pound;1,500 annual learning budget.</p>
 
             <button class="btn-solid theme-primary w-100 mb-3" type="button" data-bs-toggle="dialog" data-bs-target="#applyDialog">Apply now</button>
-            <button class="btn-outline theme-secondary w-100 mb-5" type="button">Save for later</button>
+            <button class="btn-outline theme-secondary w-100 mb-5" type="button" id="saveJob">Save for later</button>
+            <p class="fg-3 fs-sm mb-5" id="saveNote" role="status" hidden></p>
 
             <div class="spec-row"><span class="fg-3 fs-sm">Location</span><span class="fs-sm">Leeds</span></div>
             <div class="spec-row"><span class="fg-3 fs-sm">Pattern</span><span class="fs-sm">Hybrid, 2 days in</span></div>
@@ -523,7 +530,7 @@ def page_job():
   </form>
   <div class="dialog-footer">
     <button type="button" class="btn-text" data-bs-dismiss="dialog">Cancel</button>
-    <button type="submit" form="applyForm" class="btn-solid theme-primary" data-done-text="Applied ✓">Send application</button>
+    <button type="submit" form="applyForm" class="btn-solid theme-primary" data-done-text="Demo: nothing was sent">Send application</button>
   </div>
 </dialog>
 """ + FOOTER

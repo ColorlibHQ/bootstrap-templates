@@ -76,6 +76,16 @@
   margin: 0;
 }
 
+/* The header is taller here than in the other templates: a menu link must stop
+   below it, with the section title in sight. */
+[id] { scroll-margin-top: 8.5rem; }
+
+/* The search drawer grows with its results. */
+#searchDrawer {
+  height: auto;
+  max-height: calc(100dvh - 2rem);
+}
+
 /* --------------------------------------------------------------- Cards */
 
 .story-media { border-radius: var(--bs-radius-4); overflow: hidden; margin-bottom: 0.875rem; }
@@ -117,7 +127,15 @@ figure.inset { margin-block: 2rem; }
 figure.inset img { width: 100%; border-radius: var(--bs-radius-5); display: block; }
 figure.inset figcaption { font-size: 0.8125rem; color: var(--bs-fg-3); margin-top: 0.625rem; }
 
-.toc { position: sticky; top: 5.5rem; }
+/* The header is 173px high: the list and the headings it leads to stop just below it.
+   data-bs-top-margin on <body> is a little more than this, so the heading that was
+   clicked is also the one that is marked. */
+.toc { position: sticky; top: 11.875rem; }
+.article-body [id] { scroll-margin-top: 11.875rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.toc) { scroll-behavior: smooth; }
+}
+.toc .nav { flex-direction: column; } /* one entry on each line */
 .toc a {
   display: block; padding: 0.3125rem 0 0.3125rem 0.75rem;
   border-left: 2px solid var(--bs-border-color);
@@ -129,4 +147,16 @@ figure.inset figcaption { font-size: 0.8125rem; color: var(--bs-fg-3); margin-to
 @media (prefers-reduced-motion: reduce) {
   .story-media img { transition: none; }
   .story:hover .story-media img { transform: none; }
+}
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
 }

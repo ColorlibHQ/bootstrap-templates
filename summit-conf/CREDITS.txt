@@ -1,15 +1,10 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/hero.jpg
+  https://images.unsplash.com/photo-1773828755374-0ee802d9f44b
 
-hero.jpg
-  Safety Fest Y-12 2018, Oak Ridge (U.S. Department of Energy)
-  CC0 1.0
-  https://www.rawpixel.com/image/8738211/safety-fest-y-12-2018-oak-ridge

@@ -1,23 +1,70 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/hero-library.jpg
+  https://images.unsplash.com/photo-1583990994634-8f6db946236a
 
-hero-science.jpg
-  Mary Lee Woods in 2013
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=65920339
+img/hero-science.jpg
+  https://images.unsplash.com/photo-1605781645799-c9c7d820b4ac
 
-hero-library.jpg
-  (already present — see previous CREDITS.txt entry)
+img/hero-sports.jpg
+  https://images.unsplash.com/photo-1632569618178-5adf4da79376
 
-hero-sports.jpg
-  File:Brighton and Hove High School Sports Centre (Northern Block), Montpelier Road, Brighton (March 2014).JPG
-  CC0 1.0
-  https://commons.wikimedia.org/w/index.php?curid=92502885
+img/life-art.jpg
+  https://images.unsplash.com/photo-1422246358533-95dcd3d48961
+
+img/life-athletics.jpg
+  https://images.unsplash.com/photo-1461896836934-ffe607ba8211
+
+img/life-drama.jpg
+  https://images.unsplash.com/photo-1544941508-79f99ede2cbe
+
+img/life-expedition.jpg
+  https://images.unsplash.com/photo-1422004694183-cd2f8c55d4d9
+
+img/life-forest.jpg
+  https://images.unsplash.com/photo-1516057406-5fc186f6cafb
+
+img/life-garden.jpg
+  https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e
+
+img/life-music.jpg
+  https://images.unsplash.com/photo-1573006939324-641d31296356
+
+img/life-netball.jpg
+  https://images.unsplash.com/photo-1583430596455-1b760f0cc679
+
+img/life-rowing.jpg
+  https://images.unsplash.com/photo-1435214581984-cc580b4758e2
+
+img/news-bursary.jpg
+  https://images.unsplash.com/photo-1780694285650-9affbb9f1591
+
+img/news-results.jpg
+  https://images.unsplash.com/photo-1511632765486-a01980e01a18
+
+img/news-theatre.jpg
+  https://images.unsplash.com/photo-1489599849927-2ee91cede3ba
+
+img/programme-prep.jpg
+  https://images.unsplash.com/photo-1571753198155-24abf6a206e7
+
+img/programme-senior.jpg
+  https://images.unsplash.com/photo-1581092160562-40aa08e78837
+
+img/sixth-form-centre.jpg
+  https://images.unsplash.com/photo-1524758631624-e2822e304c36
+
+img/stage-prep.jpg
+  https://images.unsplash.com/photo-1588415869709-938951761d02
+
+img/stage-senior.jpg
+  https://images.unsplash.com/photo-1497633762265-9d179a990aa6
+
+img/stage-sixth.jpg
+  https://images.unsplash.com/photo-1516321497487-e288fb19713f
+

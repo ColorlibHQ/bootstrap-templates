@@ -67,8 +67,12 @@
 .programme-facts span { display: inline-flex; align-items: center; gap: 0.3125rem; }
 .programme-facts svg { width: 0.875rem; height: 0.875rem; }
 
+.programme-link { font-size: 0.875rem; font-weight: 600; align-self: flex-start; }
+
 /* Staff */
 .staff-photo { border-radius: var(--bs-radius-6); overflow: hidden; margin-bottom: 0.875rem; }
+/* Initials until you add a photo: put an <img> in place of the letters. */
+.staff-photo .ph { color: var(--bs-primary-fg); font-size: 3.5rem; }
 
 /* Key dates */
 .date-item {
@@ -93,6 +97,9 @@
 .date-badge b { display: block; font-size: 1.125rem; line-height: 1; }
 .date-badge span { display: block; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
+/* The first wrong field of a form stops below the fixed header. */
+[data-demo-form] :is(.form-control, .form-ghost, .check) { scroll-margin-top: 7rem; }
+
 /* Facts band */
 .facts { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
 @media (width >= 768px) { .facts { grid-template-columns: repeat(4, minmax(0,1fr)); } }
@@ -102,3 +109,15 @@
 .programme.is-dimmed { opacity: 0.4; }
 .programme.is-picked { box-shadow: 0 0 0 2px var(--bs-primary-base); }
 @media (prefers-reduced-motion: reduce) { .programme.lift { transition: none; } }
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}

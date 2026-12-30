@@ -1,6 +1,6 @@
 /*!
  * Bootstrap 6 template kit — shared base
- * For Bootstrap 6.0.0-alpha1 (pinned 59cee6c)
+ * For Bootstrap 6.0.0-alpha.2
  *
  * IMPORTANT: this file is deliberately NOT inside @layer. Bootstrap 6 wraps all
  * of its own CSS in cascade layers, so unlayered author CSS wins regardless of
@@ -8,19 +8,6 @@
  * on elements that also carry Bootstrap utilities — the shorthand silently beats
  * `.mb-6` and friends. Use longhands.
  */
-
-/* ---------------------------------------------------------------
-   Closed <dialog> fix — REQUIRED
-
-   alpha1 ships `.dialog { display: flex }` with no `:not([open])` guard, so a
-   closed dialog beats the UA's `dialog:not([open]) { display: none }` and keeps
-   ~500px of layout space at the bottom of the page. Scope to `.dialog` only:
-   `.drawer` must stay in flow so navbar-expand can inline it on desktop.
-   --------------------------------------------------------------- */
-
-dialog.dialog:not([open]) {
-  display: none;
-}
 
 /* ---------------------------------------------------------------
    Brand retheming
@@ -59,7 +46,8 @@ dialog.dialog:not([open]) {
   --bs-primary-border: light-dark(
     color-mix(in oklab, var(--brand), white 56%),
     color-mix(in oklab, var(--brand), black 28%));
-  --bs-primary-focus-ring: color-mix(in oklab, var(--brand), transparent 70%);
+  /* 3:1 or better against the page in light and dark */
+  --bs-primary-focus-ring: color-mix(in oklab, var(--brand), white 25%);
 }
 
 /* ---------------------------------------------------------------

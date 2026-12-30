@@ -4,20 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tag and interest picker — Bootstrap 6 Forms</title>
-<meta name="description" content="Chip input for tokens the visitor types themselves, plus chips as removable applied filters. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A Bootstrap 6 tag and interest picker: Comboboxes that turn suggestions and typed text into removable chips.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this blue it is 5.6:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(52% 0.15 262);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+/* A Bootstrap .card with a reading width and its own padding. */
+.form-card {
+  --bs-card-box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 22%);
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.form-card h2 {
+  letter-spacing: -0.02em;
+}
+
+/* Field outlines that reach 3:1 in light and dark; Bootstrap's default grey is 1.6:1 on white. */
+.form-card form {
+  --bs-border-color: var(--bs-gray-500);
+  --bs-danger-border: var(--bs-red-500);
+  --bs-danger-focus-ring: color-mix(in oklab, var(--bs-red-500), white 20%);
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">Tag and interest picker</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Tag and interest picker</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">8 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../07-otp/index.html" aria-label="Previous form">&#8249;</a>
     <a class="btn-icon btn-sm" href="../09-range/index.html" aria-label="Next form">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,39 +54,96 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner">
-    <div class="form-shell">
-  <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Tell us what you&#8217;re into</h1>
-  <p class="fg-2 mb-6">Type and press Enter to add. Backspace removes the last one.</p>
-  <form class="vstack gap-5" data-demo-form data-bs-validate novalidate>
-    <div>
-      <label class="form-label" for="s8topics">Topics</label>
-      <div class="chip-input" data-bs-chips>
-        <span class="chip">engineering</span>
-        <span class="chip">design systems</span>
-        <input type="text" class="form-ghost" id="s8topics" placeholder="Add a topic…">
-      </div>
-    </div>
-    <div>
-      <label class="form-label" for="s8skills">Skills</label>
-      <div class="chip-input" data-bs-chips>
-        <span class="chip">typescript</span>
-        <input type="text" class="form-ghost" id="s8skills" placeholder="Add a skill…">
-      </div>
-    </div>
+  <div class="variant-inner" data-demo-form data-done-text="Saved ✓">
+<!-- snippet:html -->
+<div class="card form-card">
+  <h2 class="fs-2xl fw-bold mb-1">Tell us what you’re into</h2>
+  <p class="fg-2 mb-5" id="chips-hint">Pick a suggestion, or type your own and press Enter. Backspace steps back through the chips and removes them.</p>
+
+  <form class="vstack gap-4" action="#" method="post" data-bs-validate novalidate>
     <div class="form-field">
-      <label class="form-label" for="s8email">Where should we send it?</label>
-      <div class="form-control form-adorn">
-        <div class="form-adorn-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 4.5L14 4"/></svg></div>
-        <input type="email" class="form-ghost" id="s8email" required>
+      <label class="form-label" for="interest-topics" id="interest-topics-label">Topics</label>
+      <div class="combobox-control" data-bs-toggle="combobox" data-bs-multiple="true" data-bs-allow-custom="true" data-bs-separator="," data-bs-name="topics">
+        <input type="text" class="form-ghost" id="interest-topics" placeholder="Add a topic…" autocomplete="off" aria-describedby="chips-hint">
+      </div>
+      <div class="menu min-w-100" aria-labelledby="interest-topics-label">
+        <button class="menu-item selected" type="button" data-bs-value="engineering">
+          engineering
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item selected" type="button" data-bs-value="design systems">
+          design systems
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="accessibility">
+          accessibility
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="performance">
+          performance
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="typography">
+          typography
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
       </div>
     </div>
-    <div><button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Saved &#10003;">Save preferences</button></div>
+
+    <div class="form-field">
+      <label class="form-label" for="interest-skills" id="interest-skills-label">Skills</label>
+      <div class="combobox-control" data-bs-toggle="combobox" data-bs-multiple="true" data-bs-allow-custom="true" data-bs-separator="," data-bs-name="skills">
+        <input type="text" class="form-ghost" id="interest-skills" placeholder="Add a skill…" autocomplete="off" aria-describedby="chips-hint">
+      </div>
+      <div class="menu min-w-100" aria-labelledby="interest-skills-label">
+        <button class="menu-item selected" type="button" data-bs-value="typescript">
+          typescript
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="css">
+          css
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="python">
+          python
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+        <button class="menu-item" type="button" data-bs-value="figma">
+          figma
+          <svg class="menu-item-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="interest-email">Where should we send it?</label>
+      <div class="form-control form-adorn">
+        <div class="form-adorn-icon">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 4.5L14 4"/></svg>
+        </div>
+        <input type="email" class="form-ghost" id="interest-email" name="email" autocomplete="email" aria-describedby="interest-email-error" required>
+      </div>
+      <div class="invalid-feedback" id="interest-email-error">Enter an address like name@example.com.</div>
+    </div>
+
+    <div><button class="btn-solid theme-primary btn-lg" type="submit">Save preferences</button></div>
   </form>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+// Bootstrap 6 shows .invalid-feedback through :user-invalid, so there are no classes to toggle.
+// All that is left is to stop an incomplete form and take the visitor to the first problem.
+document.querySelectorAll('form[data-bs-validate]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    if (form.checkValidity()) return
+    event.preventDefault()
+    form.querySelector('input:invalid, select:invalid, textarea:invalid').focus()
+  })
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

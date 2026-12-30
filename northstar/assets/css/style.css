@@ -71,7 +71,9 @@
 
 .brand-mark { color: var(--bs-primary-base); display: inline-flex; }
 
-.top-nav { display: flex; gap: 0.15rem; margin-left: 0.75rem; }
+/* No display here: this file is unlayered and would beat Bootstrap's .d-none, which
+   hides the links below the lg breakpoint where the drawer takes over. */
+.top-nav { gap: 0.15rem; margin-left: 0.75rem; }
 
 .top-link,
 .drawer-link {
@@ -94,6 +96,13 @@
 }
 
 .drawer-link { display: block; margin-bottom: 0.2rem; }
+
+/* The menu button sits outside a .navbar here, and Bootstrap sets the size and the
+   picture of .navbar-toggler-icon only on .navbar. Without them the button is empty. */
+.navbar-toggler-icon {
+  --bs-navbar-toggler-icon-size: 1.25rem;
+  --bs-navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath stroke='black' stroke-linecap='round' stroke-width='1' d='M1 3.5h14M1 8h14M1 12.5h14'/%3e%3c/svg%3e");
+}
 
 .search-field { max-width: 15rem; }
 
@@ -371,6 +380,23 @@
   transform: rotate(-45deg);
 }
 
+/* Notifications, and the line that says what a search found */
+.notes { width: 18rem; max-width: calc(100vw - 7.5rem); }
+.notes .menu-item { white-space: normal; }
+.notes strong,
+.notes small { display: block; }
+.notes small { color: var(--bs-fg-3, inherit); }
+
+.find-note:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--ns-rule);
+  font-size: 0.88rem;
+}
+
 .switch-row {
   display: flex;
   align-items: center;
@@ -382,3 +408,19 @@
 
 .switch-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .switch-row:first-child { padding-top: 0; }
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}
+
+/* Wide tables scroll sideways only. Half a pixel of height too much made them
+   catch the finger, and the page did not move when a swipe began on a table. */
+.table-responsive { overflow-y: hidden; }

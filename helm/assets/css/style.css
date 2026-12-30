@@ -131,6 +131,13 @@
   border-bottom: 1px solid var(--bs-border-color);
 }
 
+/* The menu button sits outside a .navbar here, and Bootstrap sets the size and the
+   picture of .navbar-toggler-icon only on .navbar. Without them the button is empty. */
+.navbar-toggler-icon {
+  --bs-navbar-toggler-icon-size: 1.25rem;
+  --bs-navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath stroke='black' stroke-linecap='round' stroke-width='1' d='M1 3.5h14M1 8h14M1 12.5h14'/%3e%3c/svg%3e");
+}
+
 .search-field {
   max-width: 22rem;
   flex: 1 1 10rem;
@@ -150,6 +157,10 @@
   background: var(--bs-bg-body);
   height: 100%;
 }
+
+/* Two panels in one column share it, so each takes the height of its content. */
+.panel:has(+ .panel),
+.panel + .panel { height: auto; }
 
 .panel-head {
   display: flex;
@@ -221,6 +232,12 @@
    Misc
    --------------------------------------------------------------- */
 
+.notes { width: 18rem; }
+.notes .menu-item { white-space: normal; }
+.notes strong,
+.notes small { display: block; }
+.notes small { color: var(--bs-fg-3); }
+
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 
 .activity { display: flex; gap: 0.85rem; padding: 0.85rem 0; border-bottom: 1px solid var(--bs-border-color); }
@@ -241,3 +258,15 @@
   background: color-mix(in oklab, var(--brand), transparent 90%);
   border-bottom: 1px solid var(--bs-border-color);
 }
+
+/* Room for the value bubble above a range slider, so it does not cover the label */
+.form-label:has(+ .form-range[data-bs-bubble]) { margin-block-end: 2.25rem; }
+
+/* Small phones: the six code boxes shrink instead of widening the page */
+.otp { width: 0; min-width: 100%; }
+.otp-slots { width: 100%; }
+.otp-slot { flex: 0 1 2.75rem; min-width: 0; }
+
+/* Wide tables scroll sideways only. Half a pixel of height too much made them
+   catch the finger, and the page did not move when a swipe began on a table. */
+.table-responsive { overflow-y: hidden; }

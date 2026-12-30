@@ -3,21 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avatars, badges &amp; progress — Bootstrap 6 Tables</title>
-<meta name="description" content="What a dashboard table actually holds &#8212; avatar and secondary line in one cell, status badges, and an inline progress bar. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<title>Avatars, badges and progress — Bootstrap 6 Tables</title>
+<meta name="description" content="A Bootstrap 6 dashboard table with avatars, status badges and progress bars inside the cells. HTML and CSS only.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this teal it is 5.5:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(50% 0.11 205);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-fg: light-dark(var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), white 40%));
+  --bs-primary-fg-emphasis: light-dark(color-mix(in oklab, var(--bs-primary-base), black 35%), color-mix(in oklab, var(--bs-primary-base), white 60%));
+  --bs-primary-bg-subtle: light-dark(color-mix(in oklab, var(--bs-primary-base), white 88%), color-mix(in oklab, var(--bs-primary-base), black 60%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+.table-card .table {
+  --bs-table-cell-padding-x: 1rem;
+  --bs-table-cell-padding-y: 0.625rem;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+/* One line per row; on a narrow screen the table scrolls instead of wrapping */
+.table :is(th, td) {
+  white-space: nowrap;
+}
+
+.table .avatar-subtle {
+  color: var(--bs-theme-fg-emphasis);
+}
+
+.table .progress {
+  --bs-progress-height: 0.5rem;
+  min-width: 7rem;
+}
+
+.progress-value {
+  width: 2.75rem;
+  color: var(--bs-fg-2);
+  font-size: var(--bs-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Digits of equal width, so the amounts line up */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Bootstrap's text colour on a subtle green or yellow badge is about 3.6:1. This one is 6:1 or more. */
+.table .badge-subtle {
+  color: var(--bs-theme-fg-emphasis);
+}
+
+/* Collapsed borders add a stray pixel of height, which is enough to make this scroll up and down */
+.table-responsive {
+  overflow-y: hidden;
+}
+
+/* The table scrolls sideways on a phone and can be focused, so arrow keys work too */
+.table-responsive:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: -3px;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Avatars, badges &amp; progress</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Avatars, badges &amp; progress</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">8 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../07-select/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../09-sticky/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,86 +91,129 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner is-wide">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Rich cells</h1>
-<p class="fg-2 mb-5">A cell can hold a small layout. It should still be one idea per column.</p>
-<div class="table-shell">
-  <div class="table-responsive">
+  <div class="variant-inner">
+<h2 class="fs-2xl fw-bold mb-1">Deals</h2>
+<p class="fg-2 mb-5">A cell can hold a small layout, as long as each column still says one thing.</p>
+<!-- snippet:html -->
+<div class="table-card">
+  <div class="table-responsive" tabindex="0" role="region" aria-labelledby="deals-caption">
     <table class="table table-hover align-middle">
+      <caption class="visually-hidden" id="deals-caption">Open and closed deals</caption>
       <thead>
         <tr>
           <th scope="col">Client</th>
-          <th scope="col">Owner</th>
           <th scope="col">Stage</th>
-          <th scope="col" style="min-width:9rem">Completion</th>
+          <th scope="col">Owner</th>
+          <th scope="col">Steps done</th>
           <th scope="col" class="num">Value</th>
         </tr>
       </thead>
-      <tbody class="table-group-divider">
+      <tbody>
         <tr>
-          <th scope="row" class="fw-normal">
-            <span class="d-block fw-semibold">Northwind Trading</span>
-            <span class="fs-xs fg-3">Renewal &middot; 14 seats</span>
+          <th scope="row">
+            Northwind Trading
+            <span class="d-block fg-2 fs-xs fw-normal">Renewal, 14 seats</span>
           </th>
-          <td><span class="d-inline-flex align-items-center gap-3"><span class="avatar avatar-sm"><span class="avatar-initials">PN</span></span> Priya N.</span></td>
           <td><span class="badge badge-subtle theme-success">Won</span></td>
           <td>
-            <div class="progress" role="progressbar" aria-label="Completion" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-              <div class="progress-bar theme-success" style="width:100%"></div>
-            </div>
-            <span class="fs-xs fg-3">100%</span>
+            <span class="d-inline-flex align-items-center gap-2">
+              <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">PN</span>
+              Priya Nair
+            </span>
           </td>
-          <td class="num">&pound;4,820.00</td>
+          <td>
+            <span class="d-flex align-items-center gap-2">
+              <span class="progress flex-fill" role="progressbar" aria-label="Northwind Trading" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar" style="width: 100%"></span></span>
+              <span class="progress-value" aria-hidden="true">100%</span>
+            </span>
+          </td>
+          <td class="num">£4,820.00</td>
         </tr>
         <tr>
-          <th scope="row" class="fw-normal">
-            <span class="d-block fw-semibold">Pemberton Civils</span>
-            <span class="fs-xs fg-3">New business &middot; 60 seats</span>
+          <th scope="row">
+            Pemberton Civils
+            <span class="d-block fg-2 fs-xs fw-normal">New business, 60 seats</span>
           </th>
-          <td><span class="d-inline-flex align-items-center gap-3"><span class="avatar avatar-sm"><span class="avatar-initials">ML</span></span> Marcus L.</span></td>
           <td><span class="badge badge-subtle theme-warning">Negotiation</span></td>
           <td>
-            <div class="progress" role="progressbar" aria-label="Completion" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
-              <div class="progress-bar" style="width:70%"></div>
-            </div>
-            <span class="fs-xs fg-3">70%</span>
+            <span class="d-inline-flex align-items-center gap-2">
+              <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">ML</span>
+              Marcus Lind
+            </span>
           </td>
-          <td class="num">&pound;19,875.00</td>
-        </tr>
-        <tr>
-          <th scope="row" class="fw-normal">
-            <span class="d-block fw-semibold">Sable Interiors</span>
-            <span class="fs-xs fg-3">Expansion &middot; 8 seats</span>
-          </th>
-          <td><span class="d-inline-flex align-items-center gap-3"><span class="avatar avatar-sm"><span class="avatar-initials">DR</span></span> Dana R.</span></td>
-          <td><span class="badge badge-subtle theme-primary">Proposal</span></td>
           <td>
-            <div class="progress" role="progressbar" aria-label="Completion" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
-              <div class="progress-bar" style="width:40%"></div>
-            </div>
-            <span class="fs-xs fg-3">40%</span>
+            <span class="d-flex align-items-center gap-2">
+              <span class="progress flex-fill" role="progressbar" aria-label="Pemberton Civils" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar" style="width: 70%"></span></span>
+              <span class="progress-value" aria-hidden="true">70%</span>
+            </span>
           </td>
-          <td class="num">&pound;3,405.60</td>
+          <td class="num">£19,875.00</td>
         </tr>
         <tr>
-          <th scope="row" class="fw-normal">
-            <span class="d-block fw-semibold">Halden &amp; Co</span>
-            <span class="fs-xs fg-3">New business &middot; 3 seats</span>
+          <th scope="row">
+            Sable Interiors
+            <span class="d-block fg-2 fs-xs fw-normal">Expansion, 8 seats</span>
           </th>
-          <td><span class="d-inline-flex align-items-center gap-3"><span class="avatar avatar-sm"><span class="avatar-initials">TB</span></span> Tomas B.</span></td>
+          <td><span class="badge badge-subtle theme-info">Proposal</span></td>
+          <td>
+            <span class="d-inline-flex align-items-center gap-2">
+              <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">DR</span>
+              Dana Reyes
+            </span>
+          </td>
+          <td>
+            <span class="d-flex align-items-center gap-2">
+              <span class="progress flex-fill" role="progressbar" aria-label="Sable Interiors" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar" style="width: 40%"></span></span>
+              <span class="progress-value" aria-hidden="true">40%</span>
+            </span>
+          </td>
+          <td class="num">£3,405.60</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            Halden &amp; Co
+            <span class="d-block fg-2 fs-xs fw-normal">New business, 3 seats</span>
+          </th>
           <td><span class="badge badge-subtle theme-secondary">Qualifying</span></td>
           <td>
-            <div class="progress" role="progressbar" aria-label="Completion" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100">
-              <div class="progress-bar theme-secondary" style="width:15%"></div>
-            </div>
-            <span class="fs-xs fg-3">15%</span>
+            <span class="d-inline-flex align-items-center gap-2">
+              <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">TB</span>
+              Tomas Berg
+            </span>
           </td>
-          <td class="num">&pound;640.00</td>
+          <td>
+            <span class="d-flex align-items-center gap-2">
+              <span class="progress flex-fill" role="progressbar" aria-label="Halden &amp; Co" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar" style="width: 15%"></span></span>
+              <span class="progress-value" aria-hidden="true">15%</span>
+            </span>
+          </td>
+          <td class="num">£640.00</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            Fieldstone Group
+            <span class="d-block fg-2 fs-xs fw-normal">Renewal, 25 seats</span>
+          </th>
+          <td><span class="badge badge-subtle theme-danger">Lost</span></td>
+          <td>
+            <span class="d-inline-flex align-items-center gap-2">
+              <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">PN</span>
+              Priya Nair
+            </span>
+          </td>
+          <td>
+            <span class="d-flex align-items-center gap-2">
+              <span class="progress flex-fill" role="progressbar" aria-label="Fieldstone Group" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar" style="width: 100%"></span></span>
+              <span class="progress-value" aria-hidden="true">100%</span>
+            </span>
+          </td>
+          <td class="num">£8,960.25</td>
         </tr>
       </tbody>
     </table>
   </div>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 

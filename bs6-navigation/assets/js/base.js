@@ -1,6 +1,6 @@
 /*!
  * Bootstrap 6 template kit — shared base JS
- * Bootstrap 6.0.0-alpha1 (pinned 59cee6c)
+ * Bootstrap 6.0.0-alpha.2
  *
  * Bootstrap 6 is ESM-only: there is no `window.bootstrap`, and importing the
  * bundle for its side effects is what registers the data-attribute API
@@ -8,7 +8,7 @@
  * Tooltip, Popover and Toast stay opt-in and must be constructed.
  */
 
-import { Tooltip, Popover, Toast } from 'bootstrap'
+import { Tooltip, Popover, Toast } from '../vendor/bootstrap6/js/bootstrap.bundle.min.js'
 
 /* Color mode — v6 has no $enable-dark-mode Sass flag; dark is always compiled
    and switched at runtime with data-bs-theme on <html>. */

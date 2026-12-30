@@ -14,7 +14,7 @@
     "Case study page using .prose typography, result metrics and a sticky summary rail",
     "Contact form with Combobox project type, Datepicker start date and a Range budget slider with live value bubble",
     "ScrollSpy navigation rebuilt on IntersectionObserver, offset for the sticky header",
-    "Mobile navigation in a native <dialog> drawer — browser-supplied backdrop and focus trap",
+    "Mobile navigation in a native <code>&lt;dialog&gt;</code> drawer — browser-supplied backdrop and focus trap",
     "Retheme the whole template by changing a single --brand token",
     "Full dark mode via data-bs-theme, remembered across visits",
     "Native form validation with data-bs-validate and :user-invalid",

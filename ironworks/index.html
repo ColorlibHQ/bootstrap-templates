@@ -73,8 +73,8 @@
         </div>
         <dl class="stat-band text-start" style="max-width:46rem">
           <div><dt>14</dt><dd>max per class</dd></div>
-          <div><dt>34</dt><dd>classes a week</dd></div>
-          <div><dt>6</dt><dd>coaches, all L3+</dd></div>
+          <div><dt>20</dt><dd>classes a week</dd></div>
+          <div><dt>4</dt><dd>coaches, all L3+</dd></div>
           <div><dt>05:30</dt><dd>doors open</dd></div>
         </dl>
       </div>
@@ -236,7 +236,7 @@
               <p class="fg-3 fs-sm mb-5">Classes and open gym</p>
               <p class="plan-price mb-5">£64<span class="fs-md fw-normal fg-3">/mo</span></p>
               <ul class="vstack gap-3 fs-sm list-unstyled mb-6">
-                <li>Everything in Open gym</li><li>All 34 weekly classes</li><li>Programme reviews</li><li>Pause any month, free</li>
+                <li>Everything in Open gym</li><li>All 20 weekly classes</li><li>Programme reviews</li><li>Pause any month, free</li>
               </ul>
               <a class="btn-solid theme-primary w-100 mt-auto" href="#trial">Start</a>
             </div>
@@ -305,7 +305,8 @@
               <div class="md:col-6">
                 <div class="form-field">
                   <label class="form-label" for="trStart">First class</label>
-                  <input type="text" class="form-control" id="trStart" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose a date…">
+                  <input type="text" class="form-control" id="trStart" data-bs-toggle="datepicker" data-bs-date-min="today" data-bs-vcp-options='{"disableWeekdays":[0]}' autocomplete="off" placeholder="Choose a date…">
+                  <div class="invalid-feedback">Choose a day from the calendar, not in the past and not a Sunday.</div>
                 </div>
               </div>
               <div class="md:col-6">
@@ -341,7 +342,7 @@
                 </div>
               </div>
               <div class="col-12">
-                <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Booked ✓">Claim my free week</button>
+                <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Claim my free week</button>
               </div>
             </form>
           </div>

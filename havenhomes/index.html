@@ -29,7 +29,6 @@
         <div class="drawer-body mb-3 lg:mb-0">
           <ul class="nav navbar-nav me-auto">
             <li class="nav-item"><a class="nav-link" href="#listings">Buy</a></li>
-            <li class="nav-item"><a class="nav-link" href="#listings">Rent</a></li>
             <li class="nav-item"><a class="nav-link" href="#valuation">Sell</a></li>
             <li class="nav-item"><a class="nav-link" href="#agents">Our agents</a></li>
             <li class="nav-item"><a class="nav-link" href="property.html">Example listing</a></li>
@@ -65,17 +64,17 @@
       <a class="btn-outline theme-secondary btn-lg" href="#valuation">Book a valuation</a>
     </div>
   </div>
-  <div class="split-media"><div class="ph"><img src="img/hero-cottage.jpg" alt="A stone cottage on a hillside" width="1200" height="1400" loading="eager"></div></div>
+  <div class="split-media"><div class="ph"><img src="img/hero-cottage.jpg" alt="Long cream farmhouse with a slate roof below a green hillside" width="1200" height="1400" loading="eager"></div></div>
 </section>
 
 <div class="container">
   <!-- Search panel straddling the seam -->
-  <form class="search-panel" role="search" onsubmit="return false">
+  <form class="search-panel" id="homeSearch" role="search">
     <div class="form-control form-adorn">
       <div class="form-adorn-icon">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4" stroke-linecap="round"/></svg>
       </div>
-      <input type="search" class="form-ghost" placeholder="Town, postcode or street" aria-label="Location">
+      <input type="search" class="form-ghost" name="place" placeholder="Town, postcode or street" aria-label="Location">
     </div>
 
     <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-multiple="true" data-bs-name="ptype" data-bs-placeholder="Any type">
@@ -121,13 +120,15 @@
         </button>
       </div>
 
-      <div class="row g-5">
-        <div class="md:col-6 lg:col-4">
+      <p class="fg-2 mb-5" id="homesFound" role="status"></p>
+
+      <div class="row g-5" id="homes" data-per-page="3">
+        <div class="md:col-6 lg:col-4" data-type="house" data-beds="4" data-price="465" data-status="available" data-has="garden parking">
           <article class="property surface lift">
             <div class="property-media">
               <span class="badge theme-primary property-tag">New</span>
-              <button class="btn-icon btn-sm property-fav" type="button" aria-label="Save Mill House"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-              <div class="ph ph-4x3">Mill House</div>
+              <button class="btn-icon btn-sm property-fav" type="button" aria-pressed="false" aria-label="Save Mill House"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+              <div class="ph ph-4x3"><img src="img/mill-house.jpg" alt="Mill House, a stone house with a gravel path and garden" width="800" height="600" loading="lazy"></div>
             </div>
             <div class="property-body">
               <p class="property-price mb-1">£465,000</p>
@@ -141,11 +142,11 @@
           </article>
         </div>
 
-        <div class="md:col-6 lg:col-4">
+        <div class="md:col-6 lg:col-4" data-type="house" data-beds="3" data-price="289.5" data-status="available" data-has="garden">
           <article class="property surface lift">
             <div class="property-media">
-              <button class="btn-icon btn-sm property-fav" type="button" aria-label="Save Weavers Row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-              <div class="ph ph-4x3">Weavers Row</div>
+              <button class="btn-icon btn-sm property-fav" type="button" aria-pressed="false" aria-label="Save Weavers Row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+              <div class="ph ph-4x3"><img src="img/weavers-row.jpg" alt="Blue front doors with bicycles outside on Weavers Row" width="800" height="600" loading="lazy"></div>
             </div>
             <div class="property-body">
               <p class="property-price mb-1">£289,500</p>
@@ -159,12 +160,12 @@
           </article>
         </div>
 
-        <div class="md:col-6 lg:col-4">
+        <div class="md:col-6 lg:col-4" data-type="barn" data-beds="5" data-price="720" data-status="offer" data-has="garden parking">
           <article class="property surface lift">
             <div class="property-media">
               <span class="badge badge-subtle theme-warning property-tag">Under offer</span>
-              <button class="btn-icon btn-sm property-fav" type="button" aria-label="Save Fold Barn"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-              <div class="ph ph-4x3">Fold Barn</div>
+              <button class="btn-icon btn-sm property-fav" type="button" aria-pressed="false" aria-label="Save Fold Barn"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+              <div class="ph ph-4x3"><img src="img/fold-barn.jpg" alt="Fold Barn, a living room with painted roof beams, a long table and a wood stove" width="800" height="600" loading="lazy"></div>
             </div>
             <div class="property-body">
               <p class="property-price mb-1">£720,000</p>
@@ -178,11 +179,11 @@
           </article>
         </div>
 
-        <div class="md:col-6 lg:col-4">
+        <div class="md:col-6 lg:col-4" data-type="flat" data-beds="2" data-price="198" data-status="available" data-has="parking">
           <article class="property surface lift">
             <div class="property-media">
-              <button class="btn-icon btn-sm property-fav" type="button" aria-label="Save Canal View"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-              <div class="ph ph-4x3">Canal View</div>
+              <button class="btn-icon btn-sm property-fav" type="button" aria-pressed="false" aria-label="Save Canal View"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+              <div class="ph ph-4x3"><img src="img/canal-view.jpg" alt="White building with a black door right on the canal" width="800" height="600" loading="lazy"></div>
             </div>
             <div class="property-body">
               <p class="property-price mb-1">£198,000</p>
@@ -196,11 +197,11 @@
           </article>
         </div>
 
-        <div class="md:col-6 lg:col-4">
+        <div class="md:col-6 lg:col-4" data-type="house" data-beds="3" data-price="372.5" data-status="available" data-has="garden parking">
           <article class="property surface lift">
             <div class="property-media">
-              <button class="btn-icon btn-sm property-fav" type="button" aria-label="Save Hollins End"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-              <div class="ph ph-4x3">Hollins End</div>
+              <button class="btn-icon btn-sm property-fav" type="button" aria-pressed="false" aria-label="Save Hollins End"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+              <div class="ph ph-4x3"><img src="img/hollins-end.jpg" alt="Hollins End beside a lane in a wooded valley" width="800" height="600" loading="lazy"></div>
             </div>
             <div class="property-body">
               <p class="property-price mb-1">£372,500</p>
@@ -214,12 +215,12 @@
           </article>
         </div>
 
-        <div class="md:col-6 lg:col-4">
+        <div class="md:col-6 lg:col-4" data-type="cottage" data-beds="4" data-price="540" data-status="chain-free" data-has="garden parking">
           <article class="property surface lift">
             <div class="property-media">
               <span class="badge badge-subtle theme-success property-tag">Chain free</span>
-              <button class="btn-icon btn-sm property-fav" type="button" aria-label="Save Stubbing Holme"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
-              <div class="ph ph-4x3">Stubbing Holme</div>
+              <button class="btn-icon btn-sm property-fav" type="button" aria-pressed="false" aria-label="Save Stubbing Holme"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2A2.7 2.7 0 0 1 8 4.6 2.7 2.7 0 0 1 14 6.2C14 10 8 13.5 8 13.5" stroke-linejoin="round"/></svg></button>
+              <div class="ph ph-4x3"><img src="img/stubbing-holme.jpg" alt="Stubbing Holme, a black and white timbered house above the river" width="800" height="600" loading="lazy"></div>
             </div>
             <div class="property-body">
               <p class="property-price mb-1">£540,000</p>
@@ -235,12 +236,11 @@
       </div>
 
       <nav aria-label="Listing pages" class="mt-7">
-        <ul class="pagination mb-0">
-          <li class="page-item"><a class="page-link" href="#listings">Previous</a></li>
-          <li class="page-item"><a class="page-link active" aria-current="page" href="#listings">1</a></li>
-          <li class="page-item"><a class="page-link" href="#listings">2</a></li>
-          <li class="page-item"><a class="page-link" href="#listings">3</a></li>
-          <li class="page-item"><a class="page-link" href="#listings">Next</a></li>
+        <ul class="pagination mb-0" id="homesPages">
+          <li class="page-item"><a class="page-link" href="#listings" data-page="prev">Previous</a></li>
+          <li class="page-item"><a class="page-link active" aria-current="page" href="#listings" data-page="1">1</a></li>
+          <li class="page-item"><a class="page-link" href="#listings" data-page="2">2</a></li>
+          <li class="page-item"><a class="page-link" href="#listings" data-page="next">Next</a></li>
         </ul>
       </nav>
     </div>
@@ -291,13 +291,13 @@
               </div>
               <div class="md:col-6">
                 <label class="form-label" for="vlGuide">Rough guide price</label>
-                <div class="form-range" data-bs-bubble>
+                <div class="form-range" data-bs-bubble style="margin-top:2.75rem">
                   <input type="range" class="form-range-input" id="vlGuide" min="100" max="900" step="25" value="400" aria-label="Guide price in thousands">
                 </div>
                 <p class="fs-xs fg-3 mb-0">Around <strong class="fg-1" id="vlGuideOut">£400k</strong></p>
               </div>
               <div class="col-12">
-                <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Requested ✓">Book my valuation</button>
+                <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Book my valuation</button>
               </div>
             </form>
           </div>
@@ -311,7 +311,7 @@
     <div class="container">
       <div class="section-narrow text-center mb-7">
         <p class="eyebrow fs-sm fg-primary mb-3">The team</p>
-        <h2 class="fs-3xl fw-bold mb-0" style="letter-spacing:-.02em">Five people, one office</h2>
+        <h2 class="fs-3xl fw-bold mb-0" style="letter-spacing:-.02em">Four people, one office</h2>
       </div>
       <div class="row g-5">
         <div class="md:col-6 lg:col-3">
@@ -379,7 +379,7 @@
       <div class="form-field mb-3"><input type="checkbox" class="check" id="fOffer"><label for="fOffer">Under offer</label></div>
       <div class="form-field"><input type="checkbox" class="check" id="fChain"><label for="fChain">Chain free only</label></div>
     </div>
-    <button class="btn-solid theme-primary w-100" type="button" data-bs-dismiss="drawer">Show homes</button>
+    <button class="btn-solid theme-primary w-100" type="button" id="refineHomes" data-bs-dismiss="drawer">Show homes</button>
   </div>
 </dialog>
 

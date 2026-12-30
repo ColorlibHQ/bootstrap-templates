@@ -215,3 +215,28 @@
 }
 
 .gallery-strip .ph { aspect-ratio: 4 / 3; border-radius: var(--bs-radius-2); }
+
+/* Phone menu: .ms-auto pushes the list to the right in the desktop header.
+   Below the header's 1024px breakpoint the list sits in the drawer and starts at the left. */
+@container (width < 1024px) {
+  .drawer .navbar-nav { margin-inline-start: 0; }
+}
+
+/* A date picker inside a dialog or drawer opens as a popover (see base.js):
+   take away the centring that browsers give popovers. */
+dialog [data-vc="calendar"] {
+  inset: auto;
+  margin: 0;
+}
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}

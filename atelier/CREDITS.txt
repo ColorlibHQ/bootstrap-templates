@@ -1,15 +1,31 @@
 Placeholder photography
 =======================
 
-Every photograph here is CC0 / Public Domain Mark, sourced via the
-Openverse API — no attribution required, commercial use fine. Where no
-public-domain photograph matched a slot, the file is a generated gradient
-instead; those are marked below and carry no rights at all.
+The photographs in img/ are free to use under the Unsplash License (https://unsplash.com/license):
+commercial use is allowed and attribution is not required. They are the same pictures as in the
+online demo. They are placeholders, so replace them with your own photography before launch.
 
-Either way these are placeholders: replace them with your own photography
-before launch. Provenance for each file follows.
+img/case-after.jpg
+  https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3
 
-portrait.jpg
-  Design portrait architect painter
-  CC0 1.0
-  https://www.rawpixel.com/image/9105881/design-for-portrait-architect-painter
+img/case-before.jpg
+  https://images.unsplash.com/photo-1552664730-d307ca884978
+
+img/case-overview.jpg
+  https://images.unsplash.com/photo-1551288049-bebda4e38f71
+
+img/portrait.jpg
+  https://images.unsplash.com/photo-1710188091078-e1d92210b9fc
+
+img/work-fieldstone.jpg
+  https://images.unsplash.com/photo-1492117410584-db7b8a2e1460
+
+img/work-kestrel.jpg
+  https://images.unsplash.com/photo-1563013544-824ae1b704d3
+
+img/work-lumen.jpg
+  https://images.unsplash.com/photo-1558655146-d09347e92766
+
+img/work-northwind.jpg
+  https://images.unsplash.com/photo-1526628953301-3e589a6a8b74
+

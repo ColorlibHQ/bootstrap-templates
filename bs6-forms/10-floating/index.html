@@ -4,20 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Floating labels — Bootstrap 6 Forms</title>
-<meta name="description" content="Floating labels with adorned inputs and a native select, for dense forms where every row counts. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A Bootstrap 6 billing form with floating labels on text fields and a native select, and inline messages through :user-invalid.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this blue it is 5.6:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(52% 0.15 262);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+/* A Bootstrap .card with a reading width and its own padding. */
+.form-card {
+  --bs-card-box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 22%);
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.form-card h2 {
+  letter-spacing: -0.02em;
+}
+
+/* Field outlines that reach 3:1 in light and dark; Bootstrap's default grey is 1.6:1 on white. */
+.form-card form {
+  --bs-border-color: var(--bs-gray-500);
+  --bs-danger-border: var(--bs-red-500);
+  --bs-danger-focus-ring: color-mix(in oklab, var(--bs-red-500), white 20%);
+}
+
+/* The label is as tall as .form-floating, so an error message below the field would push it down. */
+.form-card .form-floating > label {
+  height: var(--bs-form-floating-height);
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">Floating labels</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Floating labels</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">10 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../09-range/index.html" aria-label="Previous form">&#8249;</a>
     <a class="btn-icon btn-sm" href="../01-stacked/index.html" aria-label="Next form">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,49 +59,72 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner">
-    <div class="form-shell">
-  <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Billing details</h1>
-  <p class="fg-2 mb-6">Labels float out of the way once a field has content.</p>
-  <form class="vstack gap-4" data-demo-form data-bs-validate novalidate>
+  <div class="variant-inner" data-demo-form data-done-text="Saved ✓">
+<!-- snippet:html -->
+<div class="card form-card">
+  <h2 class="fs-2xl fw-bold mb-1">Billing details</h2>
+  <p class="fg-2 mb-5">Labels float out of the way once a field has content.</p>
+
+  <!-- Bootstrap 6 wants the label before the control inside .form-floating -->
+  <form class="vstack gap-3" action="#" method="post" data-bs-validate novalidate>
     <div class="form-floating">
-      <input type="text" class="form-control" id="s10name" placeholder="Full name" required>
-      <label for="s10name">Full name</label>
+      <label for="billing-name">Full name</label>
+      <input type="text" class="form-control" id="billing-name" name="name" placeholder="Ada Byron" autocomplete="name" aria-describedby="billing-name-error" required>
+      <div class="invalid-feedback" id="billing-name-error">Enter the name on the invoice.</div>
     </div>
     <div class="form-floating">
-      <input type="email" class="form-control" id="s10email" placeholder="you@example.com" required>
-      <label for="s10email">Email address</label>
+      <label for="billing-email">Email address</label>
+      <input type="email" class="form-control" id="billing-email" name="email" placeholder="name@example.com" autocomplete="email" aria-describedby="billing-email-error" required>
+      <div class="invalid-feedback" id="billing-email-error">Enter an address like name@example.com.</div>
     </div>
     <div class="form-floating">
-      <input type="text" class="form-control" id="s10addr" placeholder="Address" required>
-      <label for="s10addr">Address</label>
+      <label for="billing-address">Address</label>
+      <input type="text" class="form-control" id="billing-address" name="address" placeholder="12 High Street" autocomplete="address-line1" aria-describedby="billing-address-error" required>
+      <div class="invalid-feedback" id="billing-address-error">Enter a street address.</div>
     </div>
-    <div class="row g-4">
+    <div class="row g-3">
       <div class="col-7">
         <div class="form-floating">
-          <input type="text" class="form-control" id="s10city" placeholder="City" required>
-          <label for="s10city">City</label>
+          <label for="billing-city">City</label>
+          <input type="text" class="form-control" id="billing-city" name="city" placeholder="Bristol" autocomplete="address-level2" aria-describedby="billing-city-error" required>
+          <div class="invalid-feedback" id="billing-city-error">Enter a city.</div>
         </div>
       </div>
       <div class="col-5">
         <div class="form-floating">
-          <input type="text" class="form-control" id="s10post" placeholder="Postcode" required>
-          <label for="s10post">Postcode</label>
+          <label for="billing-postcode">Postcode</label>
+          <input type="text" class="form-control" id="billing-postcode" name="postcode" placeholder="BS1 4DJ" autocomplete="postal-code" aria-describedby="billing-postcode-error" required>
+          <div class="invalid-feedback" id="billing-postcode-error">Enter a postcode.</div>
         </div>
       </div>
     </div>
     <div class="form-floating">
-      <select class="form-control" id="s10country">
-        <option selected>United Kingdom</option><option>Ireland</option><option>Germany</option><option>France</option>
+      <label for="billing-country">Country</label>
+      <select class="form-control" id="billing-country" name="country" autocomplete="country-name">
+        <option selected>United Kingdom</option>
+        <option>Ireland</option>
+        <option>Germany</option>
+        <option>France</option>
       </select>
-      <label for="s10country">Country</label>
     </div>
-    <div class="mt-3"><button class="btn-solid theme-primary w-100 btn-lg" type="submit" data-done-text="Saved &#10003;">Save details</button></div>
+    <div class="mt-2"><button class="btn-solid theme-primary w-100 btn-lg" type="submit">Save details</button></div>
   </form>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 
+<script type="module" data-snippet>
+// Bootstrap 6 shows .invalid-feedback through :user-invalid, so there are no classes to toggle.
+// All that is left is to stop an incomplete form and take the visitor to the first problem.
+document.querySelectorAll('form[data-bs-validate]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    if (form.checkValidity()) return
+    event.preventDefault()
+    form.querySelector('input:invalid, select:invalid, textarea:invalid').focus()
+  })
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

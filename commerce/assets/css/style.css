@@ -72,6 +72,15 @@
   backdrop-filter: blur(6px);
 }
 
+/* Saved: the heart is filled. */
+.product-fav[aria-pressed="true"] {
+  color: var(--bs-primary-fg);
+}
+
+.product-fav[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
 .product-title {
   font-weight: 600;
   font-size: 0.9375rem;
@@ -138,8 +147,8 @@
 .cat-tile-label {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 1.25rem;
-  background: linear-gradient(to top, rgb(0 0 0 / 62%), transparent);
+  padding: 3rem 1.25rem 1.125rem;
+  background: linear-gradient(to top, rgb(0 0 0 / 72%), rgb(0 0 0 / 52%) 45%, transparent);
   font-weight: 650;
   font-size: 1.0625rem;
 }
@@ -147,6 +156,11 @@
 /* ---------------------------------------------------------------
    Filter rail
    --------------------------------------------------------------- */
+
+/* Links and the search jump here on a phone: stay below the header. */
+#shopCount {
+  scroll-margin-top: 6rem;
+}
 
 .filter-rail {
   position: sticky;
@@ -233,6 +247,18 @@
   font-weight: 600;
 }
 
+/* Smaller, for the lines in the cart */
+.qty-sm button {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1rem;
+}
+
+.qty-sm output {
+  min-width: 1.5rem;
+  font-size: 0.8125rem;
+}
+
 /* ---------------------------------------------------------------
    Checkout
    --------------------------------------------------------------- */
@@ -268,6 +294,19 @@
   width: 3.5rem;
   border-radius: var(--bs-radius-4);
   flex: none;
+}
+
+.mini-item .flex-grow-1 {
+  min-width: 0;
+}
+
+.mini-item .btn-text {
+  --bs-btn-padding-x: 0.25rem;
+}
+
+@media (width < 400px) {
+  .mini-item { gap: 0.625rem; }
+  .mini-item .ph { width: 2.75rem; }
 }
 
 /* Checkout steps are plain sections toggled by JS */
@@ -311,3 +350,19 @@
     transform: none;
   }
 }
+
+/* Phones: closed menus, sliders and decorations wait beside the screen and must not widen the page.
+   "clip" (not "hidden") keeps a sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keeps the page still behind an open menu. */
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
+}
+
+/* Wide tables scroll sideways only. Half a pixel of height too much made them
+   catch the finger, and the page did not move when a swipe began on a table. */
+.table-responsive { overflow-y: hidden; }

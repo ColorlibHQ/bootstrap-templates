@@ -184,6 +184,7 @@ def page_index():
             <div class="form-field mb-4">
               <label class="form-label" for="custom">Or another amount</label>
               <input type="text" class="form-control" id="custom" placeholder="&pound;" inputmode="numeric">
+              <div class="invalid-feedback">Enter an amount in pounds, for example 40 or 12.50.</div>
             </div>
 
             <div class="buys mb-5" id="buysBox">
@@ -195,7 +196,7 @@ def page_index():
               <label for="giftaid">Add Gift Aid — worth 25% more at no cost to you</label>
             </div>
 
-            <button class="btn-solid theme-primary btn-lg w-100" type="submit" data-done-text="Thank you ✓">Continue to payment</button>
+            <button class="btn-solid theme-primary btn-lg w-100" type="submit" data-done-text="Demo: nothing was sent">Continue to payment</button>
             <p class="fs-xs fg-3 mt-4 mb-0 text-center">Secure payment. We never sell or share your details.</p>
           </form>
         </div>
@@ -278,7 +279,7 @@ def page_index():
       <div class="row g-5">
         <div class="md:col-4">
           <a class="prog" href="appeal.html">
-            <div class="ph"><img src="img/prog-1.jpg" alt="Volunteers serving hot meals" width="800" height="500" loading="lazy"></div>
+            <div class="ph"><img src="img/prog-1.jpg" alt="Volunteers packing food" width="800" height="500" loading="lazy"></div>
             <div class="prog-body">
               <p class="fw-semibold mb-3">Emergency food</p>
               <p class="fg-2 fs-sm mb-4">Three day centres serving 1,200 hot meals a week, plus parcels for families referred by schools.</p>
@@ -393,7 +394,7 @@ def page_index():
                   </div>
                 </div>
                 <div class="col-12">
-                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Thank you ✓">Send enquiry</button>
+                  <button class="btn-solid theme-primary btn-lg" type="submit" data-done-text="Demo: nothing was sent">Send enquiry</button>
                   <p class="fs-xs fg-3 mt-4 mb-0">Our volunteer coordinator replies within a week.</p>
                 </div>
               </div>

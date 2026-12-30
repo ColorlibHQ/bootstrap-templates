@@ -4,22 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScrollSpy contents — Bootstrap 6 Navigation</title>
-<meta name="description" content="ScrollSpy was rebuilt on IntersectionObserver. The offset option is gone; use top-margin to clear a sticky header. A free Bootstrap 6 form example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content="A table of contents that follows the reader, built on Bootstrap 6 ScrollSpy. Sits beside the text on wide screens, above it on phones.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this green it is 5.8:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(48% 0.13 175);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-fg: light-dark(var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), white 40%));
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+.spy-layout {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+
+.spy-nav .nav-link {
+  border-radius: 0;
+}
+
+.spy-nav .nav-link.active {
+  --bs-nav-link-active-bg: transparent;
+  color: var(--bs-fg-body);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--bs-primary-fg);
+}
+
+.spy-content {
+  height: 20rem;
+  overflow-y: auto;
+  padding: 0.25rem 1.5rem 1.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-radius-5);
+}
+
+.spy-content:focus-visible {
+  outline: var(--bs-focus-ring);
+}
+
+/* Padding rather than margin, so a heading keeps some air above it after a jump */
+.spy-content h3 {
+  margin-block: 0 0.5rem;
+  padding-block-start: 1rem;
+  font-size: var(--bs-font-size-lg);
+  font-weight: 600;
+}
+
+.spy-content h3:not(:first-child) {
+  margin-block-start: 1.5rem;
+}
+
+/* Bootstrap moves focus to the heading a link jumps to */
+.spy-content h3:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 -3px 0 var(--bs-primary-focus-ring);
+}
+
+@media (width >= 768px) {
+  .spy-layout {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  /* Not stretched, so a sticky-top class can hold it in place on a long page */
+  .spy-nav {
+    align-self: start;
+  }
+
+  .spy-nav .nav {
+    flex-direction: column;
+    border-inline-start: 1px solid var(--bs-border-color);
+  }
+
+  .spy-nav .nav-item,
+  .spy-nav .nav-link {
+    width: 100%;
+  }
+
+  .spy-nav .nav-link {
+    justify-content: flex-start;
+  }
+
+  .spy-nav .nav-link.active {
+    box-shadow: inset 2px 0 0 var(--bs-primary-fg);
+  }
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
-  <a class="btn-text btn-sm" href="../index.html">&#8592; All forms</a>
-  <span class="fs-sm fw-semibold ms-3">ScrollSpy contents</span>
+  <a class="btn-text btn-sm" href="../index.html">&#8592; All navigation</a>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">ScrollSpy contents</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">8 of 8</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
-    <a class="btn-icon btn-sm" href="../07-crumbs/index.html" aria-label="Previous form">&#8249;</a>
-    <a class="btn-icon btn-sm" href="../01-navbar/index.html" aria-label="Next form">&#8250;</a>
+  <div class="d-flex align-items-center gap-2 ms-auto">
+    <a class="btn-icon btn-sm" href="../07-crumbs/index.html" aria-label="Previous example">&#8249;</a>
+    <a class="btn-icon btn-sm" href="../01-navbar/index.html" aria-label="Next example">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
   <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1m11-4-1 1M5 11l-1 1m0-8 1 1m6 6 1 1"/></svg>
   <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
@@ -29,35 +112,52 @@
 
 <main class="variant-stage">
   <div class="variant-inner">
-    <div class="demo-frame">
-  <div class="rail-demo">
-    <aside class="rail-side">
-      <p class="fw-semibold fs-sm mb-4">On this page</p>
-      <nav class="nav" id="spyNav">
-        <a class="nav-link" href="#sp1">Introduction</a>
-        <a class="nav-link" href="#sp2">Getting started</a>
-        <a class="nav-link" href="#sp3">Configuration</a>
-        <a class="nav-link" href="#sp4">Troubleshooting</a>
-      </nav>
-    </aside>
-    <div data-bs-spy="scroll" data-bs-target="#spyNav" data-bs-top-margin="10%" data-bs-smooth-scroll="true"
-         style="height:22rem;overflow-y:auto;padding:1.5rem">
-      <h3 id="sp1" class="fs-lg fw-semibold mb-3">Introduction</h3>
-      <p class="fg-2">Scroll this panel and watch the rail on the left follow. Detection is driven by an activation line rather than scroll-position polling, so the highlighted item is the one you are actually reading.</p>
-      <p class="fg-2 mb-6">Because it uses IntersectionObserver there is no scroll listener at all.</p>
-      <h3 id="sp2" class="fs-lg fw-semibold mb-3">Getting started</h3>
-      <p class="fg-2 mb-6">Put <code>data-bs-spy=&quot;scroll&quot;</code> on the scroll container and point <code>data-bs-target</code> at a nav. Only <code>.nav-link</code> elements are activated &#8212; a custom table of contents needs that class or nothing highlights.</p>
-      <h3 id="sp3" class="fs-lg fw-semibold mb-3">Configuration</h3>
-      <p class="fg-2 mb-6">The deprecated <code>offset</code> and <code>method</code> options were removed. Use <code>top-margin</code> (default 12%) to position the activation line &#8212; for example <code>96px</code> to sit below a sticky header.</p>
-      <h3 id="sp4" class="fs-lg fw-semibold mb-3">Troubleshooting</h3>
-      <p class="fg-2 mb-0">With <code>smooth-scroll</code> on, clicking a link restores the URL hash and moves focus to the target once the scroll settles, which keyboard and screen-reader users need.</p>
-    </div>
+<!-- snippet:html -->
+<div class="spy-layout">
+  <nav class="spy-nav" aria-labelledby="spy-title">
+    <h2 class="fs-sm fw-semibold mb-2" id="spy-title">On this page</h2>
+    <ul class="nav" id="contents">
+      <li class="nav-item"><a class="nav-link" href="#introduction">Introduction</a></li>
+      <li class="nav-item"><a class="nav-link" href="#install">Getting started</a></li>
+      <li class="nav-item"><a class="nav-link" href="#configuration">Configuration</a></li>
+      <li class="nav-item"><a class="nav-link" href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+  </nav>
+
+  <div class="spy-content" data-bs-spy="scroll" data-bs-target="#contents" data-bs-top-margin="25%" data-bs-smooth-scroll="true" tabindex="0" role="region" aria-label="Guide">
+    <h3 id="introduction">Introduction</h3>
+    <p>Kestrel keeps a team's plan in one place. This guide covers the first hour: creating a workspace, inviting people and choosing the settings that are hard to change later.</p>
+    <p>You need an account and about ten minutes. Everything here can be undone except the workspace address, so pick that one with care.</p>
+
+    <h3 id="install">Getting started</h3>
+    <p>Create a workspace and give it a short name. The name appears in every link you share, so a company or team name works better than a project name.</p>
+    <p>Then invite two or three people. A small group finds the rough edges quickly, and their questions show which parts of the setup need a written rule.</p>
+
+    <h3 id="configuration">Configuration</h3>
+    <p>Set the working week first, because due dates and reports depend on it. After that, choose who can create boards. Most teams leave this open to everybody and tidy up once a month.</p>
+    <p>Notifications are sent for direct mentions only. Each person can change this in their own settings.</p>
+    <p>Last, pick a file limit. A low one keeps the workspace tidy, and links to your own storage still work above it. Raise it later if people ask, since lowering it does not remove files that are already there.</p>
+
+    <h3 id="troubleshooting">Troubleshooting</h3>
+    <p>If an invitation does not arrive, check the address and look in the spam folder before sending it again. Each new invitation cancels the one before.</p>
+    <p>If a board looks empty, a filter is probably still on. Select Clear filters above the first column.</p>
+    <p>If two people see different dates, compare the time zone in their settings. Due dates are stored once and shown in local time, so a task due at midnight can fall on two different days.</p>
   </div>
 </div>
-<p class="demo-note">Target ids are resolved with <code>getElementById</code>, so ids containing dots, colons or percent-encoding work without manual escaping.</p>
+<!-- /snippet:html -->
+<p class="demo-note"><code>data-bs-top-margin</code> sets the line a heading has to pass to become current. It replaces the old <code>offset</code>; <code>96px</code>, for example, clears a sticky header.</p>
   </div>
 </main>
 
+<script type="module" data-snippet>
+// ScrollSpy marks the current link with a class only. Say it to screen readers as well.
+const contents = document.getElementById('contents')
+
+document.querySelector('[data-bs-target="#contents"]').addEventListener('activate.bs.scrollspy', (event) => {
+  contents.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  event.relatedTarget.setAttribute('aria-current', 'true')
+})
+</script>
 <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

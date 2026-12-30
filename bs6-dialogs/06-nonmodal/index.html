@@ -4,20 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Non-modal dialog — Bootstrap 6 Dialogs & Drawers</title>
-<meta name="description" content=".dialog-nonmodal has no backdrop and leaves the page usable underneath — impossible with a v5 modal. A free Bootstrap 6 dialog example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<meta name="description" content=".dialog-nonmodal has no backdrop and leaves the page usable underneath — which the v5 modal did not offer. A free Bootstrap 6 dialog example.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Brand colour. Bootstrap 6 reads a family of --bs-primary-* tokens, so each one is derived from --brand. */
+:root {
+  --brand: oklch(56% 0.15 25);
+  --bs-primary-base: var(--brand);
+  --bs-primary-bg: var(--brand);
+  --bs-primary-fg: light-dark(color-mix(in oklab, var(--brand), black 14%), color-mix(in oklab, var(--brand), white 40%));
+  --bs-primary-focus-ring: light-dark(color-mix(in oklab, var(--brand), white 15%), color-mix(in oklab, var(--brand), white 40%));
+}
+
+/* Alpha 2 masks the close icon and cuts its focus ring off with it, so focus is shown by size and colour. */
+.btn-close:focus-visible { --bs-btn-close-color: var(--bs-primary-fg); opacity: 1; scale: 1.25; }
+
+.notes-field { max-width: 34rem; }
+.notes-field .form-control { --bs-border-color: var(--bs-gray-500); }
+
+/* Bootstrap centres every dialog. This one moves to the corner, where it does not cover the text. */
+.helper-dialog { --bs-dialog-width: 20rem; margin: auto 1.5rem 1.5rem auto; }
+
+@media (width < 576px) {
+  .helper-dialog { --bs-dialog-margin: 1rem; margin-inline: auto; margin-block-end: 1rem; }
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All dialogs</a>
-  <span class="fs-sm fw-semibold ms-3">Non-modal dialog</span>
+  <span class="fs-sm fw-semibold ms-2">Non-modal dialog</span>
   <span class="fs-xs fg-3 d-none md:d-inline">6 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../05-confirm/index.html" aria-label="Previous">&#8249;</a>
     <a class="btn-icon btn-sm" href="../07-drawer-sides/index.html" aria-label="Next">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -30,40 +51,39 @@
 <main class="variant-stage">
   <div class="variant-inner is-wide">
     <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Non-modal dialog</h1>
-<p class="fg-2 mb-5">
-  Open it, then keep typing in the field below. The page stays live — no backdrop,
-  no inert content, no focus trap.
-</p>
-<div class="trigger-grid mb-5">
-  <button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#dlgNon">Open helper panel</button>
-</div>
-<div class="form-field mb-5" style="max-width:26rem">
-  <label class="form-label" for="nmProof">Type here while it is open</label>
-  <input type="text" class="form-control" id="nmProof" placeholder="Still works&#8230;">
-</div>
-<div class="note fs-sm">
-  <p class="mb-3">Good for inspectors, live help and anything a person needs
-  alongside their work rather than instead of it. In v5 this required building a
-  floating panel by hand, because a modal always blocked the page.</p>
-  <p class="mb-0"><strong>Two things are needed, not one.</strong>
-  <code>.dialog-nonmodal</code> is a style class — it removes the backdrop and
-  nothing more. Whether the browser calls <code>show()</code> or
-  <code>showModal()</code> comes from the <code>modal</code> option, so you also
-  need <code>data-bs-modal="false"</code>. With only the class you get a dialog
-  that looks non-modal and still blocks the page.</p>
-</div>
-<dialog class="dialog dialog-nonmodal dialog-sm" id="dlgNon" aria-labelledby="dlgNonLabel" data-bs-modal="false">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-lg" id="dlgNonLabel">Formatting help</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-  </div>
-  <div class="dialog-body">
-    <p class='fg-2 mb-3'>Use <code>**bold**</code>, <code>_italic_</code> and <code>`code`</code>.</p><p class='fg-2 mb-0'>Two blank lines start a new paragraph.</p>
-  </div>
-  <div class="dialog-footer">
-    <button type="button" class="btn-text" data-bs-dismiss="dialog">Close</button>
-  </div>
-</dialog>
+    <p class="fg-2 mb-6">Open the help panel, then keep typing. No backdrop, no inert page, no focus trap.</p>
+    <!-- snippet:html -->
+    <div class="form-field notes-field">
+      <label class="form-label" for="release-notes">Release notes</label>
+      <textarea class="form-control" id="release-notes" name="notes" rows="5"></textarea>
+      <div>
+        <button class="btn-outline theme-secondary btn-sm" type="button" data-bs-toggle="dialog" data-bs-target="#formatting-dialog">Formatting help</button>
+      </div>
+    </div>
+
+    <dialog class="dialog helper-dialog" id="formatting-dialog" aria-labelledby="formatting-dialog-title" data-bs-modal="false">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="formatting-dialog-title">Formatting help</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <dl class="fs-sm mb-0">
+          <dt><code>**bold**</code></dt>
+          <dd class="fg-2">Strong text</dd>
+          <dt><code>_italic_</code></dt>
+          <dd class="fg-2">Emphasis</dd>
+          <dt><code>- item</code></dt>
+          <dd class="fg-2">Bulleted list</dd>
+          <dt>Blank line</dt>
+          <dd class="fg-2 mb-0">New paragraph</dd>
+        </dl>
+      </div>
+    </dialog>
+    <!-- /snippet:html -->
+    <div class="note fs-sm mt-7">
+      <p class="mb-3">Good for inspectors, live help and anything a person needs alongside their work. A v5 modal always blocked the page.</p>
+      <p class="mb-0">One attribute does it: <code>data-bs-modal="false"</code> makes Bootstrap call <code>show()</code> instead of <code>showModal()</code>, and the script adds the matching <code>.dialog-nonmodal</code> class by itself.</p>
+    </div>
   </div>
 </main>
 

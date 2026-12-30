@@ -3,21 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feature comparison — Bootstrap 6 Tables</title>
-<meta name="description" content="A pricing matrix with a highlighted column, ticks and crosses that are announced properly, and row headers down the side. A free Bootstrap 6 table example.">
-<!-- Bootstrap 6, bundled in assets/vendor/bootstrap6 (version in the JS bundle header). To load it from jsDelivr instead, replace both paths below with https://cdn.jsdelivr.net/npm/bootstrap@VERSION/dist/... -->
+<title>Feature comparison table — Bootstrap 6 Tables</title>
+<meta name="description" content="A Bootstrap 6 plan comparison table with a highlighted column, ticks that screen readers understand and a button per plan.">
 <link rel="stylesheet" href="../assets/vendor/bootstrap6/css/bootstrap.min.css">
-<script type="importmap">{"imports": {"bootstrap": "./../assets/vendor/bootstrap6/js/bootstrap.bundle.min.js"}}</script>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style data-snippet>
+/* Theme. White text on Bootstrap's stock primary is 3.6:1; on this teal it is 5.5:1.
+   Change the one colour, or delete this rule if your site already sets a primary. */
+:root {
+  --bs-primary-base: oklch(50% 0.11 205);
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-fg: light-dark(var(--bs-primary-base), color-mix(in oklab, var(--bs-primary-base), white 40%));
+  --bs-primary-fg-emphasis: light-dark(color-mix(in oklab, var(--bs-primary-base), black 35%), color-mix(in oklab, var(--bs-primary-base), white 60%));
+  --bs-primary-bg-subtle: light-dark(color-mix(in oklab, var(--bs-primary-base), white 88%), color-mix(in oklab, var(--bs-primary-base), black 60%));
+  --bs-primary-border: var(--bs-primary-fg);
+  --bs-primary-focus-ring: color-mix(in oklab, var(--bs-primary-base), white 25%);
+}
+
+.table-card .table {
+  --bs-table-cell-padding-x: 0.5rem;
+  --bs-table-cell-padding-y: 0.75rem;
+}
+
+.table :is(th, td):not(:first-child) {
+  width: 23%;
+  text-align: center;
+}
+
+.table tr > :first-child {
+  padding-inline-start: 1rem;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+/* theme-primary tints the recommended column. Keep its text in the normal colour. */
+.table .theme-primary:is(th, td) {
+  --bs-theme-fg: var(--bs-fg-body);
+  --bs-theme-border: var(--bs-border-color);
+}
+
+.cmp-price {
+  display: block;
+  color: var(--bs-fg-2);
+  font-size: var(--bs-font-size-sm);
+  font-weight: 400;
+}
+
+.cmp-note {
+  color: var(--bs-fg-2);
+  font-size: var(--bs-font-size-sm);
+}
+
+.cmp-yes {
+  color: var(--bs-primary-fg);
+}
+
+.cmp-no {
+  color: var(--bs-fg-3);
+}
+
+/* Keeps the hidden text inside the scroll box */
+.table-responsive {
+  position: relative;
+}
+
+@container (width < 576px) {
+  .table-card .table {
+    --bs-table-cell-padding-x: 0.25rem;
+    font-size: var(--bs-font-size-sm);
+  }
+}
+
+/* Collapsed borders add a stray pixel of height, which is enough to make this scroll up and down */
+.table-responsive {
+  overflow-y: hidden;
+}
+
+/* The table scrolls sideways on a phone and can be focused, so arrow keys work too */
+.table-responsive:focus-visible {
+  outline: var(--bs-focus-ring);
+  outline-offset: -3px;
+}
+</style>
 </head>
 <body>
 
 <div class="variant-bar">
   <a class="btn-text btn-sm" href="../index.html">&#8592; All tables</a>
-  <span class="fs-sm fw-semibold ms-3">Feature comparison</span>
+  <h1 class="fs-sm fw-semibold ms-2 mb-0">Feature comparison</h1>
   <span class="fs-xs fg-3 d-none md:d-inline">10 of 10</span>
-  <div class="d-flex align-items-center gap-3 ms-auto">
+  <div class="d-flex align-items-center gap-2 ms-auto">
     <a class="btn-icon btn-sm" href="../09-sticky/index.html" aria-label="Previous table">&#8249;</a>
     <a class="btn-icon btn-sm" href="../01-basic/index.html" aria-label="Next table">&#8250;</a>
     <button class="btn-icon" type="button" id="themeToggle" aria-label="Toggle color mode">
@@ -28,37 +106,78 @@
 </div>
 
 <main class="variant-stage">
-  <div class="variant-inner is-wide">
-    <h1 class="fs-2xl fw-bold mb-1" style="letter-spacing:-.02em">Feature comparison</h1>
-<p class="fg-2 mb-5">Ticks and crosses carry visually-hidden text, so the meaning survives without the icon.</p>
-<div class="table-shell">
-  <div class="table-responsive">
-    <table class="table table-hover align-middle mb-0">
-      <caption class="fs-sm fg-3 px-4">All plans billed annually. Prices exclude VAT.</caption>
+  <div class="variant-inner">
+<h2 class="fs-2xl fw-bold mb-1">Compare plans</h2>
+<p class="fg-2 mb-5">Every tick and dash has hidden text, so the meaning survives without the icon.</p>
+<!-- snippet:html -->
+<div class="table-card">
+  <div class="table-responsive" tabindex="0" role="region" aria-labelledby="plans-caption">
+    <table class="table align-middle">
+      <caption class="visually-hidden" id="plans-caption">What each plan includes</caption>
       <thead>
         <tr>
-          <th scope="col" style="min-width:12rem">Feature</th>
-          <th scope="col" class="text-center">Starter<br><span class="fs-xs fg-3 fw-normal">&pound;12/mo</span></th>
-          <th scope="col" class="text-center cmp-featured">Team<br><span class="fs-xs fg-3 fw-normal">&pound;29/mo</span></th>
-          <th scope="col" class="text-center">Scale<br><span class="fs-xs fg-3 fw-normal">&pound;79/mo</span></th>
+          <th scope="col">Feature</th>
+          <th scope="col">Starter <span class="cmp-price">£12 a month</span></th>
+          <th scope="col" class="theme-primary">Team <span class="cmp-price">£29 a month</span></th>
+          <th scope="col">Scale <span class="cmp-price">£79 a month</span></th>
         </tr>
       </thead>
-      <tbody class="table-group-divider">
-        <tr><th scope="row" class="fw-normal">Projects</th><td class="text-center">3</td><td class="text-center cmp-featured">Unlimited</td><td class="text-center">Unlimited</td></tr>
-        <tr><th scope="row" class="fw-normal">Team members</th><td class="text-center">1</td><td class="text-center cmp-featured">10</td><td class="text-center">Unlimited</td></tr>
-        <tr><th scope="row" class="fw-normal">Version history</th><td class="text-center">7 days</td><td class="text-center cmp-featured">90 days</td><td class="text-center">Unlimited</td></tr>
-        <tr><th scope="row" class="fw-normal">Custom domains</th><td class="text-center"><svg class="cmp-cross" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 6 6M11 5l-6 6"/></svg><span class="visually-hidden">Not included</span></td><td class="text-center cmp-featured"><svg class="cmp-tick" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m3.2 5.2-4 4a.75.75 0 0 1-1.06 0l-2-2 1.06-1.06L7.67 8.6z"/></svg><span class="visually-hidden">Included</span></td><td class="text-center"><svg class="cmp-tick" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m3.2 5.2-4 4a.75.75 0 0 1-1.06 0l-2-2 1.06-1.06L7.67 8.6z"/></svg><span class="visually-hidden">Included</span></td></tr>
-        <tr><th scope="row" class="fw-normal">SSO &amp; SCIM</th><td class="text-center"><svg class="cmp-cross" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 6 6M11 5l-6 6"/></svg><span class="visually-hidden">Not included</span></td><td class="text-center cmp-featured"><svg class="cmp-cross" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 6 6M11 5l-6 6"/></svg><span class="visually-hidden">Not included</span></td><td class="text-center"><svg class="cmp-tick" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m3.2 5.2-4 4a.75.75 0 0 1-1.06 0l-2-2 1.06-1.06L7.67 8.6z"/></svg><span class="visually-hidden">Included</span></td></tr>
-        <tr><th scope="row" class="fw-normal">Audit log</th><td class="text-center"><svg class="cmp-cross" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 6 6M11 5l-6 6"/></svg><span class="visually-hidden">Not included</span></td><td class="text-center cmp-featured"><svg class="cmp-cross" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 6 6M11 5l-6 6"/></svg><span class="visually-hidden">Not included</span></td><td class="text-center"><svg class="cmp-tick" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m3.2 5.2-4 4a.75.75 0 0 1-1.06 0l-2-2 1.06-1.06L7.67 8.6z"/></svg><span class="visually-hidden">Included</span></td></tr>
-        <tr><th scope="row" class="fw-normal">Priority support</th><td class="text-center"><svg class="cmp-cross" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 6 6M11 5l-6 6"/></svg><span class="visually-hidden">Not included</span></td><td class="text-center cmp-featured"><svg class="cmp-tick" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m3.2 5.2-4 4a.75.75 0 0 1-1.06 0l-2-2 1.06-1.06L7.67 8.6z"/></svg><span class="visually-hidden">Included</span></td><td class="text-center"><svg class="cmp-tick" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m3.2 5.2-4 4a.75.75 0 0 1-1.06 0l-2-2 1.06-1.06L7.67 8.6z"/></svg><span class="visually-hidden">Included</span></td></tr>
+      <tbody>
+        <tr>
+          <th scope="row">Projects</th>
+          <td>3</td>
+          <td class="theme-primary">Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Team members</th>
+          <td>1</td>
+          <td class="theme-primary">10</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Version history</th>
+          <td>7 days</td>
+          <td class="theme-primary">90 days</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Custom domains</th>
+          <td><svg class="cmp-no" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg><span class="visually-hidden">Not included</span></td>
+          <td class="theme-primary"><svg class="cmp-yes" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg><span class="visually-hidden">Included</span></td>
+          <td><svg class="cmp-yes" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Priority support</th>
+          <td><svg class="cmp-no" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg><span class="visually-hidden">Not included</span></td>
+          <td class="theme-primary"><svg class="cmp-yes" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg><span class="visually-hidden">Included</span></td>
+          <td><svg class="cmp-yes" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Single sign&#8209;on</th>
+          <td><svg class="cmp-no" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg><span class="visually-hidden">Not included</span></td>
+          <td class="theme-primary"><svg class="cmp-no" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg><span class="visually-hidden">Not included</span></td>
+          <td><svg class="cmp-yes" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Audit log</th>
+          <td><svg class="cmp-no" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg><span class="visually-hidden">Not included</span></td>
+          <td class="theme-primary"><svg class="cmp-no" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg><span class="visually-hidden">Not included</span></td>
+          <td><svg class="cmp-yes" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.25 3.25L13 5"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
       </tbody>
+      <tfoot>
+        <tr>
+          <td class="cmp-note">Billed yearly, without VAT.</td>
+          <td><a class="btn-outline theme-primary btn-sm" href="#">Choose<span class="visually-hidden"> Starter</span></a></td>
+          <td class="theme-primary"><a class="btn-solid theme-primary btn-sm" href="#">Choose<span class="visually-hidden"> Team</span></a></td>
+          <td><a class="btn-outline theme-primary btn-sm" href="#">Choose<span class="visually-hidden"> Scale</span></a></td>
+        </tr>
+      </tfoot>
     </table>
   </div>
-  <div class="table-foot">
-    <span class="fs-sm fg-3">Change plan at any time; we bill the difference pro rata.</span>
-    <a class="btn-solid theme-primary btn-sm" href="#">Choose Team</a>
-  </div>
 </div>
+<!-- /snippet:html -->
   </div>
 </main>
 

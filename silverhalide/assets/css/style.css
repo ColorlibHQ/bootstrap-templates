@@ -144,7 +144,6 @@
 @media (width >= 768px) {
   .mosaic { grid-template-columns: repeat(4, 1fr); }
   .mosaic > *:nth-child(7n + 1) { grid-column: span 2; grid-row: span 2; }
-  .mosaic > *:nth-child(7n + 5) { grid-column: span 2; }
 }
 
 .frame {
@@ -253,4 +252,11 @@
 
 .masthead .btn-icon:hover {
   background: color-mix(in oklab, #fff, transparent 88%);
+}
+
+/* The menu button sits outside a .navbar here, and Bootstrap sets the size and the
+   picture of .navbar-toggler-icon only on .navbar. Without them the button is empty. */
+.navbar-toggler-icon {
+  --bs-navbar-toggler-icon-size: 1.25rem;
+  --bs-navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath stroke='black' stroke-linecap='round' stroke-width='1' d='M1 3.5h14M1 8h14M1 12.5h14'/%3e%3c/svg%3e");
 }
