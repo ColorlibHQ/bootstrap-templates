@@ -10,10 +10,10 @@
   "features": [
     "Two pages — school homepage and a programme detail page",
     "Four-step admissions journey built on the new Stepper component",
-    "Programme cards with a searchable Combobox stage filter",
+    "Programme cards with a Combobox stage filter that highlights the chosen stage",
     "Key dates list, tabbed school life section and staff profiles",
-    "Visit-request form with Combobox entry point, Datepicker and Chip input interests",
-    "Accordion FAQ on native <details> — exclusive groups, zero JavaScript",
+    "Visit-request form with Combobox entry point, Datepicker and Chip input interests; it checks the fields, and you connect it to your form service",
+    "Accordion FAQ on native <code>&lt;details&gt;</code> — exclusive groups, zero JavaScript",
     "Utility bar for parent portal and staff login links",
     "ScrollSpy navigation offset for the sticky header",
     "Retheme the whole site by changing a single --brand token",

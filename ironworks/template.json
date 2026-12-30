@@ -15,9 +15,9 @@
     "Coach profiles with gradient name overlays",
     "Three membership plans with a highlighted recommendation",
     "Free-trial form using the new Datepicker, a Combobox class picker and Chip input goals",
-    "Accordion FAQ on native <details> — zero JavaScript",
+    "Accordion FAQ on native <code>&lt;details&gt;</code> — zero JavaScript",
     "ScrollSpy drives the rail navigation as you scroll",
-    "Dark by default, light mode included via data-bs-theme",
+    "Dark and light mode via data-bs-theme, following the visitor's system",
     "ESM-only vanilla JavaScript — no jQuery, no bundler, no build step"
   ],
   "categories": [

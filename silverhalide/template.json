@@ -11,7 +11,7 @@
     "Dark-first design with a full-viewport hero and almost no page chrome",
     "Centred wordmark header with navigation split either side, floating over the hero",
     "Full-bleed mosaic gallery with asymmetric spans — no container, no .row grid",
-    "Lightbox built on the native <dialog> element: browser backdrop, focus trap and Escape for free",
+    "Lightbox built on the native <code>&lt;dialog&gt;</code> element: browser backdrop, focus trap and Escape for free",
     "Horizontal scroll-snap series strip",
     "Rates tiers and an about section using .prose typography",
     "Booking enquiry with Combobox commission type, Datepicker and Chip input usage tags",
