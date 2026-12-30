@@ -1,4 +1,4 @@
-# Bootstrap Templates
+# Bootstrap 6 Templates
 
 Free, self-contained website templates built on the **Bootstrap 6 alpha**:
 51 full site templates and 6 component packs, all MIT licensed.
