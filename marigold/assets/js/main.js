@@ -62,7 +62,7 @@ const initParty = () => {
     addBtn.textContent = n >= MAX ? 'Maximum party size reached' : '+ Add another guest'
   }
 
-  const add = () => {
+  const add = ({ focus = true } = {}) => {
     if (list.children.length >= MAX) return
     const block = tpl.content.firstElementChild.cloneNode(true)
     // Unique ids so every label still points at its own control.
@@ -78,11 +78,13 @@ const initParty = () => {
     })
     list.append(block)
     renumber()
-    block.querySelector('input[type="text"]')?.focus()
+    if (focus) block.querySelector('input[type="text"]')?.focus()
   }
 
-  addBtn.addEventListener('click', add)
-  add()   // every party has at least one guest
+  addBtn.addEventListener('click', () => add())
+  // Every party has at least one guest. No focus here: it would scroll the page
+  // from the top down to the RSVP form as soon as it loads.
+  add({ focus: false })
 }
 
 onReady(() => {
