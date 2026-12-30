@@ -1,0 +1,13 @@
+{
+  "Admin dashboards": ["northstar", "cadence", "helm"],
+  "SaaS, apps and landing pages": ["stratos", "ledgerline", "threshold", "unlock", "liftoff"],
+  "Agencies and studios": ["northmark", "perennial", "redline", "raster", "format", "pixels", "sweep", "orchid", "initial"],
+  "Business and professional services": ["keystone", "primex", "verso", "caseworth", "law"],
+  "Construction, trades and transport": ["bedrock", "metalindustry", "fixwell", "interstate", "transportation", "unship"],
+  "Portfolio, CV, music and blog": ["atelier", "longhand", "myprofile", "silverhalide", "soundstage", "pressroom"],
+  "Shops, listings and property": ["commerce", "locale", "shortlist", "forecourt", "havenhomes", "drafthouse"],
+  "Health, fitness and education": ["meridian", "ironworks", "northgate", "syllabus"],
+  "Hospitality and events": ["lantern", "tavola", "summit-conf", "marigold"],
+  "Community and non-profit": ["stonebridge", "openhands", "roundtable"],
+  "Component packs": ["bs6-forms", "bs6-cards", "bs6-tables", "bs6-navigation", "bs6-dialogs", "bs6-auth"]
+}

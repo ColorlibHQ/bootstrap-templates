@@ -19,6 +19,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
+      - name: Gallery in README.md is up to date
+        run: node _kit/gallery.mjs --check
+
       # Every template folder is verified independently. The gate loads each
       # page in a real browser, so it catches console errors, dead links,
       # trailing gaps from alpha1's unguarded .dialog, classes that exist in no
